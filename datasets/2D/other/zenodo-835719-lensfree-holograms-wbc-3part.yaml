@@ -1,0 +1,125 @@
+schema_version: '1.2'
+id: zenodo-835719-lensfree-holograms-wbc-3part
+title: Lens-free holographic images of single white blood cells (granulocytes, monocytes, T cells)
+short_name: WBC 3-class lens-free holograms (holography)
+description: 1,911 raw lens-free holograms (BMP) of single white blood cells in flow from an imec lens-free imaging flow cytometer,
+  637 per cell type (granulocytes, monocytes, T cells), distributed as one ZIP per class. Cells were fluorescently labelled
+  (anti-CD15, anti-CD14, anti-CD3) and the fluorescence signal triggered image acquisition, giving a ground-truth class for
+  each hologram. Supports label-free three-part leukocyte classification.
+landing_url: https://zenodo.org/records/835719
+doi: 10.5281/zenodo.835719
+repository: Zenodo
+accession: '835719'
+authors:
+- Yuqian Li
+publications:
+- title: Accurate label-free 3-part leukocyte recognition with single cell lens-free imaging flow cytometry
+  doi: 10.1016/j.compbiomed.2018.03.008
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5933530
+date_published: '2017-07-28'
+imaging:
+  modality:
+  - other
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 1
+  organism:
+  - Homo sapiens
+  sample: Single white blood cells from healthy-donor whole blood, in suspension flowing through a microfluidic chip, imaged
+    as in-line holograms (532 nm ns laser, CMOS camera, lens-free; 20x objective used for fluorescence excitation/trigger)
+  labels_stains:
+  - PE anti-CD3
+  - PE anti-CD14
+  - PE anti-CD15
+data:
+  formats:
+  - other
+  size_bytes: 1863464470
+  n_items: 1911
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - classification
+  coverage: dense
+  format: Class given by the ZIP / folder name (granulocytes, monocytes, tcells); one BMP hologram per cell
+  source: automatic
+ml:
+  tasks:
+  - classification
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-NC-ND-4.0
+  url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-11-29T03:06:48Z'
+  evidence_urls:
+  - https://zenodo.org/record/835718
+  - https://zenodo.org/api/records/835719
+  - https://zenodo.org/api/records/835719/files/granulocytes.zip/content
+  - https://zenodo.org/api/records/835719/files/monocytes.zip/content
+  - https://zenodo.org/api/records/835719/files/tcells.zip/content
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5933530/fullTextXML
+  confidence: 0.75
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-11-29T04:30:00Z'
+notes: 'Zenodo 835718 redirects to 835719. Three ZIPs (637 BMPs each, ~6.7 MB per hologram, listed with peek_archive); size_bytes
+  is the ZIP total (~12.8 GB unzipped). Zenodo only says "PlosOne submission"; the paper found by title is Li et al. 2018
+  (Comput Biol Med), whose Methods give 637 images per subtype. Classes come from the anti-CD3/CD14/CD15 fluorescence that
+  triggered each acquisition, not manual annotation. Raw hologram pixel size is not stated on the page or in the paper Methods
+  (reconstructions are scaled to 50 nm), so voxel_size_nm is null. BMP is not in the schema format list, hence other. enricher:
+  modality stays other: lens-free in-line holography (light, 532 nm laser, no lens) fits no listed value. Holograms are 24-bit
+  RGB BMP with identical R=G=B (grey stored as RGB).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'monocytes.zip      (619.9 MB)  20160211_mono_2200_6270/run_FN<nnnnnn>_00.bmp      637 files, 4.3 GB unzipped
+
+      tcells.zip         (601.4 MB)  20151210_tcells_4000_6951/run_FN<nnnnnn>_00.bmp    637 files, 4.3 GB unzipped
+
+      granulocytes.zip   (642.1 MB)  20160419_gran_5700_8365/run_FN<nnnnnn>_00_2.bmp    637 files, 4.3 GB unzipped
+
+      (each BMP 6,684,726 B: 2048x1088, 24-bit, uncompressed)'
+    n_files: 3
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/835719/files/tcells.zip::20151210_tcells_4000_6951/run_FN004020_00.bmp
+    size_bytes: 6684726
+    description: one T-cell hologram (2048x1088 RGB BMP, grey); class = zip/folder name, no separate label file
+  arrays:
+  - role: raw
+    path_pattern: '*/run_FN*.bmp'
+    format: other
+    axes: yxs
+    shape:
+    - 1088
+    - 2048
+    - 3
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0.0
+    - 255.0
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Raw lens-free hologram, BMP (not a schema format), 24 bpp uncompressed, bottom-up rows. R, G and B are
+      identical in both sampled files (grey stored as RGB), so the last axis is s. Class label (granulocytes / monocytes /
+      T cells) comes from the zip and folder name; there is no per-file label array.
+  notes: 'Listed the Zenodo record (3 zips, 1,863,464,470 B, complete) and all 1911 members (637 BMP per zip). probe.py does
+    not read BMP, so a short requests/numpy script parsed BMP headers of one member per zip (2048x1088, 24 bpp, BI_RGB) and
+    pixel stats of the T-cell and monocyte members (~2.9 MB compressed read): values 0-255, mean 10.8 / 13.3, R=G=B. value_range
+    from these samples. Normalization unknown (paper normalizes only after background subtraction, on its reconstructions).
+    Voxel size not found; checked: Zenodo API record (description: one sentence), BMP headers (no calibration), zip listing
+    (no README), paper full text (Methods give only the 50 nm pitch of rescaled reconstructions; raw pitch and magnification
+    vary per experiment and are not stated). download-check: all three zips and the member spec usable. data.download_url
+    left null: three per-class zips, no single archive.'
