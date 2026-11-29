@@ -1,11 +1,10 @@
 schema_version: '1.2'
 id: zenodo-23547428-lucchi-hippocampus-mito-em
-title: 'Lucchi hippocampus EM stack with mitochondria labels (VREMS sample copy)'
+title: Lucchi hippocampus EM stack with mitochondria labels (VREMS sample copy)
 short_name: Hippocampus mitochondria segmentation (EM)
-description: One 3D electron-microscopy image stack of hippocampus (CA1) with a matching binary label
-  stack of mitochondria, deposited on Zenodo as the Lucchi sample dataset of the VREMS project. Source
-  is the EPFL CVLab electron-microscopy dataset (5 nm voxels), of which the Zenodo copy is one 165-slice
-  768 x 1024 sub-volume.
+description: One 3D electron-microscopy image stack of hippocampus (CA1) with a matching binary label stack of mitochondria,
+  deposited on Zenodo as the Lucchi sample dataset of the VREMS project. Source is the EPFL CVLab electron-microscopy dataset
+  (5 nm voxels), of which the Zenodo copy is one 165-slice 768 x 1024 sub-volume.
 landing_url: https://zenodo.org/records/23547428
 doi: 10.5281/zenodo.23547428
 repository: Zenodo
@@ -64,18 +63,82 @@ provenance:
   - https://zenodo.org/api/records/23547428/files/image.tif/content
   - https://zenodo.org/api/records/23547428/files/label.tif/content
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Supervoxel-based+segmentation+of+mitochondria+in+EM+image+stacks+with+learned+shape+features%22&format=json&resultType=core&pageSize=3
+  - https://infoscience.epfl.ch/record/203681
+  - https://infoscience.epfl.ch/bitstreams/4654b3d1-31a2-48fa-ac7f-a0b6b305a13e/download
   confidence: 0.6
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-11-29T22:05:00Z'
-notes: 'Zenodo record has two files, image.tif and label.tif (129.9 MB each, uint8, 768x1024 pages per
-  tiff probe; about 165 pages by file size, page count not read exactly). The Zenodo page does not say
-  whether this is the training or the test sub-volume of the EPFL dataset. The EPFL page lists mitochondria
-  annotations, about 5 x 5 x 5 nm voxels, tissue hippocampus CA1, with no species and no license given;
-  the CC-BY-NC-ND-4.0 licence is the Zenodo depositor''s and may not bind the original authors. Imaging
-  method is not named on the EPFL page (filenames suggest FIB-SEM), so modality is other. Organism not
-  stated on the Zenodo page, EPFL page or the paper abstract (full text of the TMI paper is not open access).
-  Label values were not inspected. Related benchmark: Lucchi et al. EPFL hippocampus data. Sources checked:
-  Zenodo record and API, EPFL data page, VREMS GitHub page, paper abstract via Europe PMC.'
+  last_checked: '2026-11-29T23:30:00Z'
+notes: 'Zenodo record has two files, image.tif and label.tif (165 x 768 x 1024 uint8 each). Not stated whether this is the
+  EPFL training or test sub-volume. Voxel size 5 nm isotropic: EPFL page (approx. 5x5x5 nm) and Lucchi et al. 2015 TMI preprint
+  Fig. 1 (5 nm in all three directions). Organism and imaging method are not named on the Zenodo page, the EPFL data page
+  or the TMI 2015 preprint, so organism is empty and modality other (electron microscopy per paper Fig. 1; no generic EM value in the schema). CC-BY-NC-ND-4.0 is the Zenodo depositor''s licence; the
+  EPFL page states none. enricher: labels are binary {0,255} (sample); axes zyx from the EPFL page (multipage TIF, 165 slices).'
+technical:
+  method: sample
+  inspected_at: '2026-11-29T23:30:00Z'
+  inspected_urls:
+  - https://zenodo.org/api/records/23547428
+  - https://zenodo.org/records/23547428/files/image.tif
+  - https://zenodo.org/records/23547428/files/label.tif
+  bytes_downloaded: 259838714
+  size_source: file-listing
+  layout:
+    tree: "23547428/  (Zenodo, 2 files, 259.8 MB)\n  image.tif   129.9 MB  EM stack, 165 x 768 x 1024 uint8\n  label.tif \
+      \  129.9 MB  mitochondria mask, same shape"
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/23547428/files/image.tif
+    - https://zenodo.org/records/23547428/files/label.tif
+    size_bytes: 259838714
+    description: 'The whole dataset: image.tif and its label.tif.'
+  arrays:
+  - role: raw
+    path_pattern: image.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 165
+    - 768
+    - 1024
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    lossy: false
+    chunks: null
+    value_range:
+    - 26
+    - 244
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Plain multi-page TIFF (no ImageJ/OME metadata); pages are z slices per the EPFL page (165 slices of the
+      1065x2048x1536 stack).
+  - role: label
+    path_pattern: label.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 165
+    - 768
+    - 1024
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 255
+    encoding: binary
+    classes:
+    - id: 255
+      name: mitochondria
+    alignment: same-grid
+    alignment_notes: One label stack for the one image stack, identical shape; 255 = mitochondria, 0 = background (5.6% foreground).
+  notes: 'Value ranges from one full download of each file (raw p1-p99 80-196, 210 unique values). Both files are direct Zenodo
+    links with range requests; no single archive exists, so data.download_url stays null and the two file URLs are in sample.urls.
+    Still open: organism and imaging method (FIB-SEM per CVLab project pages in general, but not stated for this stack).'
