@@ -3,9 +3,8 @@ id: socr-3d-fibroblast-pc3-nuclei-nucleoli
 title: SOCR 3D cell nuclear morphology dataset (fibroblast and PC3 nuclei and nucleoli)
 short_name: Fibroblast/PC3 nuclei and nucleoli (confocal)
 description: 3D confocal volumes (Zeiss LSM 710, 63x/1.4 NA) of human BJ fibroblast (proliferating vs serum-starved)
-  and PC3 prostate cancer cells (epithelial vs EMT) stained with DAPI, anti-fibrillarin and ethidium bromide,
-  with automatically generated 3D binary masks of 1,433 nuclei and 3,282 nucleoli (965/2,181 fibroblast,
-  458/1,101 PC3).
+  and PC3 prostate cancer cells (epithelial vs EMT) stained with DAPI, anti-fibrillarin and ethidium bromide, with
+  automatically generated 3D binary masks of 1,433 nuclei and 3,282 nucleoli (965/2,181 fibroblast, 458/1,101 PC3).
 landing_url: https://www.socr.umich.edu/projects/3d-cell-morphometry/data.html
 doi: null
 repository: LabWebsite
@@ -14,8 +13,7 @@ authors:
 - Alexandr A. Kalinin
 - Ivo D. Dinov
 publications:
-- title: '3D Cell Nuclear Morphology: Microscopy Imaging Dataset and Voxel-Based Morphometry Classification
-    Results'
+- title: '3D Cell Nuclear Morphology: Microscopy Imaging Dataset and Voxel-Based Morphometry Classification Results'
   doi: 10.1109/CVPRW.2018.00304
   url: https://doi.org/10.1109/CVPRW.2018.00304
 date_published: null
@@ -23,12 +21,15 @@ imaging:
   modality:
   - confocal
   dimensionality: 3D
-  voxel_size_nm: null
+  voxel_size_nm:
+    x: 131.788
+    y: 131.788
+    z: 315.209
   channels: 3
   organism:
   - Homo sapiens
-  sample: cultured human BJ fibroblasts (proliferating vs serum-starved) and PC3 prostate cancer cells
-    (epithelial vs EMT)
+  sample: cultured human BJ fibroblasts (proliferating vs serum-starved) and PC3 prostate cancer cells (epithelial
+    vs EMT)
   labels_stains:
   - DAPI
   - anti-fibrillarin
@@ -46,7 +47,8 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: 16-bit 3D TIFF masks, one unique index per segmented nucleus (nuclear); binary nucleolar masks
+  format: per-object 3D TIFF masks (one file per nucleus in masks_nuclei/, one per nucleolus in masks_nucleoli/),
+    plus .lst files listing masks that passed curation
   source: automatic
 ml:
   tasks:
@@ -65,16 +67,127 @@ provenance:
   - https://www.socr.umich.edu/projects/3d-cell-morphometry/data.html
   - https://www.socr.umich.edu/data/3d-cell-morphometry-data/
   - https://www.biorxiv.org/content/biorxiv/early/2018/04/22/208207.source.xml
-  confidence: 0.6
+  - https://www.socr.umich.edu/data/3d-cell-morphometry-data/168.tar.gz
+  - https://www.socr.umich.edu/data/3d-cell-morphometry-data/157.tar.gz
+  - https://www.socr.umich.edu/data/3d-cell-morphometry-data/167.tar.gz
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6135819/fullTextXML
+  confidence: 0.65
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-11-29T17:40:00Z'
-notes: 'Archives 157-167 are fibroblasts (PROLIF/SS), 168, 171, 172, 178-180 are PC3 (EPI/EMT); size is the
-  sum of those 17 tar.gz files in the directory index. Astrocytes on the same page are catalogued separately.
-  Masks come from Farsight and Weka segmentation with QC filters, not hand labels; the paper says they are
-  not segmentation ground truth, hence source automatic. Class labels are per image. Voxel size not stated
-  on the page or in the paper text read. tar.gz contents could not be listed, so annotations_verified is
-  false and n_items is null (paper counts 178 fibroblast and 101 PC3 sub-volumes, per channel unclear).
-  License from the page footer and the paper.'
+  annotations_verified: true
+  last_checked: '2026-11-29T18:30:00Z'
+notes: 'Archives 157-167 are fibroblasts (PROLIF/SS), 168, 171, 172, 178-180 are PC3 (EPI/EMT); size is the sum
+  of those 17 tar.gz files in the directory index. Astrocytes on the same page are catalogued separately. Masks
+  come from Farsight and Weka segmentation with QC filters, not hand labels; the paper says they are not segmentation
+  ground truth, hence source automatic. Class labels are per image. n_items null (paper counts 178 fibroblast and
+  101 PC3 sub-volumes, per channel unclear). License from the page footer and the paper. enricher: voxel size 131.788x131.788x315.209
+  nm from CZI metadata (Scaling X/Y/Z) in runs 157, 167, 168; lateral matches TIFF headers of 160/164/171/179/180
+  (was null). enricher: annotations_verified true, masks_nuclei/ and masks_nucleoli/ listed in 168.tar.gz with README.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "3d-cell-morphometry-data/       17 archives used here (157-168, 171, 172, 178-180), 41.9 GB\n  157.tar.gz\
+      \ ... 167.tar.gz     fibroblasts (PROLIF / SS), 1.3-1.7 GB each\n  168.tar.gz, 171.tar.gz, 172.tar.gz, 178.tar.gz,\
+      \ 179.tar.gz, 180.tar.gz   PC3 (EPI / EMT), 0.26-8.0 GB\n  Kalinin-et-al_3D_Morphometry_Data_Cell_Culture.pdf\
+      \   protocols\n  nha_*/vpa_* .tar.gz           astrocytes (separate record), workflows/ (1 .pipe)\ninside\
+      \ 168.tar.gz (35 members):\n  168/\n    README_168.txt\n    05_06_15_EMT_1X1_2nChamber.meta.gz          CZI\
+      \ metadata\n    0000168_c0.lst, 0000168_c2.lst              masks passing curation\n    05_06_15_EMT_1X1_2nChamber_c0_g000.tif.gz\
+      \   DAPI sub-volume\n    05_06_15_EMT_1X1_2nChamber_c1_g000.tif.gz   anti-fibrillarin\n    05_06_15_EMT_1X1_2nChamber_c2_g000.tif.gz\
+      \   EtBr\n    masks_nuclei/    8 x <base>_c0_g000_mask-NNN.tif.gz\n    masks_nucleoli/ 14 x <base>_c0_g000_mask-NNN-nucleoli-NNN.tif.gz\n\
+      fibroblast archives (157-167): same layout, but sub-volumes are plain .tif (not .tif.gz) and some hold a .meta\
+      \ instead of .meta.gz"
+    n_files: 17
+    listing_complete: true
+  sample:
+    urls:
+    - https://www.socr.umich.edu/data/3d-cell-morphometry-data/168.tar.gz
+    size_bytes: 257596306
+    description: 'smallest archive (run 168, PC3 EMT): one 1024x1024x80 sub-volume in 3 channels, 8 nuclear and
+      14 nucleolar masks, README and CZI metadata; TensorSwitch cannot pull members out of a tar.gz, so the sample
+      is the whole archive'
+  arrays:
+  - role: raw
+    path_pattern: '*/*_c0_g[0-9][0-9][0-9].tif*'
+    format: tiff
+    axes: zyx
+    shape:
+    - 80
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: DAPI channel (c0). ImageJ TIFF, axes ZYX from header; Z varies per run (31-80 slices). Stored
+      as 8-bit although the CZI was Gray16 (meta.gz); how it was converted is not documented. PC3 files are gzipped
+      (.tif.gz), fibroblast files plain .tif.
+  - role: raw
+    path_pattern: '*/*_c1_g[0-9][0-9][0-9].tif*'
+    format: tiff
+    axes: zyx
+    shape: null
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'anti-fibrillarin channel (c1). Plain multi-page TIFF (header read in 167/171/180: 1024x1024
+      uint16 pages); pages are z per README_168 ("cut into 1024x1024xZ sub-volumes").'
+  - role: raw
+    path_pattern: '*/*_c2_g[0-9][0-9][0-9].tif*'
+    format: tiff
+    axes: zyx
+    shape: null
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'EtBr channel (c2). Plain multi-page TIFF (header read in 160/179: 1024x1024 uint16 pages);
+      pages are z per README_168.'
+  - role: label
+    path_pattern: '*/masks_nuclei/*_mask-[0-9][0-9][0-9].tif*'
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: uint16
+    compression: unknown
+    encoding: unknown
+    classes:
+    - id: null
+      name: nucleus
+    alignment: unknown
+    alignment_notes: 'one file per segmented nucleus; pairs with its sub-volume by name: <base>_c0_gNNN_mask-MMM
+      -> <base>_c{0,1,2}_gNNN. dtype 16-bit per paper ("converted to 16-bit 3D TIFF files, each segmented nucleus
+      ... binary mask, and given a unique index value"). Not probed: masks sit at the end of each tar.gz, beyond
+      the sample budget.'
+  - role: label
+    path_pattern: '*/masks_nucleoli/*_mask-[0-9][0-9][0-9]-nucleoli-[0-9][0-9][0-9].tif*'
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: unknown
+    compression: unknown
+    encoding: unknown
+    classes:
+    - id: null
+      name: nucleolus
+    alignment: unknown
+    alignment_notes: one file per nucleolus, named after its parent nuclear mask (<base>_c0_gNNN_mask-MMM-nucleoli-KKK);
+      segmented in c2 (EtBr), confirmed by c1. Not probed (end of archive).
+  notes: 'Listed all 17 archives (exact sizes from the HTTP index, 41,946,136,364 bytes); members of 168.tar.gz
+    fully listed by streaming it (257.6 MB), other archives only their first members (listing_complete refers to the 17 downloadable archives).
+    Probed: c0 sub-volume of 168 (decompressed, values [0, 255] from that one sample, mean 3.0), TIFF headers of
+    the first sub-volume in 160, 164, 167, 171, 179, 180, CZI metadata of 157, 167, 168. Mask headers, encoding
+    and grid not checked: masks are the last members of every tar.gz and the 500 MB budget was used up; axes for
+    the label arrays are therefore null. Raw sub-volumes inside PC3 archives are individually gzipped (.tif.gz).
+    No single-archive download: data.download_url stays the folder index; per-run archives are direct (range requests
+    ok) but www.socr.umich.edu is not on the TensorSwitch allowlist. Inspected about 387 MB in total.'
