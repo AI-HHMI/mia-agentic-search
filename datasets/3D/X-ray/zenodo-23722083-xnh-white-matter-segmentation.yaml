@@ -1,0 +1,153 @@
+schema_version: '1.2'
+id: zenodo-23722083-xnh-white-matter-segmentation
+title: 'From Few Labels to Full Insight: 3D Semantic Segmentation of Brain White Matter Microstructures from a Sparsely Annotated
+  X-ray Nano Holotomography Dataset'
+short_name: Monkey white matter axons/cells/vessels (XNH)
+description: X-ray nano-holotomography (XNH) volumes of primate brain white matter, from the splenium of the corpus callosum
+  (CC) and the centrum semiovale (CS), with 3D semantic segmentations of axons, cells, blood vessels and vacuoles. Four consecutive
+  volumes per region were stitched into extended fields of view (up to 202 x 202 x 780 um); labels were extended from sparse
+  manual annotations by an expert-in-the-loop 3D U-Net procedure. Volume 4 of each region was held out as the test set in
+  the accompanying paper.
+landing_url: https://zenodo.org/records/23722083
+doi: 10.5281/zenodo.23722083
+repository: Zenodo
+accession: null
+authors:
+- Mahsa Amirrashedi
+- Hans Martin Kjer
+- Miren Lur Barquin Torre
+- Tim Björn Dyrby
+publications:
+- title: 3D segmentation of brain white matter microstructures from sparsely annotated X-ray Nano-Holotomography data
+  doi: 10.1007/s00429-026-03210-9
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13815024
+date_published: '2026-10-28'
+imaging:
+  modality:
+  - X-ray
+  dimensionality: 3D
+  voxel_size_nm: null
+  channels: 1
+  organism:
+  - Chlorocebus
+  sample: Osmium-stained, resin-embedded white matter from the corpus callosum splenium and centrum semiovale of a vervet
+    monkey brain, imaged at ESRF beamline ID16A
+  labels_stains:
+  - osmium tetroxide
+data:
+  formats:
+  - nifti
+  size_bytes: 4679401108
+  n_items: 4
+  access: open
+  download_url: https://zenodo.org/records/23722083
+  download_method: http
+annotations:
+  present: true
+  types:
+  - semantic-segmentation
+  - instance-segmentation
+  coverage: dense
+  format: NIfTI uint8 semantic label volumes, one per region (0 background, 1 blood vessels, 2 vacuoles, 3 cells, 4 axons)
+  source: proofread
+ml:
+  tasks:
+  - segmentation
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/MaP-science/XNHSegmentation
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-literature
+  discovered_at: '2026-11-30T08:50:57Z'
+  evidence_urls:
+  - https://zenodo.org/api/records/23722083
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13815024
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13815024/fullTextXML
+  - https://zenodo.org/records/23722083
+  - https://github.com/MaP-science/XNHSegmentation
+  - https://raw.githubusercontent.com/MaP-science/XNHSegmentation/main/config.py
+  confidence: 0.8
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-11-30T10:30:00Z'
+notes: 'Two raw/label NIfTI pairs, 4,679,401,108 B (Zenodo file list). Voxel size differs per file, so voxel_size_nm is null:
+  CC 375 nm and CS 500 nm isotropic (paper Methods: ''final resolution was 0.375 um for CC and 0.5 um for CS'', after 5x downsampling
+  of 75/100 nm reconstructions); CC.nii/CC_Label.nii headers store 0.375, CS.nii 0.5 (unit written as mm), CS_Label.nii 1.0.
+  enricher: annotations.source proofread (was mixed): paper Methods say U-Net predictions only initialized the labels, which
+  were then extensively proofread and corrected by an expert. Class IDs from the code repo''s config.py (class 5 ''Boundary''
+  is computed by the code, not in the files). Species given only as vervet monkey; genus used. Volume 4 (last quarter along
+  the slice axis) of each region is the paper''s test set.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./  4 files  4.7 GB  .nii\n  CC.nii        2,060,233,952 B\n  CC_Label.nii    257,529,552 B\n  CS.nii        2,099,233,152\
+      \ B\n  CS_Label.nii    262,404,452 B"
+    n_files: 4
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/23722083/files/CC.nii
+    - https://zenodo.org/records/23722083/files/CC_Label.nii
+    size_bytes: 2317763504
+    description: CC (corpus callosum splenium) raw volume and its label volume; no smaller unit exists
+  arrays:
+  - role: raw
+    path_pattern: C[CS].nii
+    format: nifti
+    axes: zyx
+    shape_varies: true
+    compression: none
+    shape:
+    - 1532
+    - 410
+    - 410
+    dtype: float64
+    value_range:
+    - -92.0
+    - 44.0
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: C[CS]_Label.nii
+    format: nifti
+    axes: zyx
+    shape_varies: true
+    compression: none
+    shape:
+    - 1532
+    - 410
+    - 410
+    dtype: uint8
+    value_range:
+    - 0
+    - 4
+    normalization: none
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: blood vessels
+    - id: 2
+      name: vacuoles
+    - id: 3
+      name: cells
+    - id: 4
+      name: axons
+    alignment: same-grid
+    alignment_notes: 'Pairing: <region>.nii with <region>_Label.nii (CC, CS); shapes match (CC 1532x410x410, CS 1561x410x410
+      zyx).'
+  notes: 'Listed with tools/listing.py (Zenodo API, 4 files, exact sizes). Headers of all 4 files probed (NIfTI-1, uncompressed,
+    vox_offset 352). Sampled the middle z slice of each file by range request (1,344,800 B per raw, 168,100 B per label):
+    CC raw float64 [-92, 44], mean -20.9; CS raw float64 [-54.2, 34.2]; labels uint8 with values 0-4. value_range is from
+    one slice per file. Raw intensities are Gaussian-filtered, downsampled XNH phase reconstructions (paper); the paper z-score-normalizes
+    them only at training time, so normalization is unknown. Voxel size not set: CC 375 nm, CS 500 nm isotropic (paper Methods);
+    a converter must take it per file. CS_Label.nii header pixdim is 1.0 (default), CS.nii is 0.5 with unit mm (should be
+    um).'
