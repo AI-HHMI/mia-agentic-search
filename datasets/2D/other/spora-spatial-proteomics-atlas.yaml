@@ -1,0 +1,230 @@
+schema_version: '1.2'
+id: spora-spatial-proteomics-atlas
+title: 'spora: A Unified Multimodal Dataset and Platform for Spatial Proteomics'
+short_name: spora multiplex tissue images (IMC/CODEX/IF)
+description: Collection of 35 spatial-proteomics cohorts (13,546 multiplex images from 5,477 patients, 14 tissue origins)
+  standardized into OME-Zarr and hosted on the BioImage Archive. Technologies are IF, Orion, IMC, CODEX and MIBI. Each sample
+  comes with cell instance masks at 1.0 um/px (generated with the VirTues segmentation model), the original study's cell masks
+  where published, binary tissue masks, cell-type masks where available, and paired H&E images for about 31% of the samples.
+  Includes tiling files and a companion benchmark (spora-bench) for cell segmentation, cell phenotyping, diagnosis/therapy
+  prediction and virtual staining.
+landing_url: https://spora.bioimagearchive.org
+doi: null
+repository: BioImageArchive
+accession: null
+authors:
+- Benedikt von Querfurth
+- Charlotte Bunne
+publications:
+- title: 'spora: A Unified Multimodal Dataset and Platform for Spatial Proteomics'
+  doi: 10.48550/arXiv.2610.24002
+  url: https://arxiv.org/abs/2610.24002
+date_published: null
+imaging:
+  modality:
+  - other
+  - fluorescence-other
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 1000
+    y: 1000
+    z: null
+  channels: null
+  organism:
+  - Homo sapiens
+  sample: Human tumour and normal tissue sections (CRC, TNBC, NSCLC, lymphoma, melanoma, PDAC and others) imaged with multiplex
+    protein panels
+  labels_stains:
+  - multiplex antibody panels (295 markers across cohorts)
+data:
+  formats:
+  - ome-zarr
+  size_bytes: 4931498754016
+  n_items: 13546
+  access: open
+  download_url: https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/
+  download_method: other
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  - classification
+  coverage: dense
+  format: 'integer-label .npz masks (key mask): cell instances, per-cohort cell-type/category maps with label_encoder.parquet;
+    boolean tissue masks; parquet tables'
+  source: mixed
+ml:
+  tasks:
+  - segmentation
+  - classification
+  - self-supervised
+  splits_provided: true
+  benchmark: spora-bench
+  baseline_code_url: null
+license:
+  spdx: custom
+  url: null
+provenance:
+  discovered_by: harvest-literature
+  discovered_at: '2026-11-30T08:50:57Z'
+  evidence_urls:
+  - https://spora.bioimagearchive.org
+  - https://spora.epfl.ch/docs/
+  - https://spora.epfl.ch/docs/io/format.html
+  - https://arxiv.org/abs/2610.24002
+  - https://arxiv.org/html/2610.24002v1
+  - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/allam2022spatially/LICENSE
+  - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/klein2026explainable/LICENSE
+  - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/greenwald2026temporal/LICENSE
+  confidence: 0.55
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-11-30T11:10:00Z'
+notes: 'Public S3 bucket (rclone command on the landing page): 35 cohort folders, 514,656 files, 4,931,498,754,016 B. Licenses
+  differ per cohort (a LICENSE file in each folder): 31 CC BY 4.0, 3 CC0 1.0 (greenwald2026temporal, haist2026lymph, hickey2023organization),
+  1 CC BY-NC 4.0 (klein2026explainable), so spdx is custom. enricher: modality now other first (imc/ and mibi/ folders, mass-spectrometry
+  imaging, 12,149 of the 13,546 1.0 um images), then fluorescence-other (codex, if, cycif) and histology-WSI (he, 1,999 stores).
+  Was fluorescence-other only. Voxel size 1000 nm is the standardized 1_0mpp level (OME-Zarr scale, unit micrometer); some
+  cohorts also ship native-resolution copies (0.212-0.65 um/px). Cell instance masks are VirTues model output (instances_virtues)
+  plus the original study''s masks (instances) where published, so source is mixed. annotations_verified: masks seen in listing
+  and sample.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'spora-submissions/  514,656 files  4.93 TB  (35 cohorts + _write_test.txt)
+
+      <cohort>/LICENSE, reference.bib
+
+      <cohort>/metadata/tissues.parquet (cells.parquet if cells)
+
+      <cohort>/<modality>/channels.parquet, channels_per_tissue.parquet   modality: imc, mibi, codex, if, cycif, he
+
+      <cohort>/<modality>/<res>mpp/images/<tissue_id>.ome.zarr/   zarr v3, sharded; 1_0mpp everywhere, plus 0_212-0_65mpp
+      in some
+
+      <cohort>/<modality>/1_0mpp/standardization/<method>/<level>/*.parquet
+
+      <cohort>/segmentations/<res>mpp/tissue_masks/<tissue_id>.npz
+
+      <cohort>/segmentations/<res>mpp/cell_masks/instances_virtues/<tissue_id>.npz   13,512 at 1_0mpp
+
+      <cohort>/segmentations/<res>mpp/cell_masks/instances/<tissue_id>.npz   13,009 at 1_0mpp (original study masks)
+
+      <cohort>/segmentations/<res>mpp/cell_masks/<task>/<tissue_id>.npz + label_encoder.parquet  (cell_type, cell_category,
+      ...)
+
+      <cohort>/tiling/<res>mpp/{default,grid,grid_half_overlap}/*.parquet
+
+      1_0mpp image stores: imc 10,727, codex 956, mibi 1,422, if 400, cycif 41 (=13,546), he 1,009
+
+      largest cohorts: lin2023high 2.03 TB, hoefflin2026spatial 657 GB, ruf2023tumor 598 GB, hubmap2019human 330 GB
+
+      smallest: allam2022spatially 197 files, 538,744,290 B'
+    n_files: 514656
+    listing_complete: true
+  sample:
+    urls:
+    - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/allam2022spatially/imc/1_0mpp/images/allam2022spatially_ohiimrai_0000.ome.zarr
+    - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/allam2022spatially/segmentations/1_0mpp/cell_masks/instances_virtues/allam2022spatially_ohiimrai_0000.npz
+    - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/allam2022spatially/segmentations/1_0mpp/tissue_masks/allam2022spatially_ohiimrai_0000.npz
+    size_bytes: 5324853
+    description: one IMC tissue (19 channels, 630x800 px at 1 um/px) with its VirTues cell instance mask and tissue mask
+  arrays:
+  - role: raw
+    path_pattern: '*/{imc,mibi,codex,if,cycif}/1_0mpp/images/*.ome.zarr'
+    format: ome-zarr
+    axes: cyx
+    shape:
+    - 19
+    - 630
+    - 800
+    shape_varies: true
+    dtype: float64
+    compression: blosc
+    value_range:
+    - 0.0
+    - 3031.0
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Multiplex stores; channel count and dtype vary by cohort (allam IMC float64, greenwald MIBI float32 39
+      channels).
+  - role: raw
+    path_pattern: '*/he/1_0mpp/images/*.ome.zarr'
+    format: ome-zarr
+    axes: cyx
+    shape:
+    - 3
+    - 543
+    - 724
+    shape_varies: true
+    dtype: uint8
+    compression: blosc
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Paired H&E (RGB as 3 channels), only for some cohorts; registered to the multiplex image when it shares
+      the tissue_id (docs).
+  - role: label
+    path_pattern: '*/segmentations/1_0mpp/cell_masks/instances_virtues/*.npz'
+    format: other
+    axes: yx
+    shape:
+    - 630
+    - 800
+    shape_varies: true
+    dtype: uint32
+    compression: deflate
+    value_range:
+    - 0
+    - 2044
+    normalization: none
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'NumPy .npz (np.savez_compressed, key mask); pairing by tissue_id: images/<tissue_id>.ome.zarr <-> cell_masks/<task>/<tissue_id>.npz
+      at the same <res>mpp; docs: spatial shape must match the image.'
+  - role: label
+    path_pattern: '*/segmentations/1_0mpp/cell_masks/instances/*.npz'
+    format: other
+    axes: yx
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: deflate
+    value_range: null
+    normalization: none
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Original study''s cell instance masks (docs: 0 background, 1..N cells); not sampled.'
+  - role: label
+    path_pattern: '*/segmentations/1_0mpp/tissue_masks/*.npz'
+    format: other
+    axes: yx
+    shape:
+    - 630
+    - 800
+    shape_varies: true
+    dtype: bool
+    compression: deflate
+    value_range:
+    - 0
+    - 1
+    normalization: none
+    encoding: binary
+    classes: null
+    alignment: same-grid
+    alignment_notes: Boolean tissue mask, same grid as the image.
+  notes: 'Listed the whole public S3 prefix (livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/, path-style S3 ListObjectsV2;
+    tools/listing.py doesn''t route this endpoint, so I called its s3() helper from a script): 514,656 objects, exact sizes,
+    complete. Probed 3 OME-Zarr stores (allam IMC 19x630x800 float64, greenwald MIBI 39x1229x1229 float32, haist H&E 3x543x724
+    uint8; all zarr v3, sharded, blosc, scale 1.0 micrometer). Sampled half of the allam ohiimrai IMC image (38,304,000 B):
+    [0, 3031], mean 4.48, 72% zeros. Read its masks with numpy (allow_pickle=False): instances_virtues uint32 0..2044 (2,045
+    ids), tissue mask bool, both 630x800. Values are from one sample. Docs: ''Preserve measurement values''; standardization
+    is stored as statistics and applied by the loader, so normalization of the stored values is unknown. Masks are .npz (format
+    other). Direct files: S3 object URLs on livingobjects.ebi.ac.uk (range requests OK), which isn''t on TensorSwitch''s allowlist
+    yet.'
