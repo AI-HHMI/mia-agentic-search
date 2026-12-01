@@ -1,14 +1,13 @@
 schema_version: '1.2'
 id: s-biad4516-easymode-cryo-et-training-data
-title: 'Public training data for "Easymode: general pretrained networks for cellular cryo-ET" segmentation
-  networks'
+title: 'Public training data for "Easymode: general pretrained networks for cellular cryo-ET" segmentation networks'
 short_name: Easymode cryo-ET 24-feature segmentation (cryo-ET)
-description: Training data for the easymode cryo-ET segmentation networks, compiled from public EMPIAR and
-  CryoET Data Portal tomograms (47 datasets, 1,300 tomograms). 22,822 manually annotated subtomogram slabs
-  (160 x 160 x 32 voxels, labelled in Ais) cover 24 features (membrane, ribosome, microtubule, actin,
-  chromatin, nuclear pore, mitochondrion, ...), one feature per slab; each is given in up to six processed
-  versions (raw, odd/even half-sets, Noise2Noise, IsoNet2, DeepDeWedge). Fully 3D 160-cube labels are
-  added for ribosomes, microtubules and TRiC. 27 tar.gz archives, 24 per feature plus 3 for the 3D cubes.
+description: Training data for the easymode cryo-ET segmentation networks, compiled from public EMPIAR and CryoET
+  Data Portal tomograms (47 datasets, 1,300 tomograms). 22,822 manually annotated subtomogram slabs (160 x 160 x
+  32 voxels, labelled in Ais) cover 24 features (membrane, ribosome, microtubule, actin, chromatin, nuclear pore,
+  mitochondrion, ...), one feature per slab; each is given in up to six processed versions (raw, odd/even half-sets,
+  Noise2Noise, IsoNet2, DeepDeWedge). Fully 3D 160-cube labels are added for ribosomes, microtubules and TRiC. 27
+  tar.gz archives, 24 per feature plus 3 for the 3D cubes.
 landing_url: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD4516
 doi: 10.6019/S-BIAD4516
 repository: BioImageArchive
@@ -19,8 +18,7 @@ authors:
 - Tom Hale
 - Matteo Allegretti
 publications:
-- title: 'Easymode: general pretrained networks for cellular cryo-ET enable flexible approaches to subtomogram
-    averaging'
+- title: 'Easymode: general pretrained networks for cellular cryo-ET enable flexible approaches to subtomogram averaging'
   doi: 10.64898/2026.05.19.726344
   url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.64898%2F2026.05.19.726344%22&format=json&resultType=core&pageSize=3
 date_published: '2026-12-01'
@@ -28,14 +26,11 @@ imaging:
   modality:
   - cryo-ET
   dimensionality: 3D
-  voxel_size_nm:
-    x: 1.0
-    y: 1.0
-    z: 1.0
+  voxel_size_nm: null
   channels: 1
   organism: []
-  sample: Subtomograms extracted from many published in situ and in vitro cryo-ET tomograms (EMPIAR and
-    CryoET Data Portal depositions); sample composition differs per source
+  sample: Subtomograms extracted from many published in situ and in vitro cryo-ET tomograms (EMPIAR and CryoET Data
+    Portal depositions); sample composition differs per source
   labels_stains: []
 data:
   formats:
@@ -50,10 +45,9 @@ annotations:
   types:
   - semantic-segmentation
   coverage: sparse
-  format: 8-bit MRC label boxes in folder y (0 background, 1 feature, 2 ignore), one per subtomogram, same
-    file name as the images in x_raw, x_even, x_odd, x_n2n, x_iso, x_ddw; metadata.json holds pixel
-    size and box size
-  source: manual
+  format: 8-bit MRC label boxes in folder y (0 background, 1 feature, 2 ignore), one per subtomogram, same file
+    name as the images in x_raw, x_even, x_odd, x_n2n, x_iso, x_ddw; metadata.json holds pixel size and box size
+  source: mixed
 ml:
   tasks:
   - segmentation
@@ -70,18 +64,81 @@ provenance:
   - https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4516
   - https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4516/files?limit=100
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.64898%2F2026.05.19.726344%22&format=json&resultType=core&pageSize=3
-  confidence: 0.8
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: true
-  last_checked: '2026-12-01T18:00:00Z'
-notes: 'Pixel sizes differ per feature: most at 10 A/px (1 nm, used for voxel_size_nm), some at 20, 30 or 50
-  A/px, each stated in the per-archive metadata.json. Size is the sum of the 27 unique archives in the
-  BioStudies file API. Each slab is labelled only for its one feature, and only a central slice (sometimes
-  adjacent slices) is annotated, so coverage is sparse; the 3D cubes for ribosome, microtubule and TRiC
-  carry labels predicted by the 2D-trained networks and post-processed, not drawn by hand. n_items
-  counts the 22,822 annotated slabs (130,548 image boxes in all versions). Organism not set: the study
-  lists Homo sapiens as a placeholder for many source datasets ("various"). Paper full text is a
-  preprint not available in Europe PMC; only the abstract and the study description were read. Tar archives
-  could not be listed (download host unreachable from the sandbox); layout is from the study description.'
+  annotations_verified: false
+  last_checked: '2026-12-01T18:55:00Z'
+notes: 'Voxel size differs per archive (metadata.json apix, checked for all 27): 1 nm = actin, atp_synthase, chromatin,
+  ferritin, impdh, intermediate_filament, membrane, microtubule, mip, prohibitin, proteasome, ribosome, tric, vault
+  and the 3 *_3d cubes (MRC header); 2 nm = cytoplasmic_granule, ice_particles, mitochondrial_granule; 3 nm = lipid_droplet,
+  npc, nuclear_envelope, void; 5 nm = cytoplasm, mitochondrion, nucleus. enricher: voxel_size_nm set to null (was
+  1 nm for all). Annotation source mixed: 2D slab labels (y/) drawn in Ais on x_n2n; 3D cube labels predicted by
+  the networks. Coverage sparse: one feature per slab, central slice(s) only. n_items = 22,822 slabs (sum of n_samples).
+  Organism not set: the study lists Homo sapiens as a placeholder for many sources ("various").'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "Files/                                31 files  263.4 GB\n  <feature>.tar.gz   x24  (actin, atp_synthase,\
+      \ chromatin, cytoplasm, cytoplasmic_granule, ferritin,\n                           ice_particles, impdh, intermediate_filament,\
+      \ lipid_droplet, membrane,\n                           microtubule, mip, mitochondrial_granule, mitochondrion,\
+      \ npc, nuclear_envelope,\n                           nucleus, prohibitin, proteasome, ribosome, tric, vault,\
+      \ void)\n    <feature>/metadata.json\n    <feature>/x_odd/<hash>.mrc   (then x_even, x_raw, x_n2n, x_iso,\
+      \ x_ddw, y; order beyond x_odd not read)\n  tric_3d.tar.gz, ribosome_3d.tar.gz, microtubule_3d.tar.gz\n  \
+      \  <name>_3d/x_raw/<hash>.mrc ...\n  file_list.json/.tsv, file_list_annotations.json/.tsv"
+    n_files: 31
+    listing_complete: false
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/516/S-BIAD4516/Files/mip.tar.gz
+    size_bytes: 2459109862
+    description: Smallest whole archive (mip, 302 slabs in 6 image versions plus labels); tar.gz members cannot
+      be fetched one by one
+  arrays:
+  - role: raw
+    path_pattern: '*/x_*/*.mrc'
+    format: mrc
+    axes: zyx
+    shape:
+    - 32
+    - 160
+    - 160
+    shape_varies: true
+    dtype: float16
+    compression: none
+    value_range:
+    - -5.22
+    - 5.05
+    normalization: standardized
+    alignment: not-applicable
+    alignment_notes: slab boxes 160x160x32 (box_depth 16 + z_jitter 16); *_3d archives hold 160^3 cubes (MRC mode
+      12, float16). Flavours x_raw, x_even, x_odd, x_n2n, x_iso, x_ddw share file names
+  - role: label
+    path_pattern: '*/y/*.mrc'
+    format: mrc
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: uint8
+    compression: none
+    normalization: none
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: feature (named by the archive)
+    - id: 2
+      name: ignore
+    alignment: same-grid
+    alignment_notes: y/<hash>.mrc pairs with x_*/<hash>.mrc of the same archive (study description); labels drawn
+      on x_n2n (metadata annotated_flavour). Not seen in a file.
+  notes: 'Listing: tools/listing.py on the HTTP index (31 files, rounded sizes); the BioStudies files API gives
+    exact sizes of the 27 archives, sum 264,166,198,536 B (page-stated). Archives are tar.gz, so no member can be
+    read without streaming from the start: streamed the first 87 MB of mip.tar.gz (metadata.json + 53 x_odd boxes;
+    one sampled: float16, 32x160x160, range -5.22..5.05, mean ~0, MRC 10 A/px), and the first 256 KB of every archive
+    for metadata.json (apix, n_samples, normalization global_mad, image_dtype float16) and the 3D cubes MRC headers
+    (160^3, mode 12, 10 A). The label folder y/ lies beyond the sample budget; its dtype, encoding and pairing come
+    from the study description. No single archive for the whole dataset: 27 direct files under the Files/ folder.'
