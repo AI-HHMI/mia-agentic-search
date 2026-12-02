@@ -20,7 +20,7 @@ imaging:
   - brightfield
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 1
   organism:
   - Homo sapiens
   sample: Scratch assays of the endothelial line EA.hy926 (imaged 0, 8, 12, 24 h after the scratch) and the ovarian carcinoma
@@ -39,8 +39,9 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: COCO instance-segmentation JSON (coco_partitions_v3/) and YOLO polygon .txt labels; single class (wound gap)
-  source: mixed
+  format: COCO instance-segmentation JSON (coco_partitions_v3/, category 1 "center") and YOLO polygon .txt labels (class 0
+    "wound"); single class (wound gap)
+  source: proofread
 ml:
   tasks:
   - segmentation
@@ -56,15 +57,97 @@ provenance:
   evidence_urls:
   - https://zenodo.org/api/records/23453791
   - https://zenodo.org/api/records/23453791/files/dataset.zip/content
+  - https://zenodo.org/records/23453791/files/dataset.zip
   confidence: 0.85
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-02T06:20:00Z'
+  last_checked: '2026-12-02T06:55:00Z'
 notes: 'dataset.zip (3.7 GB, listed with peek_archive) holds dataset_v3/images/{train,val,test}, YOLO labels, and COCO partitions;
-  its README gives the counts and splits. This is v3.0.0 of the deposit; v1/v2 are superseded (different partitions, same images).
-  Annotations drawn with SAM assistance by four annotators then reviewed by one observer. 1,248 images are 2,452x2,056 px and
-  115 exist only as 640x640 central crops. The accompanying manuscript is submitted and has no DOI yet, so no paper was read;
-  pixel size, microscope and objective are not stated on the Zenodo page or the dataset README. The zip is sizeable (3.7 GB);
-  other zip files in the record (models, code, reference-standard measurements) are not part of the image dataset.'
+  its README gives the counts and splits. This is v3.0.0 of the deposit; v1/v2 are superseded (different partitions, same
+  images). Annotations drawn with SAM assistance by four annotators then reviewed by one observer. 1,248 images are 2,452x2,056
+  px and 115 exist only as 640x640 central crops. The accompanying manuscript is submitted and has no DOI yet, so no paper
+  was read; pixel size, microscope and objective are not stated on the Zenodo page or the dataset README. The zip is sizeable
+  (3.7 GB); other zip files in the record (models, code, reference-standard measurements) are not part of the image dataset.
+  enricher: annotations.source proofread (was mixed; SAM-assisted, reviewed and corrected by one observer). enricher: channels
+  1 (grey PNG headers).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "dataset.zip (3,679,978,805 B, 2,734 members)\n  LICENSE-CC-BY-4.0.txt, data_v3.yaml\n  coco_partitions_v3/  instances_{train,val,test}.json\
+      \   3 files   4.5 MB\n  data/  mapping_dataset_v3_poco.csv, skov_field_correction.csv\n  dataset_v3/README.md\n  dataset_v3/images/train/\
+      \  903 .png   2.4 GB\n  dataset_v3/images/val/    213 .png   618.3 MB\n  dataset_v3/images/test/   247 .png   676.1\
+      \ MB\n  dataset_v3/labels/train/  903 .txt   4.3 MB\n  dataset_v3/labels/val/    213 .txt   1.0 MB\n  dataset_v3/labels/test/\
+      \   247 .txt   1.2 MB\nNot part of the image dataset (same Zenodo record, 6 files, 5,884,726,561 B):\n  models_yolo.zip,\
+      \ models_unet.zip, reference_standard.zip, code.zip, NOTICE"
+    n_files: 2734
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/23453791/files/dataset.zip::dataset_v3/images/val/75geo1_2_png.rf.ikJJwdU2sRMteDT7nrjh.png
+    - https://zenodo.org/records/23453791/files/dataset.zip::dataset_v3/labels/val/75geo1_2_png.rf.ikJJwdU2sRMteDT7nrjh.txt
+    size_bytes: 2330346
+    description: One validation image (2056x2452 uint8 grey PNG) and its YOLO polygon label (zip members).
+  arrays:
+  - role: raw
+    path_pattern: dataset.zip::dataset_v3/images/*/*.png
+    format: png
+    axes: yx
+    shape:
+    - 2056
+    - 2452
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 37
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Greyscale PNG (colour type gray). 1,248 images are 2452x2056 px; 115 exist only as a 640x640 export (central
+      square of the raw frame, resized), marked recorte_640 = 1 in data/mapping_dataset_v3_poco.csv (README).
+  - role: label
+    path_pattern: dataset.zip::dataset_v3/labels/*/*.txt
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: none
+    encoding: polygons
+    classes:
+    - id: 0
+      name: wound
+    alignment: same-grid
+    alignment_notes: 'Pairing: dataset_v3/labels/<split>/<stem>.txt for dataset_v3/images/<split>/<stem>.png. YOLO segmentation
+      text, one line per polygon: class id then normalized x y pairs in [0,1] (relative to image width/height). 150 closed-wound
+      negatives have no polygon (README). Class name from data_v3.yaml.'
+  - role: label
+    path_pattern: dataset.zip::coco_partitions_v3/instances_*.json
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: none
+    encoding: polygons
+    classes:
+    - id: 1
+      name: center
+    alignment: same-grid
+    alignment_notes: COCO instance segmentation, one file per split (train 903 images / 892 annotations, val 213/222, test
+      247/236). Polygons in pixel coordinates of the image (images[].width/height 2452x2056). Category 0 "centers" is the
+      Roboflow supercategory; annotations use id 1 "center" (= wound gap). Same polygons as the YOLO labels (README).
+  notes: 'Listing: Zenodo API plus dataset.zip central directory (exact sizes, complete); size_bytes counts dataset.zip only,
+    the record''s other zips are models/code. Headers: 2 val PNGs probed (2056x2452, gray, uint8). Sample: one val PNG (2,326,349
+    B): min 37, max 255, mean 125.4, std 31.1, p1 68, p99 227; value_range is from that one sample. Label .txt read via peek_archive
+    (YOLO polygon, normalized coordinates); COCO header read from instances_val.json. Not converted: 2D (miao layout is 3D
+    only for now) and no pixel size. Voxel size not found; checked: PNG headers (no pHYs reported), Zenodo API description,
+    dataset_v3/README.md, code.zip README and protocols (WHST protocol removes the ImageJ scale and measures in pixels^2),
+    Hugging Face model card (5x objective only) and Space README; no paper (manuscript submitted, no DOI).'
