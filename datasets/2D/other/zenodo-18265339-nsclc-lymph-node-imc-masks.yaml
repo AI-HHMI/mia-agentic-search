@@ -1,12 +1,11 @@
 schema_version: '1.2'
 id: zenodo-18265339-nsclc-lymph-node-imc-masks
-title: Imaging Mass Cytometry dataset of lymph node tissue of patients undergoing curative-intent resection
-  for non-small cell lung cancer
+title: Imaging Mass Cytometry dataset of lymph node tissue of patients undergoing curative-intent resection for non-small
+  cell lung cancer
 short_name: NSCLC lymph node IMC with cell masks
-description: Imaging mass cytometry (40 metal-conjugated antibodies, 1 um resolution) of lymph node tissue
-  from patients undergoing resection for non-small cell lung cancer. The steinbock output holds 112 ROIs
-  with image stacks, DeepCell cell masks, intensities, graphs and cell tables; raw Hyperion .txt files are
-  provided separately.
+description: Imaging mass cytometry (40 metal-conjugated antibodies, 1 um resolution) of lymph node tissue from patients undergoing
+  resection for non-small cell lung cancer. The steinbock output holds 112 ROIs with image stacks, DeepCell cell masks, intensities,
+  graphs and cell tables; raw Hyperion .txt files are provided separately.
 landing_url: https://zenodo.org/records/18265339
 doi: 10.5281/zenodo.18265339
 repository: Zenodo
@@ -44,8 +43,7 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: Steinbock_Result/masks_deepcell/<ROI>.tiff (cell label images, one per ROI), plus cells.csv/h5ad
-    tables
+  format: Steinbock_Result/masks_deepcell/<ROI>.tiff (cell label images, one per ROI), plus cells.csv/h5ad tables
   source: automatic
 ml:
   tasks:
@@ -68,12 +66,76 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-03T12:30:00Z'
-notes: 'Zenodo lists 4 files (24.9 GB): Raw_IMC_TXT.zip (7.9 GB raw Hyperion text exports), Steinbock_Result.zip
-  (16.2 GB), an R SpatialExperiment .rds and a README. Steinbock_Result.zip listing (5,719 files): img/, masks_deepcell/,
-  intensities/, regionprops/, neighbors/, graphs/, ome/ (112 files each, 112 ROIs), plus cells.csv/h5ad/fcs,
-  panel.csv and the runSteinbock.sh script. Masks come from the steinbock DeepCell step (pre-trained model),
-  so source is automatic. Spatial resolution 1 um and the 40-antibody panel are from the record description;
-  image stack depth and mask pixel type were not checked (tools/probe.py cannot read zip members). No linked
-  paper was found on the record, so no publication is listed. IMC modality recorded as other. n_items counts
-  ROIs (112).'
+  last_checked: '2026-12-03T11:20:00Z'
+notes: 'Zenodo lists 4 files (24.9 GB): Raw_IMC_TXT.zip (7.9 GB raw Hyperion text exports), Steinbock_Result.zip (16.2 GB),
+  an R SpatialExperiment .rds and a README. Steinbock_Result.zip listing (5,719 files): img/, masks_deepcell/, intensities/,
+  regionprops/, neighbors/, graphs/, ome/ (112 files each, 112 ROIs), plus cells.csv/h5ad/fcs, panel.csv and the runSteinbock.sh
+  script. Masks come from the steinbock DeepCell step (pre-trained model), so source is automatic. Spatial resolution 1 um
+  and the 40-antibody panel are from the record description; enricher: sampled stack is 40 channels, mask uint16. No linked
+  paper was found on the record, so no publication is listed. IMC modality recorded as other. n_items counts ROIs (112).'
+technical:
+  method: sample
+  inspected_at: '2026-12-03T11:20:00Z'
+  inspected_urls:
+  - https://zenodo.org/api/records/18265339
+  - https://zenodo.org/api/records/18265339/files/Steinbock_Result.zip/content
+  bytes_downloaded: 4627791
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/18265339  (4 files, 24.9 GB)\n  README.txt\n  Raw_IMC_TXT.zip                7.9 GB  raw Hyperion\
+      \ .txt exports\n  Xi_IMC_Analysis_Result.rds     0.73 GB SpatialExperiment\n  Steinbock_Result.zip           16.2 GB\
+      \ (56.1 GB uncompressed, 5,719 members)\n    Steinbock_Result/\n      panel.csv  runSteinbock.sh  scripts/  cells.h5ad\n\
+      \      img/<ROI>.tiff               112  multichannel stacks (17-896 MB)\n      ome/<ROI>.ome.tiff           112\n\
+      \      masks_deepcell/<ROI>.tiff    112  cell masks\n      histocat/<ROI>/<metal>_<marker>.tiff  4,592 (41 per ROI)\n\
+      \      intensities/ regionprops/ neighbors/ cells_csv/ cells_fcs/ cells_h5ad/ graphs/  112 each\n<ROI> = Patient<id>-<node>_ROI_<nnn>_<k>"
+    n_files: 4
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/18265339/files/Steinbock_Result.zip/content::Steinbock_Result/img/Patient18-5_ROI_003_3.tiff
+    - https://zenodo.org/api/records/18265339/files/Steinbock_Result.zip/content::Steinbock_Result/masks_deepcell/Patient18-5_ROI_003_3.tiff
+    size_bytes: 17243602
+    description: 'Smallest ROI Patient18-5_ROI_003_3: 40-channel steinbock image stack and its DeepCell cell mask (sizes uncompressed).'
+  arrays:
+  - role: raw
+    path_pattern: Steinbock_Result/img/*.tiff
+    format: tiff
+    axes: cyx
+    shape:
+    - 40
+    - 188
+    - 566
+    shape_varies: true
+    dtype: float32
+    compression: unknown
+    value_range:
+    - 0.0
+    - 100.0
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: steinbock img/ stack, 40 pages = the 40 kept channels of panel.csv (41 rows); tifffile reports CYX. Max
+      exactly 100.0 in the sample, possibly clipped; not documented.
+  - role: label
+    path_pattern: Steinbock_Result/masks_deepcell/*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 188
+    - 566
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 1531
+    encoding: instance-ids
+    classes: null
+    n_ids_observed: 1531
+    alignment: same-grid
+    alignment_notes: 'Pairing: masks_deepcell/<ROI>.tiff <-> img/<ROI>.tiff (same name); Y/X equal in the sample.'
+  notes: 'Zenodo listing complete: 4 files, 24,859,339,434 B = size_bytes (file-listing). Steinbock_Result.zip index read
+    (5,719 members). Probed the mask (188x566 uint16, uncompressed, imagej); img/ and ome/ members are deflated, so not probed;
+    sampled image (40x188x566 float32, 0..100, 56% zeros) and mask (0..1531, 1532 unique). Value ranges from one sample. histocat/
+    holds the same channels as single-page TIFFs per ROI. Voxel size 1000 nm kept (Zenodo description: "imaged using the Hyperion
+    Imaging System at a spatial resolution of 1 um"). One direct archive covers images + masks, but the dataset is 4 files,
+    so data.download_url stays null.'
