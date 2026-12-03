@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: zenodo-22763120-bbbc021-processed-nuclei-cytoplasm-masks
 title: Processed BBBC021 high-content images with nuclear and cytoplasmic segmentation
 short_name: BBBC021 nuclei and cytoplasm masks (fluorescence)
-description: A processed subset of BBBC021 (MCF-7 cells stained for actin, beta-tubulin and DAPI). Each sample
-  folder (named <id>_<compound>) holds a 3-channel image.tif, per-channel PNG slices and a segmentation/ folder
-  with nuclei.tif, cytoplasm.tif and cyto.tif masks. Released as an 87-part split zip (2.69 GB reassembled).
+description: A processed subset of BBBC021 (MCF-7 cells stained for actin, beta-tubulin and DAPI). Each sample folder
+  (named <id>_<compound>) holds a 3-channel image.tif, per-channel PNG slices and a segmentation/ folder with nuclei.tif,
+  cytoplasm.tif and cyto.tif masks. Released as an 87-part split zip (2.69 GB reassembled).
 landing_url: https://zenodo.org/records/22763120
 doi: 10.5281/zenodo.22763120
 repository: Zenodo
@@ -21,7 +21,10 @@ authors:
 - Jinzhuo Wang
 - Liangyi Chen
 - He Sun
-publications: []
+publications:
+- title: Biologically grounded cell profiling across microscopy modalities
+  doi: 10.64898/2026.09.23.753678
+  url: https://doi.org/10.64898/2026.09.23.753678
 date_published: '2026-09-15'
 imaging:
   modality:
@@ -40,17 +43,18 @@ data:
   formats:
   - tiff
   - png
-  size_bytes: 2888492157
-  n_items: null
+  size_bytes: 2886648092
+  n_items: 3552
   access: open
   download_url: null
   download_method: http
 annotations:
   present: true
   types:
-  - other
+  - instance-segmentation
   coverage: dense
-  format: segmentation/nuclei.tif, cytoplasm.tif and cyto.tif per sample folder (TIFF masks)
+  format: 'per sample folder: segmentation/nuclei.tif (nucleus instance IDs), cyto.tif (whole-cell instance IDs)
+    and cytoplasm.tif (cyto.tif with nuclear pixels set to 0, same IDs); uint16 TIFF'
   source: unknown
 ml:
   tasks:
@@ -68,17 +72,119 @@ provenance:
   - https://zenodo.org/records/22763120
   - https://zenodo.org/api/records/22763120
   - https://zenodo.org/api/records/22763120/files/README_REASSEMBLE.txt/content
-  confidence: 0.55
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.64898%2F2026.09.23.753678%22&format=json&resultType=core&pageSize=3
+  confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-03T08:00:00Z'
-notes: 'Derived from BBBC021 (Caie et al. 2010; distinct from the catalog record bbbc021-mcf7-compound-moa, which
-  is the original MoA-labelled images, while this one adds nuclei and cytoplasm masks). Folder listing comes
-  from the local headers of the first 2 MB of dataset.zip.part_00 (the zip is split into 87 parts, so the
-  central directory was not read); the sample count, mask type (instance labels vs binary) and how the masks
-  were produced (manual or automatic) are not stated on the record, which has no paper and no README beyond
-  reassembly instructions. Pixel size not stated here; not taken from BBBC021 since the images are processed.
-  n_items and download_url left null: the data is 87 parts (dataset.zip.part_00..86) to be concatenated.
-  Annotation type is other because mask contents were not opened (labels vs binary unknown).'
+  last_checked: '2026-12-03T08:05:00Z'
+notes: 'Derived from BBBC021 (Caie et al. 2010); distinct from catalog record bbbc021-mcf7-compound-moa (original
+  MoA images), this one adds masks. Pixel size not stated; not taken from BBBC021 since the images are processed
+  512x512 RGB. Mask source (manual/automatic) not stated. download_url null: the zip is split into 87 parts (dataset.zip.part_00..86,
+  cat to reassemble). enricher: annotation type instance-segmentation from sampled masks (was other); n_items 3552
+  and size from zip central directory / Zenodo file listing (was null / 2888492157, the README figure, which does
+  not match the parts); paper = MorphAgent bioRxiv preprint (same authors; Zenodo text says data prepared for MorphAgent),
+  full text not read (429).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "dataset.zip.part_00 .. dataset.zip.part_86   87 parts (86 x 33554432 B + 966514 B); cat -> dataset.zip\
+      \ (2886647666 B)\nREADME_REASSEMBLE.txt\ndataset.zip contents (39075 entries, 4127086684 B uncompressed):\n\
+      dataset/\n  bbbc021_documentation.txt        (Chinese; describes an older 568-sample version)\n  metadata_subset.csv\
+      \              (3552 rows: plate, well, compound, concentration, MoA)\n  <n>_<compound>/                 \
+      \ x 3552\n    image.tif                      512x512x3 uint8 RGB = Actin, Tubulin, DAPI\n    slices/slice_0000_Actin_F_actin.png\n\
+      \    slices/slice_0001_Tubulin_beta_tubulin.png\n    slices/slice_0002_DAPI.png\n    slices/channel_mapping.json\n\
+      \    segmentation/nuclei.tif\n    segmentation/cyto.tif\n    segmentation/cytoplasm.tif"
+    n_files: 88
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: dataset/*/image.tif
+    format: tiff
+    axes: yxc
+    shape:
+    - 512
+    - 512
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'RGB TIFF (photometric RGB, 3 samples/pixel); per docs and channel_mapping.json samples are
+      channels Actin, beta-tubulin, DAPI, so c. Pairing: masks in the same sample folder under segmentation/.'
+  - role: label
+    path_pattern: dataset/*/segmentation/nuclei.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    normalization: none
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: same 512x512 grid as image.tif of the same folder; nucleus IDs are independent of cyto.tif
+      IDs (7% pixel ID agreement in the sample)
+    value_range:
+    - 0
+    - 99
+  - role: label
+    path_pattern: dataset/*/segmentation/cyto.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    normalization: none
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: same 512x512 grid as image.tif of the same folder; whole-cell instance IDs
+    value_range:
+    - 0
+    - 105
+  - role: label
+    path_pattern: dataset/*/segmentation/cytoplasm.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    normalization: none
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: same grid; equals cyto.tif with nuclear pixels (nuclei.tif > 0) set to 0, same ID set (checked
+      in the sample)
+    value_range:
+    - 0
+    - 105
+  notes: 'Size = Zenodo file listing (88 files, 2886648092 B, complete). The zip is split into 87 raw byte parts,
+    so no part is a readable zip on its own: the enricher read the end-of-central-directory and the 4.5 MB central
+    directory from parts 85-86 by range requests (39075 entries, 3552 sample folders) and extracted docs + one sample
+    (dataset/6179_quercetin, 812 KB) by range requests into part_00. value_range from that one sample. Masks: uint16
+    instance IDs, ~100 objects per field; how they were made is not stated (docs do not mention masks; the paper
+    full text was not readable). Raw normalization unknown (uint8 0-255, processed from PNGs per the docs). bbbc021_documentation.txt
+    says 568 samples / 512x512 uint8 - stale count, the archive holds 3552. No sample unit: TensorSwitch cannot
+    read members of a split zip (zip::member on a part fails: no EOCD); no unsplit archive or per-file copy on Zenodo
+    (API lists only the parts + README). Voxel size not found; checked: TIFF headers (masks 1/1 no unit, image none),
+    Zenodo API/description, README_REASSEMBLE.txt, bbbc021_documentation.txt, channel_mapping.json, paper abstract
+    (full text: bioRxiv 429). Not taken from BBBC021 upstream: the docs say these are 512x512 RGB TIFFs converted
+    from processed PNGs, not the original files. slices/*.png (per-channel copies of image.tif) are left out of
+    arrays.'
