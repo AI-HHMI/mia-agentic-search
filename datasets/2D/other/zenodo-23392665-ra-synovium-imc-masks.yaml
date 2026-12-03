@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: zenodo-23392665-ra-synovium-imc-masks
 title: Raw IMC images associated with De Lima et al. 2025, Ann Rheum Dis.
 short_name: Rheumatoid synovium IMC with cell masks
-description: Raw imaging mass cytometry images of 40 regions of interest from rheumatoid arthritis synovial
-  tissue. Each ROI folder holds one TIFF per channel plus one cell segmentation mask TIFF, and each patient
-  folder has per-ROI FCS single-cell files.
+description: Raw imaging mass cytometry images of 40 regions of interest from rheumatoid arthritis synovial tissue. Each ROI
+  folder holds one TIFF per channel plus one cell segmentation mask TIFF, and each patient folder has per-ROI FCS single-cell
+  files.
 landing_url: https://zenodo.org/records/23392665
 doi: 10.5281/zenodo.23392665
 repository: Zenodo
@@ -13,8 +13,8 @@ authors:
 - Julie De Lima
 - Frédéric Blanchard
 publications:
-- title: Spatial mapping of rheumatoid arthritis synovial niches reveals a LYVE1+ macrophage network associated
-    with response to therapy
+- title: Spatial mapping of rheumatoid arthritis synovial niches reveals a LYVE1+ macrophage network associated with response
+    to therapy
   doi: 10.1016/j.ard.2025.07.019
   url: https://doi.org/10.1016/j.ard.2025.07.019
 date_published: '2026-10-15'
@@ -23,7 +23,7 @@ imaging:
   - other
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 44
   organism:
   - Homo sapiens
   sample: rheumatoid arthritis synovial biopsies
@@ -64,10 +64,79 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-03T13:30:00Z'
-notes: 'Zip listing (1,846 files, 2.5 GB uncompressed): 40 ROI folders grouped by patient (data_tiff/<patient>/<ROI>/),
-  each with one TIFF per channel plus one mask TIFF. The record text says 46 TIFFs per ROI (34 channels used in the study plus 1 mask), but 1,800 TIFFs / 40 ROIs is 45 per ROI, so the channel count is unclear and left null. Mask file names
-  (..._ilastik_s2_Probabilities_mask.tiff) suggest an ilastik plus CellProfiler pipeline, but the record
-  does not describe the segmentation and the paper full text is not open access (abstract only), so mask
-  source is unknown. Pixel size is not stated in the record or the abstract; left null. IMC modality recorded
-  as other.'
+  last_checked: '2026-12-03T11:45:00Z'
+notes: 'Zip listing (1,846 files, 2.5 GB uncompressed): 40 ROI folders grouped by patient (data_tiff/<patient>/<ROI>/), each
+  with one TIFF per channel plus one mask TIFF. The record text says 46 TIFFs per ROI (34 channels used in the study plus
+  1 mask), but 1,800 TIFFs / 40 ROIs is 45 per ROI (44 channel TIFFs incl. background/Xe/Ar/Pb channels + 1 mask); enricher:
+  channels 44 from the zip listing (was null). Mask file names (..._ilastik_s2_Probabilities_mask.tiff) suggest an ilastik
+  plus CellProfiler pipeline, but the record does not describe the segmentation and the paper full text is not open access
+  (abstract only), so mask source is unknown. Pixel size is not stated in the record or the abstract; left null. IMC modality
+  recorded as other.'
+technical:
+  method: sample
+  inspected_at: '2026-12-03T11:45:00Z'
+  inspected_urls:
+  - https://zenodo.org/api/records/23392665
+  - https://zenodo.org/api/records/23392665/files/DeLima2023-IMC-RAW.zip/content
+  bytes_downloaded: 123378
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/23392665  (1 file, 335.5 MB)\n  DeLima2023-IMC-RAW.zip   1,846 members, 2.51 GB uncompressed\n\
+      \    data_tiff/ImageNb_PatientID.xlsx  (+ macOS ._ / .DS_Store files)\n    data_tiff/<patient>/<zone>.fcs          \
+      \            40\n    data_tiff/<patient>/<zone>/                         40 ROI folders, 45 TIFFs each\n      <marker>_<metal>.tiff\
+      \                             44 (e.g. CD45_Y89, DNA1_Ir191, Xe131_Xe131)\n      <sample>_ROI_s0_a<k>_ac_ilastik_s2_Probabilities_mask.tiff\
+      \   1"
+    n_files: 1
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/23392665/files/DeLima2023-IMC-RAW.zip/content::data_tiff/004-H/H-Zone1/CD45_Y89.tiff
+    - https://zenodo.org/api/records/23392665/files/DeLima2023-IMC-RAW.zip/content::data_tiff/004-H/H-Zone1/004-F-H-Londres_ROI_s0_a1_ac_ilastik_s2_Probabilities_mask.tiff
+    size_bytes: 2119424
+    description: 'ROI 004-H/H-Zone1: one channel image (CD45) and the cell mask; a full ROI is the folder''s 44 channel TIFFs
+      + mask (~48 MB).'
+  arrays:
+  - role: raw
+    path_pattern: data_tiff/*/*/*[0-9].tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 697
+    - 760
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 43
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'One single-page TIFF per channel (<marker>_<metal>.tiff), 44 per ROI folder; the glob also matches the
+      mask file, which ends in _Probabilities_mask.tiff. Raw ion counts (Zenodo: "raw IMC images ... exported to one TIFF
+      per channel").'
+  - role: label
+    path_pattern: data_tiff/*/*/*_Probabilities_mask.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 697
+    - 760
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 2076
+    encoding: instance-ids
+    classes: null
+    n_ids_observed: 2076
+    alignment: same-grid
+    alignment_notes: 'One mask per ROI folder, same 697x760 grid as the channel TIFFs in the sample. Pairing: mask and channels
+      share the folder data_tiff/<patient>/<zone>/.'
+  notes: 'Zenodo lists one file (DeLima2023-IMC-RAW.zip, 335,516,201 B = size_bytes, file-listing). Zip index read (1,846
+    members; 40 ROI folders x 45 TIFFs). Probed and sampled CD45_Y89 (697x760 uint16 uncompressed, 0..43, 14 values; integer
+    ion counts) and the mask (uint16, 0..2076, 2077 unique). Value ranges from one sample. normalization none: the record
+    calls these raw IMC exports. Voxel size not found; checked: TIFF headers (no calibration), Zenodo API description, Europe
+    PMC (journal paper not open access; abstract only), bioRxiv preprint 10.1101/2023.10.20.563040 (XML HTTP 429, Europe PMC
+    PDF HTTP 403). Mask source: file names suggest ilastik pixel probabilities + segmentation, but no source read states the
+    method.'
