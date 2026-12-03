@@ -1,6 +1,7 @@
 schema_version: '1.2'
 id: dataverseno-jvcd3t-lsec-sem-fenestrae-seg
-title: Supporting Data for U-Net for Segmentation of Liver Sinusoidal Endothelial Cells in 2D Scanning Electron Microscopy Images
+title: Supporting Data for U-Net for Segmentation of Liver Sinusoidal Endothelial Cells in 2D Scanning Electron Microscopy
+  Images
 short_name: LSEC fenestrae segmentation (SEM)
 description: 66 grayscale SEM images of liver sinusoidal endothelial cells (33 train, 11 validation, 22 test) with manually
   drawn binary masks of fenestrae, plus Noise2Void-denoised copies, cell and nucleus ROIs, predicted masks of three methods,
@@ -40,14 +41,14 @@ data:
   size_bytes: 11577315552
   n_items: 66
   access: open
-  download_url: null
+  download_url: https://doi.org/10.18710/JVCD3T
   download_method: http
 annotations:
   present: true
   types:
   - semantic-segmentation
   coverage: dense
-  format: 'Binary TIFF masks (0 = background, 255 = fenestrae) drawn in Fiji; cell and nucleus outlines as ImageJ .roi files'
+  format: Binary TIFF masks (0 = background, 255 = fenestrae) drawn in Fiji; cell and nucleus outlines as ImageJ .roi files
   source: manual
 ml:
   tasks:
@@ -65,15 +66,86 @@ provenance:
   - https://dataverse.no/api/datasets/:persistentId/?persistentId=doi:10.18710/JVCD3T
   - https://dataverse.no/api/access/datafile/310452
   - https://api.crossref.org/works/10.1016/j.micron.2026.104143
-  confidence: 0.7
+  confidence: 0.8
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-03T11:55:00Z'
-notes: 'Details from the authors ReadMe (0_ReadMe.txt, full file list with counts) and the Dataverse API record; the nine ZIPs
-  (uncompressed, 11.6 GB in total, which is size_bytes) could not be listed because the S3 host is blocked here. Splits: 33 train, 11 val
-  (crops of different sizes), 22 test (full 6144 x 4608 px fields); Data/cross_validation holds further images for 6-fold
-  leave-one-replicate-out, count not stated. Pixel size about 9.26 nm (4000 nm bar = 432 px). Organism and sample preparation
-  are not stated in the ReadMe or abstract and the paper is paywalled, so organism is empty. Masks cover fenestrae on intact cell
-  surface only. Files are individually downloadable via dataverse.no/api/access/datafile/<id>; no single archive.'
+  annotations_verified: true
+  last_checked: '2026-12-03T12:10:00Z'
+notes: 'Details from the authors ReadMe (0_ReadMe.txt) and the Dataverse API record. Splits: 33 train, 11 val (crops of different
+  sizes), 22 test (full 6144 x 4608 px fields); Data/cross_validation regroups the same 66 images by biological replicate
+  (biorep_NN_) for 6-fold leave-one-replicate-out. Pixel size about 9.26 nm (ReadMe: 4000 nm scale bar / 432 px). Organism
+  and sample preparation are not stated in the ReadMe, Dataverse metadata or abstract and the paper is paywalled, so organism
+  is empty. Masks cover fenestrae on intact cell surface only. size_bytes = sum of the ten Dataverse files (zips are stored,
+  not deflated). enricher: annotations verified from zip listings and a sampled mask (0/255).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "0_ReadMe.txt                              40 KB\nData_train_val.zip                        484 MB  (132 files,\
+      \ stored)\n  Data/train/{images,images_n2v,masks}/   33 TIFF each (train_img_XX_YY.tif)\n  Data/val/{images,images_n2v,masks}/\
+      \     11 TIFF each (val_img_XX_YY.tif)\nData_test_images_masks_gt_rois.zip        1.23 GB (110 files)\n  Data/test/{images,images_n2v}/\
+      \          22 TIFF each (test_image_XX.tif, 6144x4608)\n  Data/test/masks_gt/                     22 TIFF (test_image_XX_gt.tif)\n\
+      \  Data/test/{rois_cell,rois_nucleus}/     22 ImageJ .roi each\nData_test_masks.zip                       1.92 GB (134\
+      \ files: masks_{unet,ilastik,thr_huang,n2v_*}/ predictions)\nData_test_results.zip                     139 MB  (180\
+      \ files: _results/*.h5 + per-method masks)\nData_cross_validation.zip                 3.05 GB (582 files)\n  Data/cross_validation/{images,images_n2v,masks_gt}/\
+      \  66 TIFF each (biorep_NN_<split>_img_*.tif)\n  Data/cross_validation/{masks_unet_cv,masks_n2v_thr_huang_cv,rois_cell,rois_nucleus,_results}/\n\
+      Data_models.zip                           687 MB  (9 files: U-Net .pth per fold, N2V model)\nIlastik.zip           \
+      \                    4.08 GB (64 files: .ilp project, 21 images/labels)\nFiji.zip 14 KB, Python.zip 280 KB         (analysis\
+      \ scripts)"
+    n_files: 1232
+    listing_complete: true
+  sample:
+    urls:
+    - https://dataverse.no/api/access/datafile/284380::Data/val/images/val_img_01_02.tif
+    - https://dataverse.no/api/access/datafile/284380::Data/val/masks/val_img_01_02.tif
+    size_bytes: 824145
+    description: One validation crop (val_img_01_02) and its binary fenestrae mask, from Data_train_val.zip
+  arrays:
+  - role: raw
+    path_pattern: Data/{train,val,test}/images/*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 2021
+    - 5829
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Grayscale SEM; train/val are crops of variable size (2160x520, 2021x5829 probed), test images 4608x6144.
+      ReadMe says 8- or 16-bit; all probed files are uint8. Noise2Void-denoised copies with the same names in images_n2v/.
+  - role: label
+    path_pattern: Data/{train/masks,val/masks,test/masks_gt}/*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 2021
+    - 5829
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 255
+      name: fenestrae
+    alignment: same-grid
+    alignment_notes: 'Pairing: same file name in images/ and masks/ (train, val); test: images/test_image_XX.tif <-> masks_gt/test_image_XX_gt.tif.
+      Shapes match in every probed pair. Cell/nucleus outlines as ImageJ .roi in rois_cell/, rois_nucleus/ (test, cross_validation).'
+  notes: 'Listing from the zip central directories (range requests on the Dataverse S3 redirect; tools/listing.py does not
+    handle Dataverse, and peek/probe needed a GET-range size lookup because HEAD on the signed S3 URL fails). 10 Dataverse
+    files, 1232 members in total. Probed: val_img_01_03 (2160x520), val_img_05 (2021x5829), test_image_09 (4608x6144) raw
+    + mask, all uint8 deflate TIFF. Sampled val_img_01_03 and val_img_05 pairs (12.8 MB): raw 0-255 (one sample), masks {0,255};
+    val_img_01_03 mask is empty. Prediction masks of U-Net/Ilastik/Huang and model weights are also included (not training
+    labels). No single archive for the whole dataset: files are at dataverse.no/api/access/datafile/<id> (ids in the Dataverse
+    API record); dataverse.no is not on TensorSwitch''s fetch allowlist.'
