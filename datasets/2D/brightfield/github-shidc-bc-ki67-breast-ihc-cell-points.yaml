@@ -41,7 +41,7 @@ imaging:
   - haematoxylin
 data:
   formats:
-  - other
+  - jpeg
   size_bytes: null
   n_items: 2357
   access: on-request
@@ -54,7 +54,8 @@ annotations:
   - classification
   coverage: dense
   format: 'One pixel (cell centre) per annotated cell with a class label: Ki-67 immunopositive, immunonegative or lymphocyte
-    (TIL); 50,861 / 107,647 / 4,490 cells. File format of the images and labels is not stated in the paper or README.'
+    (TIL); 50,861 / 107,647 / 4,490 cells. Per the PathoNet code (preprocessing.py, utils.py), each <name>.jpg has a <name>.json
+    list of cells with x, y and label_id 1-3.'
   source: manual
 ml:
   tasks:
@@ -78,11 +79,67 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: false
-  last_checked: '2026-12-03T08:58:45Z'
+  last_checked: '2026-12-03T10:05:00Z'
 notes: 'Access is on request: the PathoNet README says to email the dataset owners from an institutional address; terms (README):
   scientific research use only, no sharing with third parties without written permission, acknowledge the SHIDC dataset. Kept
   as a well-known Ki-67 benchmark despite on-request access (confidence capped at 0.6). The dataset site shiraz-hidc.com returned
   503 on every attempt, so the file listing, file formats and image dimensions could not be checked; annotations_verified
   is false for that reason. Voxel/pixel size is not stated in the paper or README. The paper figure caption mentions 256x256
   sub-images used for the pipeline, not necessarily the released image size. Checked: GitHub README, arXiv abstract page,
-  full paper text (Methods, dataset statistics).'
+  full paper text (Methods, dataset statistics). enricher: formats jpeg + JSON labels from PathoNet preprocessing/loader code
+  (was other).'
+technical:
+  method: metadata-only
+  inspected_at: '2026-12-03T10:05:00Z'
+  inspected_urls:
+  - https://raw.githubusercontent.com/SHIDCenter/PathoNet/master/README.md
+  - https://raw.githubusercontent.com/SHIDCenter/PathoNet/master/preprocessing.py
+  - https://raw.githubusercontent.com/SHIDCenter/PathoNet/master/utils.py
+  - https://shiraz-hidc.com/
+  bytes_downloaded: 0
+  size_source: unknown
+  layout:
+    tree: null
+    n_files: null
+    listing_complete: false
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: '*.jpg'
+    format: jpeg
+    axes: yxs
+    shape: null
+    shape_varies: null
+    dtype: uint8
+    compression: jpeg
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB JPEG per field of view; README shows a raw image of 4912x3684 px. Format from the PathoNet loader
+      code, not from released files.
+  - role: label
+    path_pattern: '*.json'
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    encoding: points-table
+    classes:
+    - id: null
+      name: immunopositive tumour
+    - id: null
+      name: immunonegative tumour
+    - id: null
+      name: lymphocyte (TIL)
+    alignment: same-grid
+    alignment_notes: 'Pairing: <name>.json next to <name>.jpg (preprocessing.py replaces .jpg by .json). Entries have x, y
+      in image pixels and label_id 1/2/3 (utils.py); class order 1-3 as positive/negative/TIL is from the paper, mapping to
+      ids not confirmed.'
+  notes: 'Metadata only: the dataset is on request (email to SHIDC, research-only terms) and shiraz-hidc.com did not respond
+    (connection failed), so nothing could be listed, probed or sampled. Array formats are inferred from the PathoNet code
+    (jpg + json per image) and the README (raw 4912x3684 px); dtype uint8 from the paper (8-bit RGB). Voxel size not found;
+    checked: README, PathoNet code, record''s paper notes (400x total magnification only, no um/px). No direct download: access
+    by email request only. Size not stated anywhere checked; no estimate without shapes for all files and counts per array.'
