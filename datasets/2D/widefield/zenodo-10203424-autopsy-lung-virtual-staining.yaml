@@ -7,7 +7,8 @@ landing_url: https://zenodo.org/records/10203424
 doi: 10.5281/zenodo.10203424
 repository: Zenodo
 accession: '10203424'
-authors: []
+authors:
+- Li, Yuzhu
 publications:
 - title: Virtual histological staining of unlabeled autopsy tissue
   doi: 10.1038/s41467-024-46077-2
@@ -57,10 +58,95 @@ provenance:
   evidence_urls:
   - https://zenodo.org/api/records/10203424
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10891155/fullTextXML
-  confidence: 0.6
+  - https://raw.githubusercontent.com/liyuzhu1998/Autopsy-Virtual-Staining/main/README.md
+  confidence: 0.65
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-03T16:50:00Z'
-notes: 'Small example set (10 FOVs) released with the paper, intended for testing the virtual-staining model; task is image-to-image translation (virtual H&E staining), so ml.tasks is other. Pixel size not stated: Zenodo says 2048 px is about 333 um (roughly 162 nm/px), so voxel_size_nm is left null; paper Methods give a Leica DMI8 40x/0.95 NA objective with sCMOS camera for autofluorescence and an Aperio AT2 scanner for H&E. Ground truth of views 001-005 is degraded by autolysis. Archive contains .mat inputs/ground truth plus PNG outputs (listed with peek_archive). Checked the Zenodo record, archive listing and paper Methods/Data availability; the paper lists no authors here so authors left empty.'
+  last_checked: '2026-12-03T17:25:00Z'
+notes: 'Small example set (10 FOVs) released with the paper for testing the virtual-staining model; task is image-to-image translation (virtual H&E staining), so ml.tasks is other. Pixel size not stated: Zenodo/README say 2048 px is roughly 333 um, so voxel_size_nm stays null. Ground truth of views 001-005 is degraded by autolysis (README). Inputs and .mat ground truth are MATLAB v5 .mat files (not a listed format); PNGs are the H&E ground truth and network outputs, so formats is [png]. enricher: authors from Zenodo creators (was empty); archive listed, .mat and PNG headers read, one FOV sampled.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                                                        2 files    706.3 MB  .h5 1, .zip 1\n  model_G_iter=87700.h5                                   (trained generator, 48.0 MB)\n  Example_images.zip\nExample_images.zip/Example_images/\n  ground truth/                                            20 files    412.8 MB  .mat 10, .png 10\n    001.mat … 010.mat, example_image_001.png … example_image_010.png\n  input/                                                   10 files    189.3 MB  .mat\n    001.mat … 010.mat\n  output/                                                  10 files     56.3 MB  .png\n    example_image_001.png … example_image_010.png\n  (+ .DS_Store)"
+    n_files: 42
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/10203424/files/Example_images.zip::Example_images/input/006.mat
+    - https://zenodo.org/records/10203424/files/Example_images.zip::Example_images/ground truth/006.mat
+    - https://zenodo.org/records/10203424/files/Example_images.zip::Example_images/ground truth/example_image_006.png
+    size_bytes: 57354721
+    description: 'FOV 006 (well-preserved tissue): autofluorescence input .mat, H&E ground truth .mat and its PNG'
+  arrays:
+  - role: raw
+    path_pattern: Example_images/input/*.mat
+    format: other
+    axes: yxc
+    shape:
+    - 2048
+    - 2048
+    - 2
+    shape_varies: false
+    dtype: float32
+    compression: deflate
+    value_range:
+    - 708
+    - 62104
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: MATLAB v5 .mat, variable `input` (single, 2048x2048x2, zlib-compressed element); channel 1 = DAPI-filter, channel 2 = TxRed-filter autofluorescence (README). Integer-valued floats in sCMOS range, inferred raw counts.
+  - role: target
+    path_pattern: Example_images/ground truth/*.mat
+    format: other
+    axes: yxc
+    shape:
+    - 2048
+    - 2048
+    - 3
+    shape_varies: false
+    dtype: float32
+    compression: deflate
+    value_range:
+    - 0.0384
+    - 1.0
+    normalization: rescaled
+    alignment: same-grid
+    alignment_notes: 'Variable `target` (single RGB H&E, 2048x2048x3, values in [0,1]). Pairs by stem: input/NNN.mat <-> ground truth/NNN.mat <-> ground truth/example_image_NNN.png. Paper Methods: H&E WSI rigidly registered to the autofluorescence WSI, then per-FOV affine registration and centre crop to 2048x2048; residual local misalignment is refined by the registration network during training.'
+  - role: target
+    path_pattern: Example_images/ground truth/example_image_*.png
+    format: png
+    axes: yxs
+    shape:
+    - 2048
+    - 2048
+    - 4
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 9
+    - 255
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: RGBA PNG of the same H&E ground truth (sample mean consistent with the .mat target x255 plus an opaque alpha channel); same 2048x2048 grid as input.
+  - role: other
+    path_pattern: Example_images/output/example_image_*.png
+    format: png
+    axes: yxs
+    shape:
+    - 2048
+    - 2048
+    - 4
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: Virtually stained H&E produced by the released model (network output, not ground truth).
+  notes: 'Listing: Zenodo API, 2 files (706,321,688 B, complete; size includes the 48 MB model .h5); zip has 41 members (40 data files + .DS_Store); n_files counts the .h5 plus zip members. Probed .mat headers (MATLAB 5.0 MAT-file, PCWIN64) and read FOV 006 input and ground-truth .mat with a small MAT-v5 parser (numpy+zlib, 52 MB via range requests); sampled FOV 006 PNGs with tools/sample.py (10.5 MB). Value ranges are from one FOV. .mat axes are MATLAB dims order (rows, cols, channels); TensorSwitch cannot read .mat. Voxel size not found; checked: .mat/PNG headers (none stored), Zenodo API description (only "roughly 333 x 333 um2" per 2048 px), GitHub README, paper Methods (Leica DMI8 40x/0.95, sCMOS; Aperio AT2; FOV ~333 um, 8000 px ~1.3 mm), Data availability. Dataset is 2D, so it is outside the current miao layout.'
