@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: zenodo-24830753-cryoet-synaptic-vesicle-segmentations
 title: Test segmentations of Synaptic Vesicles from Cryo-ET Images of Mouse Hippocampal Tissue
 short_name: Mouse brain synaptic vesicles (cryo-ET)
-description: 52 cryo-electron tomograms (TIFF) of vitrified mouse hippocampal tissue, deposited with multiple
-  segmentation files per tomogram (376 TIFF masks in a segmentations folder) and a sample_groundtruth folder
-  with ground-truth vesicle masks for a few tomograms. Released by the Rosalind Franklin Institute.
+description: 47 cryo-electron tomograms (float32 TIFF z-stacks, 512x512 px, 25-140 slices) of vitrified mouse hippocampal
+  tissue, with 8 binary synaptic-vesicle segmentations per tomogram (376 TIFF masks in segmentations/) and binary ground-truth
+  vesicle masks for 5 tomograms (sample_groundtruth/). Released by the Rosalind Franklin Institute.
 landing_url: https://zenodo.org/records/24830753
 doi: 10.5281/zenodo.24830753
 repository: Zenodo
@@ -17,7 +17,8 @@ authors:
 - Michael Grange
 - Matthew Case
 publications:
-- title: A generalizable and targeted molecular biopsy approach for in situ cryogenic electron tomography of vitreous brain tissue
+- title: A generalizable and targeted molecular biopsy approach for in situ cryogenic electron tomography of vitreous brain
+    tissue
   doi: 10.1016/j.crmeth.2025.101080
   url: https://doi.org/10.1016/j.crmeth.2025.101080
 date_published: '2025-06-16'
@@ -35,17 +36,18 @@ data:
   formats:
   - tiff
   size_bytes: 3388865017
-  n_items: 52
+  n_items: 47
   access: open
-  download_url: https://zenodo.org/api/records/24830753/files/CryoET_Synaptic_Vesicle.zip/content
+  download_url: https://zenodo.org/records/24830753/files/CryoET_Synaptic_Vesicle.zip
   download_method: http
 annotations:
   present: true
   types:
   - semantic-segmentation
   - organelle
-  coverage: dense
-  format: TIFF masks, 376 files named CryoETnnn_pred_N.tif in segmentations/ and CryoETnnn_gt.tiff in sample_groundtruth/
+  coverage: partial
+  format: 'Binary uint8 TIFF masks (0/1) on the tomogram grid: segmentations/CryoETnnn_pred_NNN.tif (8 per tomogram) and sample_groundtruth/CryoETnnn_gt.tiff
+    (5 tomograms)'
   source: unknown
 ml:
   tasks:
@@ -64,18 +66,100 @@ provenance:
   - https://zenodo.org/api/records/24830753
   - https://zenodo.org/api/records/24830753/files/CryoET_Synaptic_Vesicle.zip/content
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12296509/fullTextXML
-  confidence: 0.55
+  confidence: 0.6
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-04T15:15:01Z'
-notes: The Zenodo description is a single sentence ("images and multiple segmentations of the same images"). The zip lists
-  image/ (52 .tiff tomograms, 3984 MB uncompressed), segmentations/ (376 .tif files named CryoETnnn_pred_N.tif, i.e.
-  several predictions per tomogram) and sample_groundtruth/ (only 5 *_gt.tiff files). Who or what produced the
-  numbered segmentations, and the voxel size of these tomograms, are not stated on the Zenodo page; the linked Cell
-  Reports Methods paper (isDerivedFrom) describes vesicle segmentation with Volume Segmantics trained on 22 tomograms with
-  masks from manual annotation plus pseudo-labelling, and bin8 tomograms of 15.84 A pixel size, but the paper's Data
-  availability statement does not mention this Zenodo record, so those details may not apply to this deposit. Treat
-  annotation source and voxel size as unverified. The "pred" files are likely model or annotator predictions rather than
-  gold labels, so only the 5 ground-truth masks are certain training labels.
+  last_checked: '2026-12-04T16:40:00Z'
+notes: 'The Zenodo description is a single sentence ("images and multiple segmentations of the same images"). Zip: image/
+  47 .tiff tomograms, segmentations/ 376 .tif (8 per tomogram), sample_groundtruth/ 5 *_gt.tiff. The CRM paper (isDerivedFrom)
+  trains Volume Segmantics on manual + pseudo-labelled masks of bin8 tomograms (15.84 A pixel size), but its Data availability
+  does not cite this record, so annotation source and voxel size are not settled for this deposit. Ground truth covers 5 of
+  47 tomograms; the pred files are segmentations of unstated origin. enricher: n_items 52 -> 47 (zip listing), coverage partial,
+  download_url = direct zip.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "CryoET_Synaptic_Vesicle.zip (3.39 GB zip; 428 members, 4.04 GB uncompressed)\n  CryoET_Synaptic_Vesicle/image/\
+      \                47 files  4.0 GB   CryoETnnn.tiff (float32 tomogram)\n  CryoET_Synaptic_Vesicle/segmentations/    \
+      \   376 files  56.7 MB  CryoETnnn_pred_NNN.tif (8 per tomogram)\n  CryoET_Synaptic_Vesicle/sample_groundtruth/    5\
+      \ files  0.8 MB   CryoETnnn_gt.tiff (008, 020, 024, 030, 042)"
+    n_files: 1
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/24830753/files/CryoET_Synaptic_Vesicle.zip::CryoET_Synaptic_Vesicle/image/CryoET030.tiff
+    - https://zenodo.org/records/24830753/files/CryoET_Synaptic_Vesicle.zip::CryoET_Synaptic_Vesicle/sample_groundtruth/CryoET030_gt.tiff
+    size_bytes: 99786006
+    description: Tomogram CryoET030 and its ground-truth vesicle mask (smallest tomogram with ground truth)
+  arrays:
+  - role: raw
+    path_pattern: CryoET_Synaptic_Vesicle/image/*.tiff
+    format: tiff
+    axes: zyx
+    shape:
+    - 95
+    - 512
+    - 512
+    shape_varies: true
+    dtype: float32
+    compression: none
+    value_range:
+    - 0.0201
+    - 0.347
+    normalization: rescaled
+    alignment: not-applicable
+    alignment_notes: 'Plain tifffile-written multi-page TIFF (ImageDescription {"shape": [95, 512, 512]}); pages are the tomogram
+      z slices (axes zyx inferred from the files being tomograms). z depth varies per file (25 to ~140 slices).'
+  - role: label
+    path_pattern: CryoET_Synaptic_Vesicle/sample_groundtruth/*_gt.tiff
+    format: tiff
+    axes: zyx
+    shape:
+    - 95
+    - 512
+    - 512
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    classes:
+    - id: 1
+      name: synaptic vesicle
+    alignment: same-grid
+    alignment_notes: image/CryoETnnn.tiff pairs with sample_groundtruth/CryoETnnn_gt.tiff (same stem + _gt); sampled pair
+      has identical shape [95,512,512]. Only 5 tomograms have ground truth.
+  - role: label
+    path_pattern: CryoET_Synaptic_Vesicle/segmentations/*_pred_*.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 95
+    - 512
+    - 512
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    classes:
+    - id: 1
+      name: synaptic vesicle
+    alignment: same-grid
+    alignment_notes: image/CryoETnnn.tiff pairs with every segmentations/CryoETnnn_pred_NNN.tif (8 per tomogram, NNN a running
+      number); sampled CryoET030_pred file has the raw shape [95,512,512]. Origin of these segmentations (model vs annotator)
+      not stated.
+  notes: 'Listing: tools/listing.py on the zip (central directory): 3,388,865,017 B exact, 428 members. Sampled CryoET030.tiff
+    (83.8 MB compressed, float32 [95,512,512], range 0.020-0.347 from this one sample) and CryoET030_gt.tiff (binary 0/1,
+    1.4% foreground) plus one CryoET030_pred file (binary, 1.4% foreground). TIFF headers carry no calibration (XResolution
+    1/1, no unit). Voxel size not found; checked: TIFF tags, Zenodo API record (one-sentence description), zip listing (no
+    README), CRM paper full text (states 15.84 A for bin8 tomograms but does not link this deposit), model record zenodo 15322367
+    (README only), Volume Segmantics repo is a generic tool. Zip members are deflated, so they are read whole, not by header
+    range.'
