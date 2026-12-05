@@ -3,8 +3,7 @@ id: hf-uniparser-em3m-materials-segmentation
 title: 'EM3M: An Electron Micrograph Dataset for Microstructural Segmentation and Generation'
 short_name: EM3M materials micrographs (SEM/TEM)
 description: 5,091 electron micrographs of inorganic and organic materials (over 90% SEM, some TEM) with about 3 million expert-refined
-  polygon instance segmentation annotations plus structured text descriptions and captions; paper reports a 4,128/963 train/test
-  split.
+  polygon instance segmentation annotations plus structured text descriptions and captions; paper reports a 4,128/963 train/test split.
 landing_url: https://huggingface.co/datasets/UniParser/EM3M
 doi: null
 repository: HuggingFace
@@ -28,18 +27,19 @@ imaging:
 data:
   formats:
   - other
-  size_bytes: null
+  size_bytes: 47973478839
   n_items: 5091
   access: open
-  download_url: null
-  download_method: other
+  download_url: https://huggingface.co/datasets/UniParser/EM3M/tree/main/data
+  download_method: http
 annotations:
   present: true
   types:
   - instance-segmentation
-  coverage: unknown
-  format: Polygons; export format not stated; HF card lists Parquet rows
-  source: mixed
+  coverage: partial
+  format: COCO-style instance dicts (id, image_id, category_id, bbox, area, iscrowd, polygon 'segmentation') stored as a numpy-repr
+    string in the Parquet column `label`; only the data_image_captions split has them
+  source: proofread
 ml:
   tasks:
   - segmentation
@@ -56,13 +56,74 @@ provenance:
   - https://huggingface.co/datasets/UniParser/EM3M
   - https://arxiv.org/abs/2508.16239
   - https://arxiv.org/html/2508.16239
-  confidence: 0.6
+  - https://huggingface.co/api/datasets/UniParser/EM3M
+  - https://huggingface.co/datasets/UniParser/EM3M/raw/main/README.md
+  confidence: 0.55
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-05T08:16:28Z'
-notes: Materials-science micrographs, not biological. Pixel size, polygon export format and segmentation file layout not stated
-  on the HF card (viewer shows description/caption splits only) or in the paper text read (last ~13k chars of the HTML not
-  read). Hosted size 48 GB (HF card). Paper full text not available via tools/paper.py; read via arXiv HTML. Paper DOI not
-  confirmed.
+  annotations_verified: true
+  last_checked: '2026-12-05T09:20:00Z'
+notes: 'Materials-science micrographs, not biological; no pixel size in the files, card or paper. enricher: size 47,973,478,839 B from
+  HF file listing (was null). enricher: annotations seen in sampled rows: COCO polygons in data_image_captions (19,016 rows); data_structured_descriptions
+  (9,106 rows) rows sampled had empty labels (coverage partial). enricher: annotations.source proofread (paper Sec. 11: model-assisted,
+  peer-reviewed, expert-audited). CAUTION: HF files are named synthesized_data_*, hold 28,122 rows vs 5,091 real EMs in the paper, and
+  every sampled image is 1024x1024 (paper: real EMs ~2000x2000); whether the images are real or SDXL-generated is not stated. Confidence
+  lowered to 0.55.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                      3 files   2.8 MB  .gitattributes, README.md, em3m.png\ndata/                 103 files  48.0 GB \
+      \ .parquet\n  synthesized_data_image_captions-000NN-of-00075.parquet          75 files (images + captions + COCO polygon labels)\n\
+      \  synthesized_data_structured_descriptions-000NN-of-00028.parquet 28 files (images + attribute descriptions, labels empty in\
+      \ sample)"
+    n_files: 106
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/UniParser/EM3M/resolve/main/data/synthesized_data_image_captions-00000-of-00075.parquet
+    size_bytes: 461930019
+    description: 'one Parquet shard of the data_image_captions split: images (JPEG bytes) with their COCO polygon labels in the same
+      rows'
+  arrays:
+  - role: raw
+    path_pattern: data/synthesized_data_*.parquet
+    format: other
+    axes: yxs
+    shape:
+    - 1024
+    - 1024
+    - 3
+    shape_varies: null
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Parquet `image` column holds JPEG bytes; decoded RGB with near-identical channels (max channel difference 5-13),
+      i.e. grey micrographs stored as RGB.
+  - role: label
+    path_pattern: data/synthesized_data_image_captions-*.parquet
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    normalization: unknown
+    encoding: polygons
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Parquet `label` column, one string per row: a list of COCO annotation dicts whose bbox/polygon coordinates are
+      in pixels of the same row''s image (bboxes within 1024 px). Only category_id 0 seen. Strings are numpy reprs; long polygons are
+      truncated with "..." (7 of 1,763 polygons in 20 rows), so those vertices are lost.'
+  notes: 'Listing: HF tree API, 106 files, 47,973,478,839 B (complete). Parquet is not a schema format, hence format other. Sample:
+    9 rows via the HF datasets-server rows API (~2.3 MB of JPEGs): all 1024x1024x3 uint8, value_range [0,255] from row 0 (rows 1-2:
+    6-230, 9-255). Labels: rows of data_image_captions carry 1-686 instances each (category_id 0, iscrowd 0); data_structured_descriptions
+    rows 0-2 and 5000-5002 had empty labels. Not decoded into masks: the label strings are Python/numpy reprs (not JSON) and some polygons
+    are truncated by numpy''s repr. Voxel size not found; checked: Parquet rows (pixel_size_profile is a particle-size text, not a calibration),
+    HF card, paper (arXiv HTML, Data engine and Sec. 11). Download: Parquet shards are direct (range requests OK, host allowed); no
+    single archive. Open question: whether the released images are the paper''s real EMs or SDXL-synthesized (file names say synthesized_data).'
