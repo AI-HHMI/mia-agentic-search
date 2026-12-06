@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: dataverse-fpk4sn-muscle-glycogen-granules-tem
 title: Human skeletal muscle TEM images with glycogen granule masks (Granules segmenter training set)
 short_name: Muscle glycogen granule masks (TEM)
-description: Transmission EM images of ultrathin sections of human gracilis muscle biopsies, stained with potassium
-  ferrocyanide to show glycogen, with matching binary label masks marking pixels inside glycogen granules. These
-  are the images used to train the "Granules" U-Net segmenter of Rios et al., J Gen Physiol 2024.
+description: Transmission EM images of ultrathin sections of human gracilis muscle biopsies, stained with potassium ferrocyanide
+  to show glycogen, with matching binary label masks marking pixels inside glycogen granules. These are the images used
+  to train the "Granules" U-Net segmenter of Rios et al., J Gen Physiol 2024.
 landing_url: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/FPK4SN
 doi: 10.7910/DVN/FPK4SN
 repository: other
@@ -12,8 +12,8 @@ accession: FPK4SN
 authors:
 - Eduardo Rios
 publications:
-- title: Artificial intelligence approaches to the volumetric quantification of glycogen granules in EM images
-    of human tissue
+- title: Artificial intelligence approaches to the volumetric quantification of glycogen granules in EM images of human
+    tissue
   doi: 10.1085/jgp.202413595
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11233403
 date_published: '2024-05-22'
@@ -25,11 +25,11 @@ imaging:
     x: 0.8
     y: 0.8
     z: null
-  channels: null
+  channels: 1
   organism:
   - Homo sapiens
-  sample: Gracilis muscle biopsies from patients undergoing the caffeine-halothane contracture test, embedded
-    in Embed 812, 50-70 nm sections stained with uranyl acetate, lead citrate and potassium ferrocyanide
+  sample: Gracilis muscle biopsies from patients undergoing the caffeine-halothane contracture test, embedded in Embed
+    812, 50-70 nm sections stained with uranyl acetate, lead citrate and potassium ferrocyanide
   labels_stains:
   - potassium ferrocyanide
   - uranyl acetate
@@ -38,17 +38,17 @@ data:
   formats:
   - png
   size_bytes: 116905961
-  n_items: 89
+  n_items: 88
   access: open
-  download_url: null
+  download_url: https://dataverse.harvard.edu/api/access/dataset/:persistentId/?persistentId=doi:10.7910/DVN/FPK4SN
   download_method: api
 annotations:
   present: true
   types:
   - semantic-segmentation
   coverage: dense
-  format: 8-bit grayscale PNG label masks named NNNNLabeling.png (some NNNNlabeling.png), one per image NNNN.png;
-    1 = pixel inside a glycogen granule, 0 = not.
+  format: 8-bit grayscale PNG label masks named NNNNLabeling.png (some NNNNlabeling.png), one per image NNNN.png; 1 =
+    pixel inside a glycogen granule, 0 = not.
   source: manual
 ml:
   tasks:
@@ -71,13 +71,76 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-06T06:00:00Z'
-notes: 'The Dataverse file list has 178 PNG files (116.9 MB), i.e. about 89 image/mask pairs; the description says
-  90 and the paper says 91 images were labeled, so the exact pair count is uncertain (n_items is taken from the
-  file list). Per the paper, labeled images were recast to 1024 x 1024 pixels at 0.8 nm (originals were 0.4-1.4
-  nm/pixel from three microscopes: two Tecnai F20, one JEOL JEM-1010); whether the deposited PNGs are those
-  recast images is not stated, so the 0.8 nm voxel size is inferred from the paper. Labeling used Labkit in Fiji
-  by four trainers. The same 91 images also trained the companion "Locations" segmenter; the sibling Dataverse
-  record 10.7910/DVN/2VOMKV lists 147 images but no label-mask files, so it was not recorded. Splits (91 train /
-  15 val / 15 test in the paper) are not given as files. The Zenodo glycogen TEM dataset zenodo-18390286 is a
-  different dataset.'
+  last_checked: '2026-12-06T06:10:00Z'
+notes: 'Dataverse lists 178 PNGs (116.9 MB): 90 images NNNN.png and 88 masks NNNNLabeling.png / NNNNlabeling.png; 0027.png
+  and 0049.png have no mask, so 88 image/mask pairs (description says 90, paper says 91 labeled). Paper: labeled images
+  were recast to 1024 x 1024 px at 0.8 nm (originals 0.4-1.4 nm/px, Tecnai F20 x2, JEOL JEM-1010); all 88 masks are 1024
+  x 1024, but 20 raw images are deposited at 2048 x 2048 (see technical.notes), so 0.8 nm holds for the masks and the
+  1024 px images. Labeling with Labkit in Fiji by four trainers. Sibling record 10.7910/DVN/2VOMKV (Locations, 147 images)
+  has no masks. Splits (91/15/15 in the paper) are not given as files. zenodo-18390286 is a different dataset. enricher:
+  n_items 89 -> 88 pairs, channels 1, download_url = Dataverse whole-dataset zip.'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "./  (flat, no folders)\n  NNNN.png            90 files  raw TEM, 8-bit grey\n  NNNN[Ll]abeling.png 88 files\
+      \  masks, 16-bit grey {0,1}\n  total 178 files, 116,905,961 B (Dataverse API file list)"
+    n_files: 178
+    listing_complete: true
+  sample:
+    urls:
+    - https://dataverse.harvard.edu/api/access/datafile/10223776
+    - https://dataverse.harvard.edu/api/access/datafile/10223817
+    size_bytes: 825291
+    description: 0000.png (1024 x 1024 uint8) and its mask 0000Labeling.png (1024 x 1024 uint16, values 0/1); Dataverse
+      datafile access URLs (redirect to S3, range requests work)
+  arrays:
+  - role: raw
+    path_pattern: '[0-9][0-9][0-9][0-9].png'
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 70 of 90 images are 1024 x 1024; 20 (0001, 0008, 0010, 0015, 0017, 0018, 0023, 0025, 0026, 0028,
+      0033, 0049, 0057, 0059, 0062, 0090, 0093, 0097, 0600, 0605; the files > 1.5 MB) are 2048 x 2048 (probed 0001, 0600).
+  - role: label
+    path_pattern: '[0-9][0-9][0-9][0-9][Ll]abeling.png'
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 1
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: glycogen granule
+    alignment: same-grid
+    alignment_notes: 'Pairing: NNNN.png <-> NNNNLabeling.png or NNNNlabeling.png (same 4-digit stem; 0027 and 0049 have
+      no mask). Same grid for the 1024 px images; for the 20 raw images stored at 2048 x 2048 the mask is 1024 x 1024,
+      i.e. scaled 2x (0001.png 2048^2 vs 0001Labeling.png 1024^2; 0600 likewise), so those raw images must be downsampled
+      2x to match.'
+  notes: 'Listing from the Dataverse native API (latestVersion.files, 178 files, exact sizes; tools/listing.py does not
+    read Dataverse). Probed 0000, 0001, 0600, 0737, 0037 (raw) and 0000, 0001, 0600 masks. Sampled 0000.png + 0000Labeling.png
+    (825 KB): raw 0-255 (p1 23, p99 227, saturated at both ends, but whether contrast was stretched is not documented,
+    so normalization unknown); mask uint16 (PIL mode I;16) with only values 0/1 (1.9% foreground). Value ranges are from
+    one sample. Paper says masks were output as byte arrays, but the deposited files are 16-bit. data.download_url is
+    the Dataverse whole-dataset zip (generated on the fly; no range requests, size unknown until fetched); single files
+    at api/access/datafile/<id> are direct and support ranges.'
