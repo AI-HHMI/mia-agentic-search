@@ -3,9 +3,9 @@ id: zenodo-4042171-duke-pam-mouse-brain
 title: Duke PAM Dataset
 short_name: Mouse brain vasculature (photoacoustic microscopy)
 description: In vivo photoacoustic microscopy (532 nm) maximum-amplitude-projection images of mouse brain microvasculature,
-  with a few mouse ear and tumour images, released for deep learning. Three subsets with train/valid splits - raw
-  (uint16 PNG), clean (preprocessed uint8 JPEG) and 128x128 patches of the clean images. No annotations; the associated
-  paper trains reconstruction of artificially undersampled images against the fully sampled ones.
+  with a few mouse ear and tumour images, released for deep learning. Three subsets with train/valid splits - raw (uint16
+  PNG), clean (preprocessed uint8 JPEG) and 128x128 patches of the clean images. No annotations; the associated paper trains
+  reconstruction of artificially undersampled images against the fully sampled ones.
 landing_url: https://zenodo.org/records/4042171
 doi: 10.5281/zenodo.4042171
 repository: Zenodo
@@ -34,7 +34,7 @@ data:
   size_bytes: 812343227
   n_items: 375
   access: open
-  download_url: https://zenodo.org/api/records/4042171/files/raw_train.zip/content
+  download_url: https://zenodo.org/records/4042171
   download_method: http
 annotations:
   present: false
@@ -62,17 +62,103 @@ provenance:
   - https://zenodo.org/api/records/4042171/files/clean_train.zip/content
   - https://zenodo.org/api/records/4042171/files/patches_train.zip/content
   - https://arxiv.org/pdf/2006.00251
+  - https://zenodo.org/api/records/4042171
   confidence: 0.55
 verification:
   url_ok: true
   license_found: true
   annotations_verified: false
-  last_checked: '2026-12-08T13:10:00Z'
+  last_checked: '2026-12-08T14:20:00Z'
 notes: 'Training signal is restoration, not labels: the paper (arXiv 2006.00251) artificially downsamples the fully sampled
   images to make undersampled inputs, so pairs are made at training time, not shipped. Zenodo says the clean subset suits
-  general deep learning tasks. Zips list raw_train 337 PNG, raw_valid 38 PNG, clean_train 337 JPEG, clean_valid 38 JPEG,
-  patches_train 28,966 JPEG (128x128); n_items counts the raw images. The paper reports 292 images (233/30/29 split)
-  while Zenodo holds 375, so counts differ. Paper: lateral resolution 5 um, axial 15 um, 3D scans projected to 2D by
-  maximum amplitude projection; pixel size not stated on Zenodo or in the arXiv text read. The IEEE TMI full text is not
-  open access, so the arXiv version was read. Modality set to other (photoacoustic microscopy is not in the modality
-  list). Zenodo marks this as a new version of figshare 12871805 and OSF 9U3KT.'
+  general deep learning tasks. Zips list raw_train 337 PNG, raw_valid 38 PNG, clean_train 337 JPEG, clean_valid 38 JPEG, patches_train
+  28,966 JPEG (128x128); n_items counts the raw images. The paper reports 292 images (233/30/29 split) while Zenodo holds
+  375, so counts differ. Paper: lateral resolution 5 um, axial 15 um, 3D scans projected to 2D by maximum amplitude projection;
+  pixel size not stated on Zenodo or in the arXiv text read. The IEEE TMI full text is not open access, so the arXiv version
+  was read. Modality set to other (photoacoustic microscopy is not in the modality list). Zenodo marks this as a new version
+  of figshare 12871805 and OSF 9U3KT. enricher: listing confirms 812,343,227 B; download_url -> landing (6 zips); voxel size
+  not found.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'raw_train.zip      623,770,065 B  337 PNG (uint16, variable size)
+
+      raw_valid.zip       64,363,469 B   38 PNG
+
+      clean_train.zip     48,919,053 B  337 JPEG (uint8, preprocessed)
+
+      clean_valid.zip      4,977,590 B   38 JPEG
+
+      patches_train.zip   63,771,943 B  28,966 JPEG (128x128 patches of clean)
+
+      patches_valid.zip    6,541,107 B  3,003 JPEG
+
+      (all members at zip root, e.g. ''190304_brain 1_Image0_index0.png'', ''..._index0_patch_0.jpeg'')'
+    n_files: 6
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/4042171/files/raw_valid.zip/content::20190412_EpiInj_thinnedskull 3_Image0_index0.png
+    - https://zenodo.org/api/records/4042171/files/clean_valid.zip/content::20190412_EpiInj_thinnedskull 3_Image0_index0.jpeg
+    size_bytes: 1874619
+    description: one raw uint16 PNG and its preprocessed (clean) uint8 JPEG, 700 x 1800 each
+  arrays:
+  - role: raw
+    path_pattern: raw_*.zip/*.png
+    format: png
+    axes: yx
+    shape:
+    - 700
+    - 1800
+    shape_varies: true
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 65535
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: other
+    path_pattern: clean_*.zip/*.jpeg
+    format: jpeg
+    axes: yx
+    shape:
+    - 700
+    - 1800
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: contrast-stretched
+    alignment: same-grid
+    alignment_notes: 'Preprocessed copy of the raw image with the same file stem (raw_X.zip/<stem>.png <-> clean_X.zip/<stem>.jpeg);
+      sampled pair has identical shape [700, 1800]. Paper: thresholding, 3x1 and 1x3 median filters, contrast enhancement
+      and grayscale intensity rescaling. Not a label; the paper makes undersampled inputs from these at training time.'
+  - role: other
+    path_pattern: patches_*.zip/*.jpeg
+    format: jpeg
+    axes: yx
+    shape:
+    - 128
+    - 128
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range: null
+    normalization: contrast-stretched
+    alignment: cropped
+    alignment_notes: Non-overlapping 128x128 patches of the clean images (Zenodo description); <stem>_patch_<n>.jpeg.
+  notes: 'Listing: Zenodo API (6 zips, exact sizes, total 812,343,227 B = record) + zip central directories (32,719 members,
+    PNG/JPEG only, no README). Probed 2 raw_valid PNGs (700x1800 uint16), 3 raw_train PNGs (1000x2000, 250x1600, 500x1600:
+    shape varies), 2 clean JPEGs (700x1800 uint8), 1 patch JPEG (128x128 uint8). Sampled one raw/clean pair (1.87 MB). value_range
+    from one sample: raw 0-65535 (p50 431, p99 23023, only 2047 distinct values), clean 0-255 with 38% zeros; clean contrast-stretched
+    per paper Methods. No labels: restoration pairs are made by artificial undersampling at training time. Voxel size not
+    found; checked: PNG/JPEG headers (no calibration), Zenodo API record (description, related identifiers), zip contents
+    (no docs), arXiv 2006.00251 full text (only 5 um lateral / 15 um axial resolution), Europe PMC (TMI version not open access),
+    GitHub READMEs of PAM_Deep_Learning_Undersampling_Publication, pam_dataset, pam_dl_upsampling. Download: six separate
+    zips, no single archive; data.download_url set to the landing page (was raw_train.zip, one of six parts); direct zips:
+    https://zenodo.org/api/records/4042171/files/<name>.zip/content.'
