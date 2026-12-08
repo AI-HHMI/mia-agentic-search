@@ -2,9 +2,8 @@ schema_version: '1.2'
 id: mendeley-mnh5hhg7r2-coal-maceral-labels
 title: A coal maceral dataset with corresponding labels
 short_name: Coal maceral group segmentation (petrography)
-description: Coal maceral microscope images (vitrinite, inertinite, liptinite) from the USGS and fifteen mining areas in
-  China, with colour-coded label images for 319 of them. The zip holds 697 PNGs in data_aug/ and 319 PNG label images
-  in label_aug/.
+description: Coal maceral microscope images (vitrinite, inertinite, liptinite) from the USGS and fifteen mining areas in China,
+  with colour-coded label images for 319 of them. The zip holds 697 PNGs in data_aug/ and 319 PNG label images in label_aug/.
 landing_url: https://data.mendeley.com/datasets/mnh5hhg7r2/1
 doi: 10.17632/mnh5hhg7r2.1
 repository: other
@@ -36,7 +35,8 @@ annotations:
   types:
   - semantic-segmentation
   coverage: dense
-  format: 'PNG label images in label_aug/; colours mark classes: red vitrinite, yellow inertinite, blue liptinite'
+  format: RGB colour PNG label images in label_aug/ (red vitrinite, yellow inertinite, blue liptinite, black background per
+    the page); colours are not exact palette values (13,750 distinct RGB triples in one sample)
   source: manual
 ml:
   tasks:
@@ -59,11 +59,81 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-08T12:35:00Z'
-notes: 'Mendeley page: 697 coal maceral images and 319 labeled images; labels made with the Neoimaging app; images enhanced with
-  MejorarImagen software. Zip listing: data_aug/ 697 PNG, label_aug/ 319 PNG (folder names suggest augmentation; the page
-  does not say whether images are augmented). Zip total 1,487,772,370 B plus vitrinite reflectance.xlsx 32,006 B (petrographic
+  last_checked: '2026-12-08T13:20:00Z'
+notes: 'Mendeley page: 697 coal maceral images and 319 labeled images; labels made with the Neoimaging app; images enhanced
+  with MejorarImagen software. Zip listing: data_aug/ 697 PNG, label_aug/ 319 PNG (folder names suggest augmentation; the
+  page does not say whether images are augmented). Zip total 1,487,772,370 B plus vitrinite reflectance.xlsx 32,006 B (petrographic
   analyses, not images). No paper listed on the page, so none was read. Microscope type, magnification, pixel size and image
-  dimensions not stated on the page or in the file listing (images not opened); modality set to other (reflected-light
-  petrography presumed, not stated). Only 319 of 697 images have labels. Mendeley dataset ds6vk7m3m7 "Coal macerals" is a
-  separate record, not examined.'
+  dimensions not stated on the page or in the file listing (images not opened); modality set to other (reflected-light petrography
+  presumed, not stated). Only 319 of 697 images have labels. Mendeley dataset ds6vk7m3m7 "Coal macerals" is a separate record,
+  not examined. enricher: labels pair with images by file stem (see technical.alignment_notes).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "coal maceral dataset.zip  1,487,772,370 B (1016 PNG, 1507.6 MB uncompressed)\n  data_aug/   697 PNG  (raw RGB micrographs,\
+      \ e.g. DZT_dj_037-71-new.png)\n  label_aug/  319 PNG  (RGB colour labels, e.g. DZT_dj_037-88-new.png)\nvitrinite reflectance.xlsx\
+      \  32,006 B (petrographic analyses, not images)"
+    n_files: 1017
+    listing_complete: true
+  sample:
+    urls:
+    - https://data.mendeley.com/public-files/datasets/mnh5hhg7r2/files/970234ec-2161-4aab-9ffa-ffb92f019166/file_downloaded::data_aug/DZT_dj_037-71-new.png
+    - https://data.mendeley.com/public-files/datasets/mnh5hhg7r2/files/970234ec-2161-4aab-9ffa-ffb92f019166/file_downloaded::label_aug/DZT_dj_037-88-new.png
+    size_bytes: 1116600
+    description: one raw micrograph and its colour label image (1128 x 630 RGB each)
+  arrays:
+  - role: raw
+    path_pattern: data_aug/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 1128
+    - 630
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: label_aug/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 1128
+    - 630
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    encoding: rgb-colors
+    classes:
+    - id: red
+      name: vitrinite
+    - id: yellow
+      name: inertinite
+    - id: blue
+      name: liptinite
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: a label label_aug/<stem>-<m>-new.png belongs to data_aug/<stem>-<n>-new.png with the same
+      <stem> (the trailing number differs, e.g. DZT_dj_037-88-new.png <-> DZT_dj_037-71-new.png); all 319 label stems match
+      a raw stem, 378 raw images have no label. Sampled pair has identical shape [1128, 630, 3]. Colours are noisy near-palette
+      values (e.g. [255,255,2], [0,0,1]), so classes need nearest-colour mapping.'
+  notes: 'Listing: Mendeley public API (2 files, exact sizes) + zip central directory (peek_archive: 697 data_aug + 319 label_aug
+    PNG). Probed 3 raw PNGs (1128x630, 1166x884, 1168x880 RGB uint8: shape varies) and 1 label PNG. Sampled one pair (1,095,304
+    B compressed members) with a scratch script using tools/peek_archive.read_member + tools/sample.stats, because tools/sample.py
+    treats the extension-less Mendeley zip URL as HDF5. value_range from one sample; raw saturates at 255 (p99 = 255), page
+    says images were enhanced with MejorarImagen software, normalization not documented. Label sample: 68.6% black, 13,750
+    distinct RGB triples (anti-aliasing/resampling noise around red/yellow/blue). Voxel size not found; checked: PNG headers
+    (no pHYs calibration reported), Mendeley API record (no description of magnification), no paper linked (Mendeley articles/related_links
+    empty, Europe PMC title search and web search found none). Organism: not applicable (coal samples), left empty. Modality:
+    reflected-light petrography presumed but not stated, kept other.'
