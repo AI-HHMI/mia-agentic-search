@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: neurofinder-two-photon-calcium-rois
 title: Neurofinder two-photon calcium imaging movies with neuron ROI ground truth
 short_name: Neurofinder neuron ROIs (two-photon calcium)
-description: Benchmark of 19 training two-photon GCaMP calcium-imaging movies of awake mouse cortex and hippocampus
-  from four labs (Janelia, UCL, Columbia, Harvard), each with hand- or marker-derived neuron ROI coordinates
-  as ground truth, plus 9 test movies without ground truth. Released for the Neurofinder neuron-finding challenge.
+description: Benchmark of 19 training two-photon GCaMP calcium-imaging movies of awake mouse cortex and hippocampus from four labs (Janelia,
+  UCL, Columbia, Harvard), each with hand- or marker-derived neuron ROI coordinates as ground truth, plus 9 test movies without ground
+  truth. Released for the Neurofinder neuron-finding challenge.
 landing_url: https://github.com/codeneuro/neurofinder
 doi: null
 repository: GitHub
@@ -33,7 +33,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: 19892683030
+  size_bytes: 19893961670
   n_items: 19
   access: open
   download_url: https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/
@@ -43,7 +43,8 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: 'regions/regions.json per movie: list of neurons, each with an id and pixel coordinates; ground truth from a nuclear marker, hand annotation, or both, depending on the movie'
+  format: 'regions/regions.json per movie: list of neurons, each with an id and pixel coordinates; ground truth from a nuclear marker,
+    hand annotation, or both, depending on the movie'
   source: mixed
 ml:
   tasks:
@@ -70,12 +71,81 @@ verification:
   url_ok: true
   license_found: false
   annotations_verified: true
-  last_checked: '2026-11-08T05:20:38Z'
-notes: 'Landing page neurofinder.codeneuro.org returned 503, so the GitHub repo README was used. No license stated in the repo,
-  the zip README or info.json. No paper released the data; none cited. Zip 00.00 listed with peek_archive: 3024 uint16 512x512
-  TIFF frames (one file per frame), info.json, regions/regions.json, README and loaders. Per-movie info.json (movies 00.00, 01.00, 02.00,
-  03.00, 04.00 read) gives pixels-per-micron 0.8-1.7 (e.g. 1.15 for 00.00), rate 6.75-8 Hz, dimensions (frames 2250-8000)
-  so voxel_size_nm is left null because it differs per movie. size_bytes is the sum of the 19 training zips (Content-Length);
-  the 9 test zips have no ground truth and are not counted. Only movies 00.00, 01.00, 02.00, 03.00 and 04.00 had info.json read;
-  the other training movies are assumed similar mouse GCaMP data. Download links for 04.00.test and 04.01.test were reported
-  as pointing to the 03.00.test zip (repo README, not verified).'
+  last_checked: '2026-12-08T15:40:00Z'
+notes: 'Landing page neurofinder.codeneuro.org returned 503, so the GitHub repo README was used. No license stated in the repo, the
+  zip README or info.json. No paper released the data; none cited. Zip 00.00 listed with peek_archive: 3024 uint16 512x512 TIFF frames
+  (one file per frame), info.json, regions/regions.json, README and loaders. Per-movie info.json (movies 00.00, 01.00, 02.00, 03.00,
+  04.00 read) gives pixels-per-micron 0.8-1.7 (e.g. 1.15 for 00.00), rate 6.75-8 Hz, dimensions (frames 2250-8000) so voxel_size_nm
+  is left null because it differs per movie. size_bytes is the sum of the 19 training zips (Content-Length); the 9 test zips have no
+  ground truth and are not counted. Only movies 00.00, 01.00, 02.00, 03.00 and 04.00 had info.json read; the other training movies are
+  assumed similar mouse GCaMP data. Download links for 04.00.test and 04.01.test were reported as pointing to the 03.00.test zip (repo
+  README, not verified).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: |-
+      s3://neuro.datasets/challenges/neurofinder/   32 zips, 42,695,982,956 B (+ unpacked per-movie folders)
+        neurofinder.00.00.zip .. neurofinder.00.11.zip   12 training zips, 0.79-1.11 GB
+        neurofinder.01.00.zip, 01.01.zip                0.99, 0.73 GB
+        neurofinder.01.02.zip, 01.03.zip, 01.04.zip     ~0.4 MB each: regions + info only, no images
+        neurofinder.02.00.zip, 02.01.zip                1.81, 1.67 GB
+        neurofinder.03.00.zip, 04.00.zip, 04.01.zip     0.97, 0.98, 1.23 GB
+        neurofinder.*.test.zip (9) + neurofinder.all.test.zip   no ground truth
+        00.00/ .. 04.01/   unpacked folders: images/*.bin (524,288 B per frame), conf.json
+        (inside neurofinder.00.00.zip, 3031 members:)
+          neurofinder.00.00/images/image00000.tiff .. image03023.tiff   uint16 512x512, one frame each
+          neurofinder.00.00/regions/regions.json   330 ROIs
+          neurofinder.00.00/info.json, README.md, thumbnail.png, example.{py,m,js}
+    n_files: 32
+    listing_complete: true
+  sample:
+    urls:
+    - https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.00.00.zip::neurofinder.00.00/images/image00001.tiff
+    - https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.00.00.zip::neurofinder.00.00/regions/regions.json
+    size_bytes: 774203
+    description: 'Movie 00.00: one 512x512 frame and the movie''s ROI list.'
+  arrays:
+  - role: raw
+    path_pattern: neurofinder.*/images/image*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 3605
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: One single-page TIFF per frame; frames are the time axis in file-name order (image00000..). info.json gives dimensions
+      [512, 512, 3024] for 00.00 and [512, 512, 20000] for 01.02-01.04.
+  - role: label
+    path_pattern: neurofinder.*/regions/regions.json
+    format: json
+    axes: null
+    shape:
+    - 330
+    - 2
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: unknown
+    encoding: polygons
+    classes:
+    - id: null
+      name: neuron
+    alignment: same-grid
+    alignment_notes: 'List of {id, coordinates}: each ROI is the list of its [row, col] pixel coordinates (68-100 pixels per ROI in
+      00.00, max index 502), on the 512x512 frame grid, one ROI set per movie (not per frame). shape = [ROIs, keys] for 00.00.'
+  notes: 'S3 listing (delimiter /): 32 zips with exact sizes; size_bytes is the 19 training zips (19,893,961,670 B), the dataset as
+    recorded (n_items 19); test zips (22.8 GB incl. all.test) have no ground truth and are not counted. peek_archive: 00.00 has 3024
+    TIFF frames + regions.json; 01.02, 01.03, 01.04 zips hold only regions/info/README (no images; their frames exist only as raw .bin
+    in the unpacked S3 folders 01.02/images/). Probed image00001.tiff: plain single page uint16 512x512 uncompressed. Sampled it (range
+    0..3605, mean 168; normalization none inferred: unclipped 16-bit detector counts) and regions.json (330 ROIs). Voxel size not set:
+    info.json pixels-per-micron differs per movie (1.15 for 00.00, 0.8 for 01.02-01.04). License: none in the zip README or info.json;
+    the GitHub repos could not be read from this session.'
