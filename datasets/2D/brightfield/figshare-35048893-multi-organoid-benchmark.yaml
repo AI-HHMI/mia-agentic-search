@@ -2,15 +2,17 @@ schema_version: '1.2'
 id: figshare-35048893-multi-organoid-benchmark
 title: Multi-organoid 2D benchmark for instance segmentation and object detection
 short_name: Multi-organoid segmentation and detection (2D)
-description: Benchmark of annotated 2D organoid images assembled from several sub-datasets (OrganoidBasic, Lung_organoid, cocoTellu,
-  stomach_intance, Human_duodenal_biopsy_organoid per the figshare record), released as three zips - semantic segmentation
+description: Benchmark of annotated 2D organoid images assembled from several sub-datasets (OrganoidBasic, Lung_organoid,
+  cocoTellu, stomach_intance, Human_duodenal_biopsy_organoid per the figshare record), released as three zips - semantic segmentation
   (png/jpg images and masks), COCO-style instance segmentation with five cross-validation folds, and detection with COCO json
   and YOLO txt boxes for human and mouse intestine organoids.
 landing_url: https://figshare.com/articles/dataset/A_Comprehensive_Benchmark_Dataset_for_2D_Organoid_Image_Segmentation_and_Object_Detection/35048893
 doi: 10.6084/m9.figshare.35048893
 repository: Figshare
 accession: null
-authors: []
+authors:
+- Denghui Liu
+- Xu Lin
 publications:
 - title: A large-scale multi-organoid benchmark for detection and segmentation
   doi: 10.1038/s41597-026-08975-6
@@ -19,6 +21,7 @@ date_published: '2026-11-18'
 imaging:
   modality:
   - brightfield
+  - other
   dimensionality: 2D
   voxel_size_nm: null
   channels: null
@@ -31,7 +34,7 @@ data:
   formats:
   - png
   - jpeg
-  size_bytes: 19200000000
+  size_bytes: 19200261934
   n_items: null
   access: open
   download_url: null
@@ -43,8 +46,9 @@ annotations:
   - semantic-segmentation
   - bounding-box
   coverage: dense
-  format: COCO json (instances_train.json, instances_train2017.json), YOLO txt boxes, mask images in the segmentation zip
-  source: unknown
+  format: Binary or instance-ID mask PNG/JPG per image (segmentation), uint16 instance-ID PNG and COCO json with RLE (instance_segmentation,
+    5 folds), COCO json and YOLO txt boxes (detection)
+  source: manual
 ml:
   tasks:
   - segmentation
@@ -65,18 +69,222 @@ provenance:
   - https://ndownloader.figshare.com/files/71596039
   - https://api.crossref.org/works/10.1038/s41597-026-08975-6
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038%2Fs41597-026-08975-6%22&format=json&resultType=core&pageSize=3
-  confidence: 0.5
+  - https://www.nature.com/articles/s41597-026-08975-6
+  confidence: 0.6
 verification:
-  url_ok: false
+  url_ok: true
   license_found: false
   annotations_verified: true
-  last_checked: '2026-12-08T15:50:00Z'
-notes: 'Landing page returns 403 to WebFetch, so facts come from the figshare API record, peek_archive of the three zips (total
-  19.2 GB; Organoids_segmentation.zip 6.6 GB with 42,349 png, 934 jpg, 467 json; instance_segmentation.zip 8.6 GB with
-  OrganoidBasic and stomach_intance folders, 5 folds, COCO instances json; Organoids_detection.zip 3.9 GB with Human Intestine
-  and Mouse Intestine, COCO json plus txt) and the Crossref/Europe PMC records of the Scientific Data paper (not open access
-  in Europe PMC, so no full text read; Methods not checked). The figshare API reports no license for the dataset (the
-  paper itself is CC BY-NC-ND per Crossref), so spdx is unknown. Modality (brightfield), per-sub-dataset image counts, pixel
-  size, annotation procedure and organism for every sub-dataset are not verified; the segmentation zip contains augmentation
-  placeholder images that need cleaning. OrganoidBasic instance json shows 231 images in fold 0 (184 train, 47 val, 12,615
-  train instances).'
+  last_checked: '2026-12-08T16:05:00Z'
+notes: 'Compiled from public sub-datasets (paper Methods); the zips hold 5: Dataset_organoids (OCT, mouse BRCA1-deficient
+  breast cancer organoids), OrganoidBasic (human intestinal, brightfield), stomach_intance (gastric, brightfield), Human Intestine
+  (human duodenal biopsy), Mouse Intestine (transmitted light). modality other = OCT (Dataset_organoids/). organisms: Homo
+  sapiens = OrganoidBasic/, Human Intestine/; Mus musculus = Dataset_organoids/, Mouse Intestine/; stomach_intance/ not stated.
+  CLAHE applied to all data. Lung_organoid and cocoTellu are not in the zips. No license on figshare; paper is CC BY-NC-ND.
+  enricher: authors, size (listing), url_ok, modality other, source manual (paper Methods; OrganoidBasic boxes derived from
+  masks).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./  3 zips  19.2 GB (figshare API, exact)\n  Organoids_segmentation.zip  6.63 GB, 43,750 members\n    Dataset_organoids/{training,validation,testing}/images/*.png\
+      \  13,961 (OCT)\n    Dataset_organoids/*/masks/*.png  13,960; testing/manual/ 6,980; training+validation/mask_auto/\
+      \ 6,980\n    Dataset_organoids/placeholder_*.png, image1-2.png  6 stray files\n    OrganoidBasic/{training,validation,testing}/{images,masks}/*.png\
+      \  231 + 231\n    stomach_intance/*/images/*.jpg 467 (+ 467 labelme json); */masks/*.jpg 467\n  instance_segmentation.zip\
+      \  8.64 GB, 4,667 members\n    OrganoidBasic/fold_[0-4]/{train,val}/{images,masks}/*.png + annotations/instances_*.json,\
+      \ README.txt\n    stomach_intance/fold_[0-4]/{train,val}/images/*.jpg + annotations/instances_*.json\n  Organoids_detection.zip\
+      \  3.93 GB, 8,093 members\n    {Human Intestine,Mouse Intestine,OrganoidBasic,stomach_intance}/\n      images/{train,val,test}2017/*\
+      \  (copies also at <subset>/{train,val,test}2017/)\n      annotations/instances_*2017.json (COCO); labels/*2017/*.txt\
+      \ (YOLO, not for Mouse Intestine)\n"
+    n_files: 3
+    listing_complete: true
+  sample:
+    urls:
+    - https://ndownloader.figshare.com/files/71595034::Organoids_segmentation/OrganoidBasic/testing/images/0002_2013089_ckmbvhhhx0000345zlx7mhq1y.png
+    - https://ndownloader.figshare.com/files/71595034::Organoids_segmentation/OrganoidBasic/testing/masks/0002_2013089_ckmbvhhhx0000345zlx7mhq1y.png
+    size_bytes: 158204
+    description: One OrganoidBasic test image (1024x1024 grey PNG) and its instance-ID mask
+  arrays:
+  - role: raw
+    path_pattern: Organoids_segmentation.zip::Organoids_segmentation/Dataset_organoids/*/images/*.png
+    format: png
+    axes: yx
+    shape:
+    - 800
+    - 1200
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: contrast-stretched
+    alignment: not-applicable
+    alignment_notes: OCT en-face images (paper); CLAHE applied per paper.
+  - role: label
+    path_pattern: Organoids_segmentation.zip::Organoids_segmentation/Dataset_organoids/*/masks/*.png
+    format: png
+    axes: yx
+    shape:
+    - 800
+    - 1200
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 255
+      name: organoid
+    alignment: same-grid
+    alignment_notes: Same file name in images/ and masks/ (paper Data Records). testing/manual/ and training|validation/mask_auto/
+      are further binary masks, not described in the paper.
+  - role: raw
+    path_pattern: Organoids_segmentation.zip::Organoids_segmentation/OrganoidBasic/*/images/*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 4
+    - 112
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: Organoids_segmentation.zip::Organoids_segmentation/OrganoidBasic/*/masks/*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 70
+    normalization: unknown
+    encoding: instance-ids
+    classes:
+    - id: 0
+      name: background
+    alignment: same-grid
+    alignment_notes: Same file name in images/ and masks/; 71 values in one sample (70 instances).
+  - role: raw
+    path_pattern: Organoids_segmentation.zip::Organoids_segmentation/stomach_intance/*/images/*.jpg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 2048
+    - 2448
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB JPEG, samples differ (not grey as RGB). A labelme-style json sits next to each image.
+  - role: label
+    path_pattern: Organoids_segmentation.zip::Organoids_segmentation/stomach_intance/*/masks/*.jpg
+    format: jpeg
+    axes: yx
+    shape:
+    - 2048
+    - 2448
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 255
+      name: organoid
+    alignment: same-grid
+    alignment_notes: 'Binary mask saved as lossy JPEG: values 1-7 and 248-254 appear at edges; threshold at 128.'
+  - role: label
+    path_pattern: instance_segmentation.zip::instance_segmentation/OrganoidBasic/fold_*/*/masks/*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 89
+    normalization: unknown
+    encoding: instance-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: organoid
+    alignment: same-grid
+    alignment_notes: 'README.txt: uint16 PNG, 0=background, 1..N instance IDs; COCO category id 1 organoid. Image of the same
+      name in the fold''s images/.'
+  - role: label
+    path_pattern: Organoids_detection.zip::Organoids_detection/*/annotations/*.json
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: boxes-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: COCO instances_{train,val,test}2017.json per subset, file_name refers to images/<split>2017/.
+  - role: label
+    path_pattern: Organoids_detection.zip::Organoids_detection/*/labels/*2017/*.txt
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: boxes-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: YOLO txt (class cx cy w h, normalized), one per image, same stem.
+  - role: raw
+    path_pattern: Organoids_detection.zip::Organoids_detection/{Human Intestine,Mouse Intestine}/images/*2017/*
+    format: jpeg
+    axes: yxs
+    shape:
+    - 450
+    - 450
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Human Intestine 450x450x3 .jpg, Mouse Intestine 960x1280x3 .jpeg (probed).
+  notes: 'Listing: figshare API (3 zips, 19,200,261,934 B exact) and the zip indexes (56,510 members). Probed and sampled
+    with a scratch script using the repo zip helpers (tools/sample.py does not treat ndownloader URLs as zips): 8 members,
+    3.70 MB. Value ranges are from one sample each. Dataset_organoids image: mean 3.8, p99 15 (dark OCT). OrganoidBasic mask
+    71 values; instance mask uint16 max 89. Voxel size not found; checked: PNG/JPEG headers (none), figshare API description,
+    zip README (OrganoidBasic), paper full text (only pixel dimensions per subset). Subsets come from different microscopes,
+    so one voxel size would not apply anyway. No single archive: download_url left null; direct files are the three ndownloader
+    URLs 71595034 (segmentation), 71594995 (instance), 71596039 (detection), all range-capable.'
