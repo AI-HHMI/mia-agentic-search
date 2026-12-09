@@ -2,10 +2,11 @@ schema_version: '1.2'
 id: zenodo-11268269-camelyon17-blood-patches
 title: A Blood Dataset from Camelyon 17
 short_name: Camelyon17 H&E blood vs tissue patches
-description: 8,417 JPEG patches of 224 x 224 pixels, sampled at 40x from 25 H&E whole-slide images of the Camelyon17 challenge (center_0),
-  sorted into folders by patch label - 7,786 tissue patches, 527 blood patches (more than about 25% blood) and 104 patches of other
-  artifacts (blur, folded tissue, image borders, cauterized tissue). Blood was manually identified by a trained technician.
-  Folders also record the slide's Camelyon17 pathology label (annotated, no_annotated or unknown).
+description: 8,417 JPEG patches of 224 x 224 pixels, sampled at 40x from 25 H&E whole-slide images of
+  the Camelyon17 challenge (center_0), sorted into folders by patch label - 7,786 tissue patches, 527
+  blood patches (more than about 25% blood) and 104 patches of other artifacts (blur, folded tissue, image
+  borders, cauterized tissue). Blood was manually identified by a trained technician. Folders also record
+  the slide's Camelyon17 pathology label (annotated, no_annotated or unknown).
 landing_url: https://zenodo.org/records/11268269
 doi: 10.5281/zenodo.11268269
 repository: Zenodo
@@ -27,14 +28,14 @@ imaging:
   channels: 3
   organism:
   - Homo sapiens
-  sample: H&E stained lymph node whole-slide images from the Camelyon17 challenge (patient and node ids in the file names), cut into
-    224 x 224 pixel patches at the maximum 40x resolution
+  sample: H&E stained lymph node whole-slide images from the Camelyon17 challenge (patient and node ids
+    in the file names), cut into 224 x 224 pixel patches at the maximum 40x resolution
   labels_stains:
   - hematoxylin and eosin
 data:
   formats:
   - jpeg
-  size_bytes: 95000000
+  size_bytes: 95506913
   n_items: 8417
   access: open
   download_url: https://zenodo.org/records/11268269/files/Camelyon_blood.zip
@@ -44,8 +45,8 @@ annotations:
   types:
   - classification
   coverage: dense
-  format: 'Patch label given by folder: center_0/<patient_node>/<pathology_label>/<tissue|blood|other>/<file>.jpg; pathology_label
-    is annotated, no_annotated or unknown (Camelyon17 slide-level information)'
+  format: 'Patch label given by folder: center_0/<patient_node>/<pathology_label>/<tissue|blood|others>/<file>.jpg;
+    pathology_label is annotated, no_annotated or unknown (Camelyon17 slide-level information)'
   source: manual
 ml:
   tasks:
@@ -62,13 +63,59 @@ provenance:
   evidence_urls:
   - https://zenodo.org/api/records/11268269
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fj.artmed.2024.102969%22&format=json&resultType=core&pageSize=3
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6007545/fullTextXML
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-09T02:55:00Z'
-notes: 'Counts (8,417 patches = 7,786 tissue + 527 blood + 104 other) are from the Zenodo description and match the 8,417 jpg files listed
-  in the zip with tools/peek_archive.py. Pixel size is not stated on the record and was not looked up, so voxel_size_nm is null; the
-  original Camelyon17 slides are separate (camelyon16-17-lymph-node-wsi-aws on main) and this record adds only the
-  blood/tissue/other patch labels for 25 slides of center_0. Only the abstract of the paper was readable (not open access).'
+  last_checked: '2026-12-09T04:00:00Z'
+notes: 'Counts (8,417 patches = 7,786 tissue + 527 blood + 104 other) are from the Zenodo description
+  and match the 8,417 jpg files listed in the zip with tools/peek_archive.py. Pixel size: not on the Zenodo
+  record; the Camelyon paper (PMC6007545, Table 6) gives only a range of 0.23-0.25 um at 40x, so voxel_size_nm
+  is null; the original Camelyon17 slides are separate (camelyon16-17-lymph-node-wsi-aws on main) and
+  this record adds only the blood/tissue/other patch labels for 25 slides of center_0. Only the abstract
+  of the paper was readable (not open access). enricher: size_bytes = zip + preview PNG (file listing);
+  the zip folder is named others, not other.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/11268269 (2 files, 95,506,913 B)\n  Camelyon_blood.zip (95,033,061 B, 8,417\
+      \ jpg, 93.6 MB uncompressed)\n    center_0/<patient_NNN_node_N>/ (25 slides)\n      <annotated|no_annotated|unknown>/\
+      \   (6 / 2,917 / 5,494 patches)\n        <tissue|blood|others>/        (7,786 / 527 / 104 patches)\n\
+      \          <slide>_xini_<x>_yini_<y>.jpg\n  BloodCamelyon.png (473,852 B, overview figure)\n"
+    n_files: 8418
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/11268269/files/Camelyon_blood.zip::center_0/patient_008_node_0/unknown/blood/patient_008_node_0_xini_80671_yini_47088.jpg
+    size_bytes: null
+    description: One blood patch; its label is the patch_label folder (blood).
+  arrays:
+  - role: raw
+    path_pattern: center_0/*/*/*/*.jpg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 224
+    - 224
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB H&E patch; the file name gives the slide and the top-left pixel (xini, yini)
+      at 40x in the Camelyon17 WSI. Class label = parent folder name (tissue, blood, others); grandparent
+      folder = slide pathology label.
+  notes: 'Listing (listing.py, zip expanded): {"n_files": 2, "total_bytes": 95506913, "zip_members": 8417,
+    "size_source": "file-listing", "complete": true}. Folder counts from the listing: tissue 7,786, blood
+    527, others 104; unknown 5,494, no_annotated 2,917, annotated 6; 25 slides. probe.py + sample.py on
+    one patch: jpeg [224, 224, 3] uint8, 0-255, mean 175 (one sample; hint about contrast stretching is
+    a heuristic, normalization none = RGB photographs of a WSI as cut). Labels are folder names, so there
+    is no label array. Pixel size not stated (JPEG has no calibration; Camelyon gives 0.23-0.25 um/px
+    across centres).'
