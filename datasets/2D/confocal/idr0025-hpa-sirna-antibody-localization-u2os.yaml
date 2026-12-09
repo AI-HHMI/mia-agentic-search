@@ -43,10 +43,10 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 17381195776
   n_items: 1152
   access: open
-  download_url: https://ftp.ebi.ac.uk/pub/databases/IDR/idr0025-stadler-proteinatlas/
+  download_url: https://ftp.ebi.ac.uk/pub/databases/IDR/idr0025-stadler-proteinatlas/20160525-rawdata/3_plates.tar
   download_method: ftp
 annotations:
   present: true
@@ -75,14 +75,75 @@ provenance:
   - https://idr.openmicroscopy.org/api/v0/m/screens/1851/plates/
   - https://idr.openmicroscopy.org/api/v0/m/plates/6001/wells/?limit=1
   - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0025-stadler-proteinatlas/
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0025-stadler-proteinatlas/20160525-rawdata/
+  - https://idr.openmicroscopy.org/webclient/imgData/3260451/
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fj.jprot.2012.01.030%22&format=json&resultType=core&pageSize=3
   confidence: 0.65
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-09T01:35:00Z'
+  last_checked: '2026-12-09T02:15:00Z'
 notes: 'Plates 6001, 6051 and 6002 (omero plate ids), 4 fields per well, 3 channels, uint8, pixel size 0.7568 um from the IDR image
   metadata (10x plates). The localization labels are antibody-level phenotypes at well level (not per-cell). The paper
-  is not open access; only the abstract was read (Europe PMC), so microscope model and objective were not confirmed. The FTP
-  directory 20160525-rawdata/ exists but its listing timed out in this run.'
+  is not open access; only the abstract was read (Europe PMC), so microscope model and objective were not confirmed. enricher: download_url = 3_plates.tar (was the FTP folder).'
+technical:
+  method: sample
+  size_source: estimated
+  layout:
+    tree: "ftp.ebi.ac.uk/pub/databases/IDR/idr0025-stadler-proteinatlas/20160525-rawdata/ (HTTP index, sizes rounded)\n\
+      \  3_plates.tar   16G (17,562,757,120 B)\n  10x images plate {1,2,3}/\n    plate <n> <wells> ab <k> <GENE>/   (24\
+      \ antibody folders per plate, e.g. plate 1 A1B1 ab 1 ACAT1)\n      Sequence/Loop_ 0/\n        A 0_L 0_S 0_U<w>_V\
+      \ 0_X <x>_Y <y>_Job(Seq.Scan) ..._z0_ch0{0,1,2,3}.tif   (4.0M each)\n        *.xml (Leica LAS AF metadata), LASAF_CIP.xsl,\
+      \ LeicaLogo.jpg, *.db\nTIFFs: 1152 x ch00, ch01, ch02; 688 x ch03 (4,144 total); 2,208 xml\nIDR metadata (github.com/IDR/idr-metadata):\
+      \ screenA/idr0025-screenA-annotation.csv (288 rows x 76 columns)\n"
+    n_files: 6511
+    listing_complete: true
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0025-stadler-proteinatlas/20160525-rawdata/10x%20images%20plate%201/plate%201%20A1B1%20ab%201%20ACAT1/Sequence/Loop_%200/A%200_L%200_S%200_U11_V%200_X%200_Y%200_Job(Seq.Scan)%201%2001%2001_001_z0_ch00.tif
+    - https://raw.githubusercontent.com/IDR/idr-metadata/HEAD/idr0025-stadler-proteinatlas/screenA/idr0025-screenA-annotation.csv
+    size_bytes: 4353878
+    description: One channel (ch00) of one field of plate 1, antibody folder "plate 1 A1B1 ab 1 ACAT1" (4,196,704 B), plus
+      the well-level localization table (157,174 B).
+  arrays:
+  - role: raw
+    path_pattern: 10x images plate */*/Sequence/*/*_z0_ch0[0-3].tif
+    format: tiff
+    axes: yx
+    shape:
+    - 2048
+    - 2048
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Leica LAS AF export: one single-page palette TIFF (photometric 3) per channel, suffix _ch00.._ch03;
+      fields are A 0_L 0_S 0_U<n>_V 0_X <x>_Y <y>. ch03 exists for 688 of 1,152 fields; IDR shows 3 channels.'
+  - role: label
+    path_pattern: idr0025-screenA-annotation.csv
+    format: csv
+    axes: null
+    shape:
+    - 288
+    - 76
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    encoding: other
+    classes: null
+    alignment: unknown
+    alignment_notes: 'Well-level table, not pixel labels: one row per well (Plate "10x images plate <n>", Well, siRNA, antibody,
+      gene, Validated localizations, Phenotype 1-14 with CMPO accessions). Folder names give the plate, well pair and gene
+      (plate 1 A1B1 ab 1 ACAT1 = wells A1 and B1), which pairs rows with image folders.'
+  notes: 'Listed 20160525-rawdata/ completely over the HTTP index with a slow retrying crawler (listing.py failed: FTP refused,
+    HTTP reset); 6,511 files, sizes rounded, so not a confirmed size. Probed and sampled ch00 and ch03 of one field (4,196,704
+    B each): plain single-page palette TIFF, 2048x2048 uint8, uncompressed; values 0-255 (mean 2.9 and 5.5; one sample each,
+    sample.py hint "full range, saturated": possibly contrast-stretched, not stated by docs, so normalization unknown). Size
+    estimated: 4,144 TIFFs x 2048 x 2048 x 1 B = 17,381,195,776 B (uncompressed pixels, the files are uncompressed); 3_plates.tar
+    is 17,562,757,120 B (Content-Length). 3_plates.tar (named for the three plates) is the only archive; its members were
+    not listed (tar, no index). size estimated (uncompressed): raw 4144 x 2048x2048 uint8 = 17,381,195,776 B (17.4 GB). IDR imgData: 2048x2048, C 3, uint8, PhysicalSizeX 0.7568 um. Read the full annotation CSV.'
