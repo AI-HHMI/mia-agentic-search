@@ -2,7 +2,10 @@ schema_version: '1.2'
 id: huggingface-brainem-mc93-mouse-v1-em
 title: BrainEM MC93 - mouse V1 EM volume with dense neuron instance labels
 short_name: Mouse V1 dense neuron instances (EM)
-description: MC93, a newly acquired EM volume of mouse primary visual cortex (rOTO staining, SEMNova-1000) of 20 sections at 3960 x 3990 pixels (4 nm in-plane, 50 nm section spacing) with dense manual neuron instance tracing in TrakEM2. Released as the in-house dataset of the BrainEM neuron segmentation benchmark, as one raw stack plus one label stack in TIFF.
+description: MC93, a newly acquired EM volume of mouse primary visual cortex (rOTO staining, SEMNova-1000)
+  of 20 sections at 3960 x 3990 pixels (4 nm in-plane, 50 nm section spacing) with dense manual neuron
+  instance tracing in TrakEM2. Released as the in-house dataset of the BrainEM neuron segmentation benchmark,
+  as one raw stack plus one label stack in TIFF.
 landing_url: https://huggingface.co/datasets/kwinderic/BrainEM
 doi: null
 repository: HuggingFace
@@ -40,7 +43,7 @@ data:
   size_bytes: 632080640
   n_items: 1
   access: open
-  download_url: null
+  download_url: https://huggingface.co/datasets/kwinderic/BrainEM/tree/main/MC93
   download_method: http
 annotations:
   present: true
@@ -57,7 +60,7 @@ ml:
   baseline_code_url: https://github.com/kwinderic/BrainEM
 license:
   spdx: CC-BY-4.0
-  url: null
+  url: https://huggingface.co/datasets/kwinderic/BrainEM/raw/main/README.md
 provenance:
   discovered_by: harvest-literature
   discovered_at: '2026-12-09T01:17:17Z'
@@ -65,10 +68,80 @@ provenance:
   - https://huggingface.co/datasets/kwinderic/BrainEM
   - https://huggingface.co/api/datasets/kwinderic/BrainEM/tree/main/MC93?expand=true
   - https://neurips.cc/virtual/2026/poster/139121
+  - https://huggingface.co/datasets/kwinderic/BrainEM/raw/main/README.md
+  - https://huggingface.co/datasets/kwinderic/BrainEM/resolve/main/volume-pairs.csv
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-09T01:17:17Z'
-notes: 'Only the MC93 subset of BrainEM is described; it is the authors'' own new volume (card: CC BY 4.0). The repository as a whole is CC BY-NC 4.0 and the other 15 subsets keep their source terms (several research-use only); they are not covered here. Files MC93/9_3_78_97_Stack.tif and _Labels.tif, 316 MB each, 20 x 3960 x 3990 (z,y,x). Dense tracing by one annotator in TrakEM2, 5-10% proofread by an expert. Modality ssSEM is inferred from SEMNova-1000 imaging and 50 nm sections; the card does not name the sectioning method. No paper full text or DOI found (NeurIPS poster page only).'
+  last_checked: '2026-12-09T03:50:00Z'
+notes: 'Only the MC93 subset of BrainEM is described; it is the authors'' own new volume (card: CC BY
+  4.0). The repository as a whole is CC BY-NC 4.0 and the other 15 subsets keep their source terms (several
+  research-use only); they are not covered here. Files MC93/9_3_78_97_Stack.tif and _Labels.tif, 316 MB
+  each, 20 x 3960 x 3990 (z,y,x). Dense tracing by one annotator in TrakEM2, 5-10% proofread by an expert.
+  Modality ssSEM: the card says ATUM sections imaged on a SEMNova-1000 at 4 nm XY, 50 nm section spacing.
+  No paper full text or DOI found (NeurIPS poster page only). enricher: license.url set to the card (MC93
+  is CC BY 4.0).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "huggingface.co/datasets/kwinderic/BrainEM (whole repo: 192 files, 15.2 GB, 16 subsets)\n  MC93/\n\
+      \    9_3_78_97_Stack.tif   316,040,320 B  raw\n    9_3_78_97_Labels.tif  316,040,320 B  labels\n\
+      \  volume-pairs.csv, file-manifest.csv, BrainEM.croissant.json, subsets/*.json, README.md\n"
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/kwinderic/BrainEM/resolve/main/MC93/9_3_78_97_Stack.tif
+    - https://huggingface.co/datasets/kwinderic/BrainEM/resolve/main/MC93/9_3_78_97_Labels.tif
+    size_bytes: 632080640
+    description: 'The whole MC93 volume: one raw stack and its label stack (the smallest unit; the dataset
+      is one volume).'
+  arrays:
+  - role: raw
+    path_pattern: '*_Stack.tif'
+    format: tiff
+    axes: zyx
+    shape:
+    - 20
+    - 3960
+    - 3990
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Plain multi-page TIFF, one page per section; the card and volume-pairs.csv state
+      (z, y, x) order and shape (20, 3960, 3990).
+  - role: label
+    path_pattern: '*_Labels.tif'
+    format: tiff
+    axes: zyx
+    shape:
+    - 20
+    - 3960
+    - 3990
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairing from volume-pairs.csv: <stem>_Stack.tif with <stem>_Labels.tif; same shape
+      and page layout. Card: integer IDs identify neuron instances, 0 = background.'
+  notes: 'HF tree API lists MC93/ with exact sizes (2 files, 632,080,640 B), matching volume-pairs.csv
+    image_bytes/label_bytes. probe.py: both files plain multi-page uncompressed uint8 TIFF, page [3960,
+    3990]; 316,040,320 B = 20 pages exactly. Axes zyx from the card. sample.py failed on both files (ValueError
+    in its page-wise range reader), so the first 32 MiB of each (2 pages) was read with curl + tifffile:
+    raw 0-255, mean 172.9, 256 values; labels 0-255, 255 distinct values in 2 pages, 9.4% zeros (values
+    from 2 pages only). Labels are uint8, so at most 255 instance IDs per volume; whether IDs repeat for
+    distinct neurons was not checked. Voxel size 4 x 4 x 50 nm from the card (TIFF headers carry none).
+    No archive: download_url is the MC93 folder; both files are direct links (usable, range requests).'
