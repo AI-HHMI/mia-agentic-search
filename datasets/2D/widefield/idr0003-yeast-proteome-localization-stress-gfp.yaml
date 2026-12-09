@@ -39,11 +39,11 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 200000000000
   n_items: 97920
   access: open
-  download_url: null
-  download_method: other
+  download_url: https://ftp.ebi.ac.uk/pub/databases/IDR/idr0003-breker-plasticity/
+  download_method: ftp
 annotations:
   present: true
   types:
@@ -72,15 +72,76 @@ provenance:
   - https://idr.openmicroscopy.org/api/v0/m/screens/51/plates/?limit=2
   - https://idr.openmicroscopy.org/webclient/imgData/13851/
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC3601363/
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0003-breker-plasticity/201301120/Images/
   confidence: 0.6
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-09T01:50:00Z'
+  last_checked: '2026-12-09T02:10:00Z'
 notes: 'Pixel size 0.215 um, 672 x 512, uint16 from the IDR image metadata (plate 101, image 13851); the study file gives 85 plates, 97,920
   5D images, about 0.20 TB and raw format TIFF. Labels are well-level protein localization calls, manually assigned per the paper
   (13 localization classes in the paper, 11 distinct terms in the IDR file), not per-cell masks. Paper Methods (PMC page): Olympus
   ScanR, 60x air objective NA 0.9, ORCA-ER camera, GFP and mCherry channels; the IDR Channels annotation also lists a bright
-  field channel and names the mCherry marker "H2B-mCherry:cytosol". The IDR page was not checked for a direct download location,
-  so download_url is null.'
+  field channel and names the mCherry marker "H2B-mCherry:cytosol". enricher: download_url = IDR FTP folder (was null); size_bytes = study.txt 0.20 TB (was null).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "ftp.ebi.ac.uk/pub/databases/IDR/idr0003-breker-plasticity/ (HTTP index, sizes rounded)\n  201301120-breker.zip\
+      \   9.3M (tables: Supplementary Table SI, GFPlib384B_coordinates, ControlReaptsData, ReadMe.txt)\n  201301120/\n\
+      \    GFPlib384B_coordinates.xls, ReadMe.txt, Supplementary Table SI.xlsx\n    Images/\n      DTT/ H2O2/ SD1/ SD2/\
+      \ starvation/   (conditions)\n        p1/ ... p15/   (plates; DTT has 15)\n          <well>--W<nnnnn>--P<nnnnn>--Z00000--T00000--{GFP,Cherry,Transmitted}.tif\
+      \  (672K each)\n          Z.log, experiment_descriptor.dat, experiment_descriptor.xml\n      missing_tiff_plates.txt,\
+      \ missing_tiffs.txt\nIDR metadata (github.com/IDR/idr-metadata): screenA/idr0003-screenA-annotation.csv (32,640 rows\
+      \ x 62 columns)\n"
+    n_files: null
+    listing_complete: false
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0003-breker-plasticity/201301120/Images/DTT/p1/A1--W00001--P00001--Z00000--T00000--GFP.tif
+    - https://raw.githubusercontent.com/IDR/idr-metadata/HEAD/idr0003-breker-plasticity/screenA/idr0003-screenA-annotation.csv
+    size_bytes: 12132266
+    description: 'One GFP field (plate DTT p1, well A1, position 1; 688,389 B) and the well-level localization table (11,443,877
+      B), whose row "DTT p1_A1" labels this well.'
+  arrays:
+  - role: raw
+    path_pattern: 201301120/Images/*/p*/*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 672
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 32994
+    - 33196
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'One single-page TIFF per channel: <well>--W<well no>--P<position>--Z00000--T00000--<channel>.tif with
+      channel GFP, Cherry or Transmitted (ReadMe.txt: 3 positions per well, 9 images per well). Folders are <condition>/p<plate>.'
+  - role: label
+    path_pattern: idr0003-screenA-annotation.csv
+    format: csv
+    axes: null
+    shape:
+    - 32640
+    - 62
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    encoding: other
+    classes: null
+    alignment: unknown
+    alignment_notes: 'Well-level table, not pixel labels: one row per well (Plate e.g. "DTT p1", Well e.g. "A1", strain, condition,
+      gene, Has Phenotype, Phenotype 1-11 localization terms with CMPO accessions). Rows pair with images by Plate = <condition>
+      p<n> folder and Well = filename prefix; all 3 positions and 3 channels of a well share the row.'
+  notes: 'Listed the EBI FTP tree over its HTTP index with a slow retrying crawler (listing.py failed: FTP refused, HTTP reset);
+    stopped after the 15 DTT plates (51,893 files, all TIFFs 672K), so the listing is incomplete. Size is IDR study.txt
+    (~0.20 TB); 85 plates x 384 wells x 3 positions x 3 channels = 293,760 TIFFs x 688,128 B pixels is ~202 GB, consistent.
+    Probed and sampled one GFP TIFF (688,389 B): plain single page, 512x672 uint16, uncompressed; value range 32994-33196
+    (one sample; offset near 33000, ReadMe says "4056 gray levels"), so normalization unknown. Read ReadMe.txt in 201301120-breker.zip
+    and the full annotation CSV (11,443,877 B). No single archive of the images: download_url is the FTP folder; direct per-file
+    TIFF links are usable (range requests).'
