@@ -1,0 +1,133 @@
+schema_version: '1.2'
+id: zenodo-3926181-focuspath-full-histology-focus
+title: FocusPath Full Dataset
+short_name: FocusPath histology focus-level patches
+description: 8,640 PNG patches of 1024 x 1024 pixels cut from nine stained histology slides scanned with
+  a Huron TissueScope LE1.2 (40x optics, 0.25 um/pixel), covering 14 absolute z-levels that serve as the
+  ground-truth focus-level classes for image sharpness assessment. File names encode slide (01 to 09),
+  strip (00, 01), slice (01 to 16) and position (01 to 30) of each patch.
+landing_url: https://zenodo.org/records/3926181
+doi: 10.5281/zenodo.3926181
+repository: Zenodo
+accession: '3926181'
+authors:
+- Adyn Miles
+publications:
+- title: Encoding Visual Sensitivity by MaxPol Convolution Filters for Image Sharpness Assessment.
+  doi: 10.1109/TIP.2019.2906582
+  url: https://doi.org/10.1109/TIP.2019.2906582
+date_published: '2020-07-01'
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 250.0
+    y: 250.0
+    z: null
+  channels: 3
+  organism: []
+  sample: Nine stained histology slides scanned at 40x on a Huron TissueScope LE1.2, patches captured
+    at several focus levels
+  labels_stains: []
+data:
+  formats:
+  - png
+  size_bytes: 13112131847
+  n_items: 8640
+  access: open
+  download_url: https://zenodo.org/records/3926181/files/FocusPath%20Full.zip
+  download_method: http
+annotations:
+  present: true
+  types:
+  - classification
+  coverage: dense
+  format: 'FocusPath Full/DatabaseInfo.xlsx (sheet1, 8,640 rows): Name, Slide #, Strip #, Slice #, Position
+    #, Objective Score (float, 0.74-98.69), Subjective Score (integer, -10 to 14, 25 values); one row
+    per patch, matched by file stem (names end in .tif in the sheet, .png in the zip)'
+  source: unknown
+ml:
+  tasks:
+  - classification
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/icbcbicc/FocusLiteNN/
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-repositories
+  discovered_at: '2026-12-09T01:04:06Z'
+  evidence_urls:
+  - https://zenodo.org/api/records/3926181
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1109%2FTIP.2019.2906582%22&format=json&resultType=core&pageSize=3
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: false
+  last_checked: '2026-12-09T04:10:00Z'
+notes: 'The zip holds 8,640 PNG patches (9 slides x 2 strips x 16 slices x 30 positions) plus DatabaseInfo.xlsx
+  and an Office lock file. The Zenodo text says 14 absolute z-level scores are the ground-truth classes;
+  DatabaseInfo.xlsx has an integer Subjective Score from -10 to 14 (25 values) and a float Objective Score
+  per patch, so which column is the 14-class label is not clear. Organism and stain are not stated. The
+  paper is not open access, only its abstract was read. Different from TCGA@Focus (zenodo-3910757 on main).
+  enricher: channels 3 (RGB PNG, probed); annotations.format from DatabaseInfo.xlsx (was not opened).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/3926181 (1 file, 13,112,131,847 B)\n  FocusPath Full.zip (8,642 members,\
+      \ 13,110.0 MB uncompressed)\n    FocusPath Full/DatabaseInfo.xlsx (421,245 B)\n    FocusPath Full/~$DatabaseInfo.xlsx\
+      \ (165 B, Office lock file)\n    FocusPath Full/FocusPath_full/Slide<01-09>_Strip<00|01>_Slice<01-16>_Position<01-30>.png\
+      \ (8,640, ~1.3 MB each)\n"
+    n_files: 1
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/3926181/files/FocusPath%20Full.zip::FocusPath Full/FocusPath_full/Slide01_Strip00_Slice01_Position01.png
+    - https://zenodo.org/records/3926181/files/FocusPath%20Full.zip::FocusPath Full/DatabaseInfo.xlsx
+    size_bytes: 1719666
+    description: One patch and the score table; the table row with Name Slide01_Strip00_Slice01_Position01.tif
+      scores it.
+  arrays:
+  - role: raw
+    path_pattern: FocusPath Full/FocusPath_full/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 1024
+    - 1024
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 6
+    - 214
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB patch; the name encodes slide, strip, slice (focus z-level index) and position.
+  - role: label
+    path_pattern: FocusPath Full/DatabaseInfo.xlsx
+    format: other
+    axes: null
+    shape:
+    - 8640
+    - 7
+    shape_varies: false
+    dtype: float64
+    compression: deflate
+    encoding: other
+    classes: null
+    alignment: unknown
+    alignment_notes: 'Per-patch score table (xlsx). Rows pair with patches by Name: same stem, .tif in
+      the sheet vs .png in the zip.'
+  notes: 'Listing (listing.py, zip expanded): {"n_files": 1, "total_bytes": 13112131847, "zip_members":
+    8642, "size_source": "file-listing", "complete": true}. probe.py on one PNG member: [1024, 1024, 3]
+    uint8 RGB, deflate. sample.py on Slide01_Strip00_Slice01_Position01.png (1,298,421 B): min 6, max
+    214, mean 84.0 (one sample). Read DatabaseInfo.xlsx from the zip by range request and parsed its sheet
+    XML with zipfile/re (no code from the dataset run): 8,640 data rows x 7 columns; Objective Score 0.74-98.69;
+    Subjective Score integers -10..14 with counts 10..540 per value. Pixel size 0.25 um/pixel from the
+    Zenodo description (PNG has no calibration).'
