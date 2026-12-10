@@ -1,0 +1,149 @@
+schema_version: '1.2'
+id: nefeli-9bv4e-3ag16-caitomorph-blood-smear-wbc
+title: 'cAItomorph: peripheral blood smear single-cell image dataset for hematological malignancy prediction
+  (test split)'
+short_name: cAItomorph blood smear WBCs (brightfield)
+description: 'Test split (20%) of the cAItomorph dataset: 201,560 single white blood cell images (144x144
+  px TIFF) from peripheral blood smears of 409 patients at the Munich Leukemia Laboratory, organised in
+  patient folders, with patient-level diagnosis labels (8 coarse classes, 19 detailed classes in metadata.csv).'
+landing_url: https://nefeli.helmholtz-munich.de/records/9bv4e-3ag16
+doi: 10.82296/hmgu-nefeli.9bv4e-3ag16
+repository: other
+accession: null
+authors:
+- Dasdelen MF
+- Kukuljan I
+- Lienemann P
+- Ozlugedik F
+- Sadafi A
+- Hehr M
+- Spiekermann K
+- Pohlkamp C
+- Marr C
+publications:
+- title: AI-based hematological malignancy prediction from peripheral blood smears in a large diagnostic
+    laboratory cohort
+  doi: 10.1038/s41375-026-02934-1
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13233331/fullTextXML
+date_published: '2026-02-18'
+imaging:
+  modality:
+  - brightfield
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: null
+  organism:
+  - Homo sapiens
+  sample: peripheral blood smear white blood cells
+  labels_stains: []
+data:
+  formats:
+  - tiff
+  size_bytes: 8711396865
+  n_items: 201560
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - classification
+  coverage: dense
+  format: metadata.csv (patient_id, diagnosis_coarse, diagnosis_fine, number_of_cells)
+  source: proofread
+ml:
+  tasks:
+  - classification
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/marrlab/cAItomorph
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-10T19:30:32Z'
+  evidence_urls:
+  - https://nefeli.helmholtz-munich.de/records/9bv4e-3ag16
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13233331/fullTextXML
+  - https://nefeli.helmholtz-munich.de/api/records/9bv4e-3ag16/files
+  - https://nefeli.helmholtz-munich.de/api/records/9bv4e-3ag16/files/metadata.csv/content
+  confidence: 0.65
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-10T20:15:00Z'
+notes: 'Labels are patient-level diagnoses (ground truth from cytomorphology, DNA sequencing, immunophenotyping,
+  cytogenetics), applied to every cell image of the patient, not per-cell expert classes. Only the 20%
+  test split is released. Pixel size / microscope not stated on landing page, in the paper full text or
+  the code README. enricher: size 8,711,396,865 B from Nefeli files API (was 8.7e9); metadata.csv has
+  409 rows and a number_of_cells column; annotations_verified from metadata.csv.'
+technical:
+  method: metadata-only
+  size_source: page-stated
+  layout:
+    tree: "dataset_root/  2 files, 8,711,396,865 B (Nefeli files API)\n  metadata.csv               13,411\
+      \ B   409 rows: patient_id, diagnosis_coarse, diagnosis_fine, number_of_cells\n  caitomorph_test_set.zip\
+      \    8,711,383,454 B\n    patients/                409 patient folders (landing page; zip not listed)\n\
+      \      ALK_184/\n        Gal-000001.RGB.TIF   144x144 px single-cell crop\n        ...\n      ...\n"
+    n_files: 2
+    listing_complete: false
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: patients/*/*.TIF
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: false
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 144x144 px single white blood cell crops (landing page); file names say RGB (*.RGB.TIF),
+      not confirmed from a header.
+  - role: label
+    path_pattern: metadata.csv
+    format: csv
+    axes: null
+    shape:
+    - 409
+    - 4
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    value_range: null
+    encoding: other
+    classes:
+    - id: null
+      name: Acute leukemia
+    - id: null
+      name: Lymphoma
+    - id: null
+      name: MDS-MPN
+    - id: null
+      name: MDS
+    - id: null
+      name: MPN
+    - id: null
+      name: Plasma cell neoplasm
+    - id: null
+      name: Reactive changes
+    - id: null
+      name: Healthy
+    alignment: not-applicable
+    alignment_notes: 'Patient-level classification table: patient_id equals the patient folder name; every
+      TIF in patients/<patient_id>/ takes that row''s diagnosis_coarse (8 classes, listed) and diagnosis_fine
+      (18 values).'
+  notes: 'Inspection via the Nefeli InvenioRDM files API and landing page only (read through a web fetcher):
+    the host fails TLS verification from this environment (server sends the wrong intermediate; earlier
+    enricher report on #2670), so listing.py, probe.py and sample.py could not reach it; earlier runs
+    found Nefeli answers Range requests with the whole file, so zip members can''t be listed or sampled
+    remotely. Zip contents (patients/<id>/*.RGB.TIF, 409 folders, 201,560 cells) are from the landing
+    page. dtype, axes, compression, value range not inspected. Size 8,711,396,865 B = sum of the two files
+    in the API listing (complete for this record, but not a listing.py result). Direct links (API files/<key>/content)
+    exist but are not usable by TensorSwitch: host not on allowlist and TLS failed here. Voxel size not
+    found; checked: landing page, Nefeli API, paper full text (Europe PMC PMC13233331), GitHub marrlab/cAItomorph
+    README; TIFF headers not reachable.'
