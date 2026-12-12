@@ -33,7 +33,7 @@ imaging:
 data:
   formats:
   - jpeg
-  size_bytes: 20600000
+  size_bytes: 20578900
   n_items: 90
   access: open
   download_url: https://zenodo.org/api/records/17624209/files/pancreas-diabetes.zip/content
@@ -67,12 +67,70 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T03:25:00Z'
-notes: >-
-  The zip (96 entries: 90 JPEG, labels.csv, README, DESCRIPTION, LICENSE, metadata) was listed with peek_archive and
-  labels.csv read. Labels are the animal group of each image (normal tolerance vs glucose intolerant), not a per-image
-  pathology call, so annotation source is left unknown. The associated 2013 conference paper (Rato et al., VIPIMAGE 2013)
-  has only an abstract on the University of Evora repository and is not in Europe PMC; the abstract does not state staining,
-  microscope or camera, so voxel size and stain are not stated on the Zenodo record, the abstract, or the file listing
-  (the record only says "standard histological staining"). The Zenodo description (a README) says the zip holds JPEG or
-  PNG; only JPEG files were seen.
+  last_checked: '2026-12-12T04:05:00Z'
+notes: 'Zip (96 members: 90 JPEG, labels.csv, README, DESCRIPTION, LICENSE, metadata) listed and labels.csv read. Labels are
+  the animal group of each image (normal tolerance vs glucose intolerant), not a per-image pathology call, so annotation source
+  stays unknown. The 2013 VIPIMAGE paper has only an abstract (Univ. Evora repository, not in Europe PMC). Voxel size is not
+  stated on the record, abstract, README, DESCRIPTION or metadata.yaml (only ''100x magnification''). Stain: DESCRIPTION.md
+  says ''standard histological staining''; README.md says pancreata were prepared for immunohistochemistry of insulin-positive
+  cells, so labels_stains is left empty. enricher: all 90 files are JPEG (DESCRIPTION says JPEG or PNG); size confirmed from
+  the file listing.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "pancreas-diabetes.zip (20.6 MB, 96 members)\n  pancreas-diabetes/\n    LICENSE  README.md  DESCRIPTION.md  metadata.yaml\
+      \  labels.csv  (+1 .json)\n    images/intolerant/   32 .jpg  8.2 MB  (F<n>_100X_<k>.jpg)\n    images/normal/       58\
+      \ .jpg 12.4 MB  (GC_M<n>V_100X_<k>.jpg)\n"
+    n_files: 96
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/17624209/files/pancreas-diabetes.zip/content::pancreas-diabetes/images/normal/GC_M1V_100X_47.jpg
+    - https://zenodo.org/api/records/17624209/files/pancreas-diabetes.zip/content::pancreas-diabetes/labels.csv
+    size_bytes: 218859
+    description: One normal-class JPEG (1280x960 RGB) and labels.csv, which gives its class.
+  arrays:
+  - role: raw
+    path_pattern: pancreas-diabetes/images/*/*.jpg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 960
+    - 1280
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 25
+    - 202
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB bright-field photomicrographs; the parent folder (normal/ or intolerant/) is the class.
+  - role: label
+    path_pattern: pancreas-diabetes/labels.csv
+    format: csv
+    axes: null
+    shape:
+    - 90
+    - 2
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    encoding: other
+    classes:
+    - id: normal
+      name: normal glucose tolerance (58 images)
+    - id: intolerant
+      name: glucose intolerant (32 images)
+    alignment: not-applicable
+    alignment_notes: 'Image-level labels: columns filepath (relative to images/, e.g. intolerant/F3_100X_6.jpg) and class;
+      one row per image, same as the folder name.'
+  notes: 'listing.py on the Zenodo zip: 96 members, 20,578,900 B (file-listing, complete). probe.py on images/normal/GC_M1V_100X_47.jpg:
+    JPEG 960x1280x3 uint8 (yxs). sample.py on the same file (215,393 B): min 25, max 202, mean 129.6, not saturated; value
+    range is from one sample, normalization unknown. labels.csv read with peek_archive (header + 90 rows). Voxel size not
+    found; checked: JPEG header (no calibration), Zenodo record/API, README.md, DESCRIPTION.md, metadata.yaml, paper abstract
+    (VIPIMAGE 2013; full text not available). Download: the zip /content URL and its members pass --download-check (range
+    requests). 2D, so not covered by the miao layout yet.'
+  inspected_at: '2026-12-12T04:05:00Z'
