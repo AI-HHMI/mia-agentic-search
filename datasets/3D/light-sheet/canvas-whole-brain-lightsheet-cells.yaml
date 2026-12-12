@@ -2,7 +2,9 @@ schema_version: '1.2'
 id: canvas-whole-brain-lightsheet-cells
 title: 'CANVAS: whole-brain light-sheet benchmark with cell-centroid annotations for six markers'
 short_name: CANVAS whole-brain cell detection (light-sheet)
-description: Six whole-mouse-brain light-sheet fluorescence volumes (NeuN, cFos, PV, TH, IBA1, GFAP immunolabelling), each with expert cell-centroid annotations in three training regions of interest (about 45.7k training centroids) and held-out test regions (about 47.3k centroids, test labels not public, scored via a leaderboard).
+description: Six whole-mouse-brain light-sheet fluorescence volumes (NeuN, cFos, PV, TH, IBA1, GFAP immunolabelling),
+  each with expert cell-centroid annotations in three training regions of interest (about 45.7k training
+  centroids) and held-out test regions (about 47.3k centroids, test labels not public, scored via a leaderboard).
 landing_url: https://canvas.lightsheetdata.com
 doi: null
 repository: other
@@ -35,7 +37,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 1437690572037
   n_items: 6
   access: open
   download_url: null
@@ -72,5 +74,76 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-10-22T07:18:41Z'
-notes: 'Checked: arXiv abstract and HTML full text, project site (a JS app; the file index and LICENSE.md were read from the bucket at images.lightsheetdata.com), the NeuN_brain_5 folder listing (image/ TIFF slices, label/TRAIN and TEST, a ~99 GB .tar, LICENSE.md). Only the NeuN folder was listed; the other five folders were seen at top level only. The Europe PMC/bioRxiv tool could not find the paper (arXiv only). Voxel size 1.8x1.8x4 um is from the paper HTML as summarised by WebFetch. Total size is not stated: raw volumes are 65-140 GB compressed each. Annotation authorship/procedure not verified (source unknown). License is a custom LifeCanvas agreement: free for academic and non-commercial research only, no redistribution, commercial use needs a license, so it is not an open license; the dataset is freely downloadable without registration. Test-set annotations are not public. cFos covers one hemisphere only.'
+  last_checked: '2026-12-12T16:44:18Z'
+notes: 'Checked: arXiv abstract and HTML full text, project site (a JS app; the file index and LICENSE.md
+  were read from the bucket at images.lightsheetdata.com), the NeuN_brain_5 folder listing (image/ TIFF
+  slices, label/TRAIN and TEST, a ~99 GB .tar, LICENSE.md). Only the NeuN folder was listed; the other
+  five folders were seen at top level only. The Europe PMC/bioRxiv tool could not find the paper (arXiv
+  only). Voxel size 1.8x1.8x4 um is from the paper HTML as summarised by WebFetch. Total size is not stated:
+  raw volumes are 65-140 GB compressed each. Annotation authorship/procedure not verified (source unknown).
+  License is a custom LifeCanvas agreement: free for academic and non-commercial research only, no redistribution,
+  commercial use needs a license, so it is not an open license; the dataset is freely downloadable without
+  registration. Test-set annotations are not public. cFos covers one hemisphere only. enricher: size =
+  full bucket listing (slices + per-brain .tar copies, 1.44 TB).'
+technical:
+  method: header
+  inspected_at: '2026-12-12T16:44:18Z'
+  inspected_urls:
+  - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/
+  - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/image/0000_431340_465490_032660_Ch2.tif
+  - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/label/TRAIN/cFos_brain8_region1_gt.csv
+  bytes_downloaded: 400000
+  size_source: file-listing
+  layout:
+    tree: "images.lightsheetdata.com/.../CANVAS-2025/   11,445 files, 1,437,690,572,037 B\n  <marker>_brain_<n>/\
+      \   (NeuN_5, TH_7, cFos_8, PV_9, IBA1_11, GFAP_12)\n    LICENSE.md\n    <marker>_brain_<n>.tar \
+      \      whole brain as one tar (76-180 GB)\n    image/*.tif (*.tiff for GFAP, IBA1)   one 2D z-slice\
+      \ per file, 1634-2184 per brain\n    label/TRAIN/<marker>_brain<n>_region{1,2,3}_gt.csv   cell centroids\n\
+      per brain image/ total: 76.3-179.8 GB; tar duplicates the image folder size\n"
+    n_files: 11445
+    listing_complete: true
+  sample:
+    urls:
+    - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/image/0000_431340_465490_032660_Ch2.tif
+    - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/label/TRAIN/cFos_brain8_region1_gt.csv
+    size_bytes: null
+    description: One z-slice of cFos brain 8 and the centroid table of its training region 1 (a single
+      slice is only a smoke test; the region spans z 899-1149).
+  arrays:
+  - role: raw
+    path_pattern: '*/image/*.tif*'
+    format: tiff
+    axes: yx
+    shape:
+    - 10258
+    - 5599
+    shape_varies: true
+    dtype: uint16
+    compression: lzw
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: One single-page uint16 TIFF per z plane; plane order by the zero-padded leading index
+      / z field in the file name; the volume is the stack of all slices of a brain.
+  - role: label
+    path_pattern: '*/label/TRAIN/*_gt.csv'
+    format: csv
+    axes: null
+    shape:
+    - 3782
+    - 5
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: unknown
+    encoding: points-table
+    alignment: same-grid
+    alignment_notes: CSV columns id,x,y,z,label; x/y in slice pixels and z as slice index (region1 of
+      cFos brain 8 spans x 4076-4576, y 4422-4922, z 899-1149, a ~500 x 500 x 250 crop); label column
+      is -1 for all 3,782 rows. Three training regions per brain; test labels are not public.
+  notes: 'Bucket listing complete (http index): 11,445 files, 1.44 TB, six brains, each as per-slice TIFFs
+    plus one .tar of the same data. Probed one cFos slice header: 10258 x 5599 uint16 LZW, single page,
+    no calibration read. Read one label CSV in full (3,782 points, label -1 everywhere). Voxel size 1.8
+    x 1.8 x 4 um kept from the record (paper HTML). No single archive per dataset (6 tars, 76-180 GB each),
+    so download_url stays null. Value range not sampled (one slice is 31.6 MB compressed, 115 MB uncompressed).'
