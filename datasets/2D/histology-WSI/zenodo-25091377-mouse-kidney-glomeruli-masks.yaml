@@ -1,12 +1,12 @@
 schema_version: '1.2'
 id: zenodo-25091377-mouse-kidney-glomeruli-masks
-title: 'Cross-Domain Glomerular Segmentation across Stains, Cohorts, and Species: Training Data, Models, and
-  Evaluation Results'
+title: 'Cross-Domain Glomerular Segmentation across Stains, Cohorts, and Species: Training Data, Models,
+  and Evaluation Results'
 short_name: Mouse kidney glomerulus masks (histology)
 description: 104 annotated mouse kidney histology images (19 whole-slide images and 85 patches; H&E 45,
   MECA-32 31, Sirius Red 28) with binary glomerulus segmentation masks in an nnU-Net v2 layout, plus 17
-  trained nnU-Net models, per-image evaluation workbooks and QuPath projects with reference masks for 600
-  external human kidney tiles (those human images must be downloaded separately).
+  trained nnU-Net models, per-image evaluation workbooks and QuPath projects with reference masks for
+  600 external human kidney tiles (those human images must be downloaded separately).
 landing_url: https://zenodo.org/records/25091377
 doi: 10.5281/zenodo.25091377
 repository: Zenodo
@@ -28,12 +28,15 @@ imaging:
   modality:
   - histology-WSI
   dimensionality: 2D
-  voxel_size_nm: null
+  voxel_size_nm:
+    x: 442.0761
+    y: 442.0761
+    z: null
   channels: 3
   organism:
   - Mus musculus
-  sample: Mouse kidney sections stained with H&E, MECA-32 immunostain or Sirius Red (training set); human kidney
-    tiles (H&E, PAS, silver, trichrome) are only referenced for external validation
+  sample: Mouse kidney sections stained with H&E, MECA-32 immunostain or Sirius Red (training set); human
+    kidney tiles (H&E, PAS, silver, trichrome) are only referenced for external validation
   labels_stains:
   - H&E
   - MECA-32
@@ -76,12 +79,84 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T01:00:00Z'
+  last_checked: '2026-12-12T01:45:00Z'
 notes: 'The Zenodo record does not cite a paper and no matching paper was found on Europe PMC (title search
   returned no match), so publications is empty and pixel size, annotation procedure and annotator details
   could not be checked in a paper (annotation source therefore unknown); pixel size is not stated on the
-  record, its READMEs or the M0 README. size_bytes is the whole record (11.4 GB: M0_Training_Dataset.zip
-  3.9 GB containing 11.6 GB of TIFFs, models.zip 7.5 GB, NEPTUNE_external_validation.zip 10 MB, evaluation
-  workbooks). Training data: M0_Training_Dataset.zip with 104 samples (HE 45, MECA-32 31, Sirius Red 28);
-  the 600 external human tiles are not included (original images must be downloaded separately). No train/val/test
-  split files are provided for M0. The Zenodo keywords mention LiKiSeg.'
+  record or its READMEs. size_bytes is the whole record (11.4 GB: M0_Training_Dataset.zip 3.9 GB containing
+  11.6 GB of TIFFs, models.zip 7.5 GB, NEPTUNE_external_validation.zip 10 MB, evaluation workbooks). Training
+  data: M0_Training_Dataset.zip with 104 samples (HE 45, MECA-32 31, Sirius Red 28); the 600 external
+  human tiles are not included (original images must be downloaded separately). No train/val/test split
+  files are provided for M0. The Zenodo keywords mention LiKiSeg. enricher: voxel size 442.0761 nm from
+  the ImageJ calibration (unit um) of the label TIFFs (was null; same in HE, MECA, SR patches and WSIs;
+  not stated in docs).'
+technical:
+  method: sample
+  inspected_urls:
+  - https://zenodo.org/api/records/25091377/files/M0_Training_Dataset.zip/content
+  bytes_downloaded: 3605617
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/25091377  5 files, 11,405,684,720 B\n  M0_Training_Dataset.zip         \
+      \  3,870,591,955 B (11.6 GB unzipped)\n    M0_Training_Dataset/dataset.json, README.md\n    M0_Training_Dataset/imagesTr/\
+      \   312 .tif  {HE,MECA,SR}_{Patches,WSI}_NN_000{0,1,2}.tif (R,G,B)\n    M0_Training_Dataset/labelsTr/\
+      \   104 .tif  {HE,MECA,SR}_{Patches,WSI}_NN.tif (HE 45, MECA 31, SR 28)\n  models.zip          \
+      \              7,524,144,237 B  17 nnU-Net v2 models (.pth)\n  Evaluation_results.zip          \
+      \  601,599 B  37 .xlsx\n  NEPTUNE_external_validation.zip   10,344,108 B  QuPath projects (human\
+      \ tiles not included)\n  README.md"
+    n_files: 5
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/25091377/files/M0_Training_Dataset.zip/content::M0_Training_Dataset/imagesTr/HE_Patches_02_0000.tif
+    - https://zenodo.org/api/records/25091377/files/M0_Training_Dataset.zip/content::M0_Training_Dataset/imagesTr/HE_Patches_02_0001.tif
+    - https://zenodo.org/api/records/25091377/files/M0_Training_Dataset.zip/content::M0_Training_Dataset/imagesTr/HE_Patches_02_0002.tif
+    - https://zenodo.org/api/records/25091377/files/M0_Training_Dataset.zip/content::M0_Training_Dataset/labelsTr/HE_Patches_02.tif
+    size_bytes: 16777879
+    description: One H&E patch (R, G, B channel files) and its glomerulus mask
+  arrays:
+  - role: raw
+    path_pattern: M0_Training_Dataset/imagesTr/*_000[0-2].tif
+    format: tiff
+    axes: yx
+    shape:
+    - 2048
+    - 2048
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 26
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'nnU-Net layout: one single-page TIFF per colour channel, suffix _0000/_0001/_0002
+      = R/G/B (dataset.json, README). Patches are 2048x2048 (MECA 2049x2049); WSIs are larger (e.g. 14101x18096).'
+  - role: label
+    path_pattern: M0_Training_Dataset/labelsTr/*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 2048
+    - 2048
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: glomerulus
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: labelsTr/<sample>.tif labels imagesTr/<sample>_0000..0002.tif (same
+      sample id, no channel suffix). Shapes match in the sample (2048x2048).'
+  notes: 'Listing from the Zenodo API with zip members expanded (complete, exact sizes). Probed HE_Patches_02_0001,
+    labelsTr HE_Patches_02, MECA_Patches_02, SR_Patches_02, SR_WSI_01, HE_WSI_06 headers; sampled HE_Patches_02_0000
+    + its label (3.6 MB). value_range from one sample. Labels are ImageJ TIFFs with calibration 0.4420761
+    um/px; image channel TIFFs carry no calibration. The whole dataset is not one archive (5 files); download_url
+    is the training zip (M0_Training_Dataset.zip), the part with images and labels. Annotation source
+    unknown: no paper found.'
