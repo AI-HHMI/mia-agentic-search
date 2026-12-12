@@ -1,0 +1,163 @@
+schema_version: '1.2'
+id: zenodo-22731150-autoif-cardiac-vessel-masks
+title: 'autoIF: whole-slide images, expert annotations and vessel-segmentation model for interstitial
+  fibrosis quantification'
+short_name: Rat heart vessel masks, Masson trichrome (WSI)
+description: 13 Aperio whole-slide scans of Masson's Trichrome-stained rat heart sections plus 534 region-of-interest
+  images (706x706 px) with expert binary blood-vessel masks (1203 vessel polygons from four annotators,
+  unioned per image), tissue masks for the slides, and a fine-tuned Mask R-CNN checkpoint.
+landing_url: https://zenodo.org/records/22731150
+doi: 10.5281/zenodo.22731150
+repository: Zenodo
+accession: '22731150'
+authors:
+- Mahmood, Abuzar
+- Ali, Danyal
+- Duong, Kiet A.
+- Mansour, Alex
+- Pulakat, Lakshmi
+publications:
+- title: High-Throughput, Semi-Automated Evaluation of Interstitial Fibrosis in Cardiac Histological Sections
+  doi: 10.64898/2026.11.29.770084
+  url: https://doi.org/10.64898/2026.11.29.770084
+date_published: '2026-11-23'
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 990.4
+    y: 990.4
+    z: null
+  channels: 3
+  organism:
+  - Rattus
+  sample: Masson's Trichrome-stained rat cardiac (heart) tissue sections scanned on an Aperio slide scanner
+  labels_stains:
+  - Masson's Trichrome
+data:
+  formats:
+  - svs
+  - png
+  size_bytes: 23632767760
+  n_items: 534
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  coverage: partial
+  format: 'labelled_images.tar.gz: 534 ROI PNG images with matching binary vessel mask PNGs (same file
+    names), plus a Labelbox ndjson export of vessel polygons (1203 polygons; anonymised annotators labeler_1..4);
+    tissue masks as .npy/.png in annotations.tar.gz'
+  source: manual
+ml:
+  tasks:
+  - segmentation
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/pulakatlab/autoIF
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/legalcode
+provenance:
+  discovered_by: harvest-repositories
+  discovered_at: '2026-12-12T00:14:31Z'
+  evidence_urls:
+  - https://zenodo.org/api/records/22731150
+  - https://zenodo.org/api/records/22731150/files/README.md/content
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22High-Throughput%2C+Semi-Automated+Evaluation+of+Interstitial+Fibrosis+in+Cardiac+Histological+Sections%22&format=json&resultType=core&pageSize=3
+  confidence: 0.85
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-12T01:30:00Z'
+notes: 'Voxel size is that of the 534 labelled ROI image/mask pairs (README: 0.9904 um/pixel, 4x downsampled);
+  the unlabelled slides are 0.2476 um/pixel (10) and 0.2618 um/pixel (3 re-exports). n_items counts labelled
+  ROI pairs; size_bytes is the whole record (labelled_images.tar.gz is 675 MB). README gives a seed-0
+  split (427/107) but no split files, hence splits_provided false. Species only given as "rat", so genus
+  Rattus. Paper is a preprint, only abstract read; README read in full. enricher: voxel size 990.4 nm
+  = labelled ROIs per README (was 247.6, the slide pixel size); channels 3 (RGB).'
+technical:
+  method: sample
+  inspected_urls:
+  - https://zenodo.org/api/records/22731150/files/labelled_images.tar.gz/content
+  - https://zenodo.org/api/records/22731150/files/TRI_130-163A_40490.svs/content
+  bytes_downloaded: 45071071
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/22731150  23 files, 23,632,767,760 B\n  TRI_*.svs (13)                 \
+      \   1.53-2.15 GB each, Aperio whole-slide scans\n  labelled_images.tar.gz            675,428,451\
+      \ B\n    labelled_images/images/*.png    534 ROI images (706x706)\n    labelled_images/masks/*.png\
+      \     534 binary vessel masks, same file names (README)\n  label_annotations_merged.ndjson   1,115,216\
+      \ B  Labelbox vessel polygons\n  annotations.tar.gz                13,356,500 B  tissue masks (.npy/.png/.csv)\
+      \ per slide\n  section_frames.tar.gz, evaluation_results.tar.gz, training_losses.tar.gz\n  best_val_mask_rcnn_model.pth\
+      \      176,230,882 B\n  README.md, animal_mapping_with_svs_files.csv, roi_slide_locations_rescanned.csv"
+    n_files: 23
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: labelled_images.tar.gz::labelled_images/images/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 706
+    - 706
+    - 4
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGBA PNG; the alpha channel is constant 255 in the sample, so the colour is in the
+      first 3 samples. 4x downsampled ROIs cut from the slides.
+  - role: label
+    path_pattern: labelled_images.tar.gz::labelled_images/masks/*.png
+    format: png
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: unknown
+    compression: png
+    value_range: null
+    encoding: binary
+    classes:
+    - id: null
+      name: blood vessel
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: masks/<name>.png labels images/<name>.png (README: same file names,
+      union of all annotators'' polygons). Not sampled: the masks sit after ~640 MB of images in the tar.gz,
+      beyond the sample budget.'
+  - role: label
+    path_pattern: label_annotations_merged.ndjson
+    format: json
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: unknown
+    compression: none
+    value_range: null
+    encoding: polygons
+    classes:
+    - id: null
+      name: blood vessel
+    alignment: same-grid
+    alignment_notes: Labelbox export, 568 rows (534 with an image); data_row.external_id = ROI file name,
+      polygons in ROI pixel x/y.
+  notes: 'Listing from the Zenodo API (complete, exact sizes). The training pairs are the 534 ROI PNGs
+    in labelled_images.tar.gz; tar.gz cannot be read remotely, so the first 43 MB of it were streamed:
+    members start labelled_images/images/1_heart_*.png (~1.2 MB each). value_range from one sample image.
+    Mask format, dtype and shape are from the README only (binary vessel masks, same names). No sample
+    unit smaller than the 675 MB tar.gz exists (no zip members, no per-file downloads). Whole dataset:
+    23 separate files on Zenodo, no single archive; direct URLs are https://zenodo.org/api/records/22731150/files/<name>/content.
+    Voxel size: README states 0.9904 um/px for the ROIs, 0.2476/0.2618 um/px for slides; the SVS header
+    MPP = 0.2476 agrees. Also offered: 13 unlabelled TRI_*.svs slides (Aperio TIFF, jpeg2000, level 0
+    77846x177598x3 uint8 for TRI_130-163A_40490.svs, 7 pages incl. pyramid/label/macro), left out of arrays
+    since they carry no labels.'
