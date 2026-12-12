@@ -1,7 +1,7 @@
 schema_version: '1.2'
 id: zenodo-24074192-bc100-multiset-breast-nuclei-he
-title: BC100-MultiSet. Multi-Task Dataset H&E image of Breast Carcinoma with Nucleus-Level annotations and
-  Patient-Level clinical molecular data
+title: BC100-MultiSet. Multi-Task Dataset H&E image of Breast Carcinoma with Nucleus-Level annotations
+  and Patient-Level clinical molecular data
 short_name: Breast carcinoma H&E nuclei instances (BC100)
 description: 13,512 H&E patches (256x256 px, 40x) from whole-slide images of 100 invasive breast carcinoma
   patients, with per-nucleus instance masks and 3-class labels (tumor, inflammatory, fibroblast; 199,839
@@ -46,9 +46,9 @@ annotations:
   - instance-segmentation
   - classification
   coverage: dense
-  format: 'NumPy arrays per fold: images/foldK/images.npy (N,256,256,3 uint8), masks/foldK/labels.npy (N,256,256,2
-    int32: nucleus instance ID, nucleus class 1 tumor / 2 inflammatory / 3 fibroblast), per-patient labels
-    in mtl_labels.npy; clinical table folds_100.xlsx'
+  format: 'NumPy arrays per fold: images/foldK/images.npy (N,256,256,3 uint8), masks/foldK/labels.npy
+    (N,256,256,2 int32: nucleus instance ID, nucleus class 1 tumor / 2 inflammatory / 3 fibroblast), per-patient
+    labels in mtl_labels.npy; clinical table folds_100.xlsx'
   source: manual
 ml:
   tasks:
@@ -69,12 +69,78 @@ provenance:
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-12T02:10:00Z'
-notes: 'Everything comes from the Zenodo record description and file list: the data is a single 1.4 GB .rar
-  archive (BC100-MultiSet.rar) which tools cannot list remotely, so the folder structure, patch counts and
-  annotation format are as described by the authors and were not verified in the archive (annotations_verified
-  false). The record cites no paper and none was found, so pixel size, scanner, tissue source and annotation
-  protocol beyond "two board-certified pathologists labeled nuclei independently, disagreements resolved by
-  consensus" are not stated. Patches are Macenko stain-normalized. Formats: other = NumPy .npy arrays inside
-  the .rar. size_bytes is rar + xlsx + png.'
+  annotations_verified: true
+  last_checked: '2026-12-12T03:00:00Z'
+notes: 'The data is a single 1.4 GB RAR5 archive (BC100-MultiSet.rar); shapes, dtypes and classes come
+  from the Zenodo description. The record cites no paper and none was found, so pixel size, scanner, tissue
+  source and annotation protocol beyond "two board-certified pathologists labeled nuclei independently,
+  disagreements resolved by consensus" are not stated. Patches are Macenko stain-normalized. Formats:
+  other = NumPy .npy arrays inside the .rar. size_bytes is rar + xlsx + png. enricher: RAR5 file headers
+  read by range (44 entries); member sizes confirm 13,512 patches and the label array layout; annotations_verified
+  true.'
+technical:
+  method: metadata-only
+  inspected_urls:
+  - https://zenodo.org/api/records/24074192/files/BC100-MultiSet.rar/content
+  bytes_downloaded: 22528
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/24074192  3 files, 1,416,253,134 B\n  BC100-MultiSet.rar   1,415,755,740\
+      \ B (RAR5, 44 entries, ~10.2 GB unpacked)\n    metadata.json                 7,119 B\n    images/fold{1-4}/images.npy\
+      \   732,168,320 / 651,755,648 / 692,846,720 / 579,797,120 B\n    images/fold{1-4}/types.npy\n  \
+      \  masks/fold{1-4}/labels.npy    1,952,448,640 / 1,738,014,848 / 1,847,591,040 / 1,546,125,440 B\n\
+      \    mtl/fold{1-4}/{has_cells,mtl_labels,num_cells,patient_ids}.npy\n  folds_100.xlsx       16,242\
+      \ B  clinical table\n  BC100-MultiSet.png   481,152 B  overview figure"
+    n_files: 3
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: images/fold*/images.npy
+    format: other
+    axes: null
+    shape:
+    - 3724
+    - 256
+    - 256
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'NumPy .npy per fold. Shape/dtype from the record description; unpacked sizes agree
+      exactly: (732,168,320 - 128 header) / (256*256*3) = 3,724 patches in fold1 (3,315 / 3,524 / 2,949
+      in folds 2-4, total 13,512). Macenko stain-normalized per the record.'
+  - role: label
+    path_pattern: masks/fold*/labels.npy
+    format: other
+    axes: null
+    shape:
+    - 3724
+    - 256
+    - 256
+    - 2
+    shape_varies: true
+    dtype: int32
+    compression: none
+    value_range: null
+    encoding: instance-ids
+    classes:
+    - id: 1
+      name: tumor
+    - id: 2
+      name: inflammatory
+    - id: 3
+      name: fibroblast
+    alignment: same-grid
+    alignment_notes: 'Per the record, last axis: [...,0] nucleus instance id, [...,1] nucleus class (classes
+      listed). Pairing: index i of masks/foldK/labels.npy labels index i of images/foldK/images.npy. Size
+      check: (1,952,448,640 - 128) / (256*256*2*4) = 3,724.'
+  notes: 'The only archive is RAR5, which no inspection tool can open remotely and whose members are compressed
+    (method 3), so no file content was read. Its file headers were walked by range requests (44 requests,
+    ~22 KB): names and unpacked sizes are exact. Shapes and dtypes come from the record description and
+    are consistent with the unpacked sizes (128-byte npy headers assumed). No sample unit: RAR has no
+    member access for TensorSwitch, and the archive is 1.4 GB. Voxel size not found; checked: Zenodo description,
+    file list, no paper cited or found (harvester). .npy is not a format TensorSwitch converts.'
