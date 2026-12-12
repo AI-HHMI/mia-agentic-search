@@ -1,8 +1,13 @@
 schema_version: '1.2'
 id: data-gouv-digilut-lung-transplant-biopsy-wsi
-title: DigiLut's sample dataset (lung transplant transbronchial biopsy whole-slide images with lesion boxes)
+title: DigiLut's sample dataset (lung transplant transbronchial biopsy whole-slide images with lesion
+  boxes)
 short_name: Lung transplant biopsy lesion boxes (WSI)
-description: Sample of 500 anonymized digitized whole-slide images of transbronchial lung biopsies from lung transplant patients at Hôpital Foch (digitized by INSERM U970), released for a semi-supervised challenge on detecting type A (acute cellular rejection) lesions. About 378 slides were annotated by roughly 15 pathologists with lesion regions (class, box position and size) listed in a CSV; unannotated slides correspond to grade A0 (no lesion). Slide images are TIFF in four zip archives.
+description: Sample of 500 anonymized digitized whole-slide images of transbronchial lung biopsies from
+  lung transplant patients at Hôpital Foch (digitized by INSERM U970), released for a semi-supervised
+  challenge on detecting type A (acute cellular rejection) lesions. About 378 slides were annotated by
+  roughly 15 pathologists with lesion regions (class, box position and size) listed in a CSV; unannotated
+  slides correspond to grade A0 (no lesion). Slide images are TIFF in four zip archives.
 landing_url: https://www.data.gouv.fr/datasets/digiluts-sample-dataset
 doi: 10.60597/b7gn-w923
 repository: other
@@ -16,7 +21,7 @@ imaging:
   - histology-WSI
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 3
   organism:
   - Homo sapiens
   sample: Transbronchial lung biopsies from lung transplant patients (Hôpital Foch, 2006-2021)
@@ -24,7 +29,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 278882455542
   n_items: 500
   access: open
   download_url: null
@@ -34,7 +39,8 @@ annotations:
   types:
   - bounding-box
   coverage: partial
-  format: 'CSV (pipe-separated): slide name, width, height, user, and a JSON list of boxes (left, top, width, height, class, score, review)'
+  format: 'CSV (pipe-separated): slide name, width, height, user, and a JSON list of boxes (left, top,
+    width, height, class, score, review)'
   source: manual
 ml:
   tasks:
@@ -59,5 +65,136 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T21:00:00Z'
-notes: 'Files (data.gouv.fr API): ano_annotations_training.csv (332 KB), train_1.zip (67.7 GB, 123 TIFF slides listed with peek_archive), train_2.zip (67.0 GB), train_3.zip (72.4 GB), routine.zip (71.8 GB); about 279 GB in total; only train_1 was listed, so the per-zip slide counts and the train/routine split are unconfirmed. License: the page text says CC BY while the metadata field says lov2 (Licence Ouverte v2.0); recorded as custom with the Licence Ouverte URL, please confirm. Stain, scanner, magnification and pixel size are not stated on the dataset page, the API record or the challenge write-up (no dataset paper found), so they are null. A participant write-up (not the official page) describes the challenge as ~250 annotated training slides, ~150 test slides and 3000+ extra slides with slide-level labels; those extra slides are not part of this 500-slide sample. Bounding boxes only for 378 slides, hence coverage partial.'
+  last_checked: '2026-12-12T22:10:00Z'
+notes: 'Files: ano_annotations_training.csv + train_1/2/3.zip and routine.zip, 278.9 GB in all (enricher
+  listing: 500 TIFF slides, 377 in train_1-3, 123 in routine). License: the page text says CC BY while
+  the metadata field says lov2 (Licence Ouverte v2.0); recorded as custom with the Licence Ouverte URL,
+  please confirm. Stain, scanner, magnification and pixel size are not stated on the dataset page or the
+  challenge write-up (no dataset paper found); the TIFF header says 10 px/cm, a placeholder, so voxel
+  size stays null. CSV covers 377 slides with 1980 boxes in 31 classes; unannotated slides correspond
+  to grade A0 per the page. enricher: channels 3 (RGB) from TIFF header (was null); size_bytes from file
+  listing (was null).'
+technical:
+  method: header
+  size_source: file-listing
+  layout:
+    tree: "ano_annotations_training.csv          332,169 B (377 rows, pipe-separated)\ntrain_1.zip  67,711,017,127\
+      \ B\ntrain_2.zip  67,014,591,024 B\ntrain_3.zip  72,361,139,262 B\nroutine.zip  71,795,375,960 B\n\
+      \  zip members: mnt/raid10/open_digilut_source/\n    train_1/ train_2/ train_3/ <slide id>_a.tif\
+      \   377 pyramidal TIFFs, 301.5 GB unpacked\n    routine/<slide id>_a.tif                      123\
+      \ pyramidal TIFFs, 101.6 GB unpacked\n    routine/routine.log                           zip log\n"
+    n_files: 5
+    listing_complete: true
+  sample:
+    urls:
+    - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Digilut/train_2.zip::mnt/raid10/open_digilut_source/train_2/YkEUC4weQR_a.tif
+    - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Digilut/ano_annotations_training.csv
+    size_bytes: 202301053
+    description: Smallest slide YkEUC4weQR_a.tif (202 MB unpacked, 1 box in the CSV) plus the annotation
+      CSV.
+  arrays:
+  - role: raw
+    path_pattern: mnt/raid10/open_digilut_source/*/*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 198400
+    - 34304
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Pyramidal tiled TIFF (256x256 JPEG tiles, 11 levels, subfiletype 1 reduced pages,
+      factor 2); level 0 shape from the smallest slide. RGB samples (s). Deflated inside the zips, so
+      headers need the whole member.
+  - role: label
+    path_pattern: ano_annotations_training.csv
+    format: csv
+    axes: null
+    shape:
+    - 377
+    - 5
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    normalization: unknown
+    encoding: boxes-table
+    classes:
+    - id: null
+      name: Peri. mono. infiltr. (A Grade)
+    - id: null
+      name: Possible A Grade
+    - id: null
+      name: Lym. bronch. (B Grade)
+    - id: null
+      name: Possible B Grade
+    - id: null
+      name: Obliterative bronchiolitis (C Grade)
+    - id: null
+      name: Possible C Grade
+    - id: null
+      name: Macrophages
+    - id: null
+      name: Gran. tissue plugs in alveolar spaces
+    - id: null
+      name: BALT
+    - id: null
+      name: Hemosiderosis
+    - id: null
+      name: Pneu. hypertr. / react. chang.
+    - id: null
+      name: Fibrin balls in alveolar spaces
+    - id: null
+      name: Hyaline membranes
+    - id: null
+      name: Large airway lymphocytic inflammation
+    - id: null
+      name: Infiltr. by mononucl. cells
+    - id: null
+      name: Alveolar capillary dilatation
+    - id: null
+      name: Septal widening
+    - id: null
+      name: Septal fibrous thickening
+    - id: null
+      name: Neutrophils in alveolar septa
+    - id: null
+      name: Septal wall oedema
+    - id: null
+      name: Infiltration by neutrophils
+    - id: null
+      name: Other'
+    - id: null
+      name: Interstitial/ intralveolar fibro-elastosis
+    - id: null
+      name: Aspirated foreign material
+    - id: null
+      name: Neutrophils in alveolar spaces
+    - id: null
+      name: Arteritis/ endotheliitis/ vessel remodelling
+    - id: null
+      name: Mononucl. cells in alveolar septa
+    - id: null
+      name: Neutr./cel. debris in alveolar septa
+    - id: null
+      name: Previous biopsy site
+    - id: null
+      name: Viral inclusions
+    - id: null
+      name: Fungal organisms
+    alignment: same-grid
+    alignment_notes: 'One row per annotated slide: Name|Width|Height|User|Annotations; Name is the TIFF
+      file name, Width/Height equal level-0 size (34304x198400 for YkEUC4weQR_a.tif), Annotations is a
+      JSON list of boxes (left, top, width, height in level-0 pixels, cl class, sc score, user, comments,
+      review). Slides missing from the CSV have no boxes.'
+  notes: 'Listing: 4 zips + CSV, 278,882,455,542 B (file-listing, complete); 500 .tif members, 403 GB
+    unpacked. Header of YkEUC4weQR_a.tif read by downloading the member (71.3 MB compressed) to a temp
+    file: 198400x34304x3 uint8, JPEG tiles 256x256, 11 pyramid levels, XResolution 10/1 per cm (placeholder:
+    1 mm/px), so no pixel size. tools/probe.py could not read headers by range (deflated members). value_range
+    not measured (whole slide too large for sample.py memory). voxel size not found; checked: TIFF header,
+    data.gouv page and API record (harvest), challenge write-up, Europe PMC/Crossref paper search (none).
+    Download: all files on oos.eu-west-2.outscale.com support range requests, but the host is not on the
+    TensorSwitch allowlist; no single archive holds the whole dataset, so data.download_url stays null.'
