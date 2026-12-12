@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: github-mughanibu-dendritic-spines-2plsm
 title: Dendritic Spine Analysis Dataset (two-photon laser scanning microscopy)
 short_name: Dendritic spine masks and classes (two-photon)
-description: 456 two-photon laser scanning microscopy maximum-intensity-projection images of individual
-  dendritic spines from mouse hippocampal organotypic slice cultures, with matching manual binary spine
-  segmentations and expert shape-class labels (mushroom, stubby, thin).
+description: 456 two-photon laser scanning microscopy maximum-intensity-projection images of individual dendritic spines from
+  mouse hippocampal organotypic slice cultures, with matching manual binary spine segmentations and expert shape-class labels
+  (mushroom, stubby, thin).
 landing_url: https://github.com/mughanibu/Dendritic-Spine-Analysis-Dataset
 doi: null
 repository: GitHub
@@ -32,18 +32,18 @@ imaging:
   channels: 1
   organism:
   - Mus musculus
-  sample: Dendritic branches of CA1 neurons in mouse hippocampal organotypic slice cultures (postnatal
-    day 7-10), transfected with Dendra-2 or AFP by biolistic gene transfer
+  sample: Dendritic branches of CA1 neurons in mouse hippocampal organotypic slice cultures (postnatal day 7-10), transfected
+    with Dendra-2 or AFP by biolistic gene transfer
   labels_stains:
   - Dendra-2
   - AFP
 data:
   formats:
   - png
-  size_bytes: null
+  size_bytes: 7568797
   n_items: 456
   access: open
-  download_url: https://raw.githubusercontent.com/mughanibu/Dendritic-Spine-Analysis-Dataset/master/Dataset_Annotations.zip
+  download_url: https://github.com/mughanibu/Dendritic-Spine-Analysis-Dataset
   download_method: http
 annotations:
   present: true
@@ -51,8 +51,8 @@ annotations:
   - semantic-segmentation
   - classification
   coverage: dense
-  format: 'Binary mask PNGs (Dataset_Annotations.zip, Dataset Binary/<n>.png, 456 files); spine class labels
-    in Dataset_Labels.xlsx.'
+  format: 'Binary mask PNGs (Dataset_Annotations.zip, Dataset Binary/<n>.png, 456 files; 1-246 1-bit, 247-456 8-bit with soft
+    edges); spine class per file name in Dataset_Labels.xlsx (Sheet1: Spine Name, Spine Label).'
   source: manual
 ml:
   tasks:
@@ -79,5 +79,94 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T11:55:00Z'
-notes: 'Read README, zip listings (peek_archive) and the paper PDF. Intensity zip: 456 PNGs; annotation zip: 456 binary mask PNGs. Paper: 456 spines (288 mushroom, 113 stubby, 55 thin) from 40 branches, expert-annotated on 2D MIPs; Dataset_Labels.xlsx not opened. Pixel size of the released PNGs is not stated in the README or paper (acquired stacks: 19.8 um FOV at 1024 px), so voxel size is null. Repository date not stated. Different from the IIT Dataverse spine deposit in the catalog.'
+  last_checked: '2026-12-12T12:20:00Z'
+notes: 'Read README, zip listings (peek_archive) and the paper PDF. Intensity zip: 456 PNGs; annotation zip: 456 binary mask
+  PNGs. Paper: 456 spines (288 mushroom, 113 stubby, 55 thin) from 40 branches, expert-annotated on 2D MIPs; Dataset_Labels.xlsx
+  not opened. Pixel size of the released PNGs is not stated in the README or paper (acquired stacks: 19.8 um FOV at 1024 px),
+  so voxel size is null. Repository date not stated. Different from the IIT Dataverse spine deposit in the catalog. enricher:
+  size 7.6 MB from listing; 210 masks (247-456) are 8-bit soft-edged.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "Dendritic-Spine-Analysis-Dataset (GitHub, master; 7.6 MB)\n  README.md\n  LICENSE                             \
+      \   (MIT, 1.2 KB)\n  Dataset_Labels.xlsx                    (45.7 KB; Sheet1: 'Spine Name', 'Spine Label', 456 rows)\n\
+      \  Dataset_MaxIntensityProjections.zip    (7.0 MB)\n    Dataset Intensity/<1-456>.png        456 files  7.0 MB\n  Dataset_Annotations.zip\
+      \                (0.5 MB)\n    Dataset Binary/<1-456>.png           456 files  452 KB\n"
+    n_files: 5
+    listing_complete: true
+  sample:
+    urls:
+    - https://raw.githubusercontent.com/mughanibu/Dendritic-Spine-Analysis-Dataset/master/Dataset_MaxIntensityProjections.zip::Dataset
+      Intensity/1.png
+    - https://raw.githubusercontent.com/mughanibu/Dendritic-Spine-Analysis-Dataset/master/Dataset_Annotations.zip::Dataset
+      Binary/1.png
+    size_bytes: 14545
+    description: 'Spine 1: one 250x250 MIP and its mask (same file name); class Mushroom in Dataset_Labels.xlsx.'
+  arrays:
+  - role: raw
+    path_pattern: Dataset_MaxIntensityProjections.zip/Dataset Intensity/*.png
+    format: png
+    axes: yx
+    shape:
+    - 250
+    - 250
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Each image is one spine ROI from a MIP, median-filtered, rescaled to 250x250 and rotated so the neck
+      is vertical (paper 3.1), so the pixel size differs per image.
+  - role: label
+    path_pattern: Dataset_Annotations.zip/Dataset Binary/*.png
+    format: png
+    axes: yx
+    shape:
+    - 250
+    - 250
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes:
+    - id: Mushroom
+      name: mushroom (288)
+    - id: Stubby
+      name: stubby (113)
+    - id: Thin
+      name: thin (55)
+    alignment: same-grid
+    alignment_notes: 'Mask <n>.png pairs with intensity <n>.png (456/456 names match, same 250x250 shape). Masks 1-246 are
+      1-bit (bool); 247-456 are 8-bit grey, mostly 0 and 255 with anti-aliased edges (~5% of foreground pixels in between):
+      threshold needed. classes = per-image spine class from Dataset_Labels.xlsx, not mask values.'
+  - role: label
+    path_pattern: Dataset_Labels.xlsx
+    format: other
+    axes: null
+    shape:
+    - 456
+    - 2
+    shape_varies: false
+    dtype: unknown
+    compression: unknown
+    encoding: other
+    alignment: unknown
+    alignment_notes: 'Excel sheet: Spine Name (<n>.png) -> Spine Label (Mushroom 288, Stubby 113, Thin 55); counts match the
+      paper.'
+  notes: 'listing.py on the 5 raw.githubusercontent files (README, LICENSE, xlsx, 2 zips): 7,568,797 B, 912 zip members (file-listing;
+    GitHub API/web are blocked for this repo in the enricher session, so the repo tree was not listed via API; README names
+    raw data, annotations and labels = these files). probe.py: intensity PNGs 250x250 uint8 grey; masks 250x250 1-bit. Sampled
+    (whole zips, 7.5 MB, plus xlsx): 5 raw/mask pairs, raw 0-181..0-255; all 456 masks scanned: 246 mode 1, 210 mode L (247-456)
+    with soft edges. Value ranges from samples. sample.py crashed on the bool mask (numpy percentile on bool), so pairs were
+    read with an own script. Voxel size not found and not single-valued: paper 3.1 rescales each square ROI to 250x250 (acquisition
+    19.8 um FOV at 1024 px, 0.3 um z, before cropping/scaling); checked PNG headers, README, paper Methods. Download: per-file
+    raw.githubusercontent URLs pass --download-check; no single archive found (GitHub web/API blocked here), so download_url
+    is the repo page.'
