@@ -2,10 +2,10 @@ schema_version: '1.2'
 id: zenodo-16693636-hupatho2-brain-tumor-histology
 title: HUPatho2BrainTumor
 short_name: Brain tumor histopathology images (6 classes)
-description: 8,026 JPEG histopathology images of brain tumors in six class folders - glioblastoma (IDH-wild type, 1,146
-  images, 66 cases), IDH-mutant astrocytoma (248, 26), oligodendroglioma (272, 24), brain metastases (1,041, 81), primary
-  CNS lymphoma (491, 52) and background brain tissue (4,828 images, augmented from 5 autopsy cases) - with several images
-  per case, released for tumor-type classification.
+description: 8,026 JPEG histopathology images of brain tumors in six class folders - glioblastoma (IDH-wild type, 1,146 images,
+  66 cases), IDH-mutant astrocytoma (248, 26), oligodendroglioma (272, 24), brain metastases (1,041, 81), primary CNS lymphoma
+  (491, 52) and background brain tissue (4,828 images, augmented from 5 autopsy cases) - with several images per case, released
+  for tumor-type classification.
 landing_url: https://zenodo.org/records/16693636
 doi: 10.5281/zenodo.16693636
 repository: Zenodo
@@ -21,13 +21,17 @@ imaging:
   modality:
   - histology-WSI
   dimensionality: 2D
-  voxel_size_nm: null
+  voxel_size_nm:
+    x: 440
+    y: 440
+    z: null
   channels: 3
   organism:
   - Homo sapiens
-  sample: Histopathology of human brain tumors (glioblastoma, astrocytoma, oligodendroglioma, brain metastases, primary
-    CNS lymphoma) and non-tumor brain tissue from autopsy cases, Hokkaido University
-  labels_stains: []
+  sample: Histopathology of human brain tumors (glioblastoma, astrocytoma, oligodendroglioma, brain metastases, primary CNS
+    lymphoma) and non-tumor brain tissue from autopsy cases, Hokkaido University
+  labels_stains:
+  - H&E
 data:
   formats:
   - jpeg
@@ -61,17 +65,58 @@ provenance:
   - https://zenodo.org/api/records/16693636/files/dataset.zip/content
   - https://arxiv.org/abs/2501.11014
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Transfer+Learning+Strategies+for+Pathological+Foundation+Models%3A+A+Systematic+Evaluation+in+Brain+Tumor+Classification%22&format=json&resultType=core&pageSize=3
+  - https://arxiv.org/pdf/2501.11014v2
   confidence: 0.65
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T04:05:00Z'
-notes: >-
-  The zip (8,026 JPEG files in folders A, B, G, L, M, O) was listed with peek_archive; the per-class image and case
-  counts in the description add up to 8,026 images and 249 tumor cases plus 5 autopsy cases (254 in total). The Zenodo record
-  cites no paper; the linked publication (Enda et al., arXiv 2501.11014 / Pathol Int 2026, 254 cases from Hokkaido University)
-  is an inferred match from the author and the 254-case count, and only its abstract could be read (full text not open
-  access). Scanner, magnification, patch size, staining and pixel size are not stated on the Zenodo record, so voxel
-  size is left null; the stain is not stated. Diagnosis and annotation procedure
-  are not described on the record. The background brain class includes augmented images.
+  last_checked: '2026-12-12T04:40:00Z'
+notes: 'Zip (8,026 JPEG in folders A, B, G, L, M, O) listed; per-class counts add up to 8,026 images, 249 tumor cases + 5
+  autopsy cases (254). The Zenodo record cites no paper; Enda et al. (arXiv 2501.11014 / Pathol Int 2026, 254 cases, same
+  six classes) is an inferred match. enricher: arXiv v2 Methods read: FFPE H&E slides scanned on Hamamatsu NanoZoomer XR/S210;
+  ROIs exported in NDP.view2 at 20x (''approximately 440 nm/pixel'') and cut into patches of 512x512 px or larger; voxel size
+  440 nm and stain H&E taken from there (was null), approximate, and assumes the Zenodo images are these exports (they are
+  3000-3900 px). Annotation procedure is not described beyond visual ROI selection. The background class includes augmented
+  images.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "dataset.zip (22.0 GB, 8,026 JPEG)\n  dataset/\n    A/  248 .jpg   1.3 GB  (IDH-mutant astrocytoma)\n    B/ 4828\
+      \ .jpg  10.4 GB  (background brain, augmented)\n    G/ 1146 .jpg   4.4 GB  (glioblastoma)\n    L/  491 .jpg   1.7 GB\
+      \  (primary CNS lymphoma)\n    M/ 1041 .jpg   3.3 GB  (brain metastases)\n    O/  272 .jpg 967.5 MB  (oligodendroglioma)\n\
+      \  (files named <class><case 4 digits>_<nn>.jpg, e.g. A0001_01.jpg)\n"
+    n_files: 8026
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/16693636/files/dataset.zip/content::dataset/A/A0001_01.jpg
+    size_bytes: 2928183
+    description: One astrocytoma JPEG (3860x3120 RGB); its class is the folder and file-name prefix, there is no label file.
+  arrays:
+  - role: raw
+    path_pattern: dataset/*/*.jpg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 3120
+    - 3860
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 14
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'RGB H&E images; class = folder (A, B, G, L, M, O) = file-name prefix; the 4 digits after the prefix
+      are the case, _nn the image of that case. Probed shapes: A0001_01 3120x3860, B0001_01 3162x3117, G0001_01 3744x3760.'
+  notes: 'listing.py on dataset.zip (range requests, central directory only): 8,026 JPEG members, 21,968,959,775 B (file-listing,
+    complete). probe.py on A0001_01, B0001_01, G0001_01: JPEG uint8 RGB, shapes vary (3120x3860, 3162x3117, 3744x3760). sample.py
+    on A0001_01.jpg (2,928,033 B): min 14, max 255, mean 200.3, p99 255 (white background), no hints; one sample, normalization
+    unknown. No label files: class from folder. Voxel size ~440 nm from arXiv 2501.11014v2 Methods (20x export in NDP.view2);
+    not in the JPEG headers or the Zenodo record. Download: dataset.zip /content URL and a member pass --download-check. 2D,
+    so not in the miao layout yet.'
+  inspected_at: '2026-12-12T04:40:00Z'
