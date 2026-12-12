@@ -2,7 +2,12 @@ schema_version: '1.2'
 id: data-gouv-visiomel-melanoma-relapse-wsi
 title: 'VisioMel database: predicting cutaneous melanoma relapse'
 short_name: Melanoma relapse slides with clinical data (WSI)
-description: Digitized whole-slide histology images (pyramidal TIFF, one slide per patient) of cutaneous melanoma from nearly 2,000 patients of the French RIC-Mel database (stages 0 to IIC, diagnosed 2012-2016), released for the 2023 VisioMel data challenge supervised by the French Society of Pathology and the Health Data Hub. Each slide comes with clinical variables and slide-level relapse labels (locoregional, distant and global relapse with time to relapse). The images are split into five archives by Breslow thickness; small sample archives and 16 annotated example slides (PDF) are also provided.
+description: Digitized whole-slide histology images (pyramidal TIFF, one slide per patient) of cutaneous
+  melanoma from nearly 2,000 patients of the French RIC-Mel database (stages 0 to IIC, diagnosed 2012-2016),
+  released for the 2023 VisioMel data challenge supervised by the French Society of Pathology and the
+  Health Data Hub. Each slide comes with clinical variables and slide-level relapse labels (locoregional,
+  distant and global relapse with time to relapse). The images are split into five archives by Breslow
+  thickness; small sample archives and 16 annotated example slides (PDF) are also provided.
 landing_url: https://www.data.gouv.fr/datasets/visiomel-database-predicting-cutaneous-melanoma-relapse
 doi: 10.60597/wsg0-r316
 repository: other
@@ -16,7 +21,7 @@ imaging:
   - histology-WSI
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 3
   organism:
   - Homo sapiens
   sample: Cutaneous melanoma tissue slides from 49 French centres (RIC-Mel database), diagnosed 2012-2016
@@ -24,8 +29,8 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: 2028522662292
-  n_items: null
+  size_bytes: 2055268007403
+  n_items: 1883
   access: open
   download_url: null
   download_method: http
@@ -34,7 +39,9 @@ annotations:
   types:
   - classification
   coverage: dense
-  format: 'Semicolon-separated CSV (clinical_variables_opendata_all_dataset.csv): one row per slide with filename, clinical variables, locoregional_relapse, distant_relapse and global_relapse (YES/NO) with time to relapse in months, plus slide width, height, resolution and magnification'
+  format: 'Semicolon-separated CSV (clinical_variables_opendata_all_dataset.csv): one row per slide with
+    filename, clinical variables, locoregional_relapse, distant_relapse and global_relapse (YES/NO) with
+    time to relapse in months, plus slide width, height, resolution and magnification'
   source: manual
 ml:
   tasks:
@@ -59,5 +66,74 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T21:45:00Z'
-notes: 'Slide-level labels only (relapse within five years plus clinical variables); the 16 annotated example slides are a PDF. Five image zips by Breslow thickness (data.gouv.fr API), clinical CSV and a 15-slide sample; size_bytes sums those zips and the CSV. Only breslow_above_or_eq_4.zip was listed (245 TIFF slides); page says nearly 2,000 patients, so n_items is null. License: metadata says cc-by, description also cites CC BY 3.0 and Licence Ouverte 2.0, so recorded as custom; please confirm. CSV has resolution (0.25) and magnification (40) columns without a stated unit, so voxel size is null. Stain and scanner not stated; no dataset paper found. DrivenData competition rules restrict data to the competition; the public data.gouv.fr release is catalogued.'
+  last_checked: '2026-12-12T22:40:00Z'
+notes: 'Slide-level labels only (relapse plus clinical variables); the 16 annotated example slides are
+  a PDF. Five image zips by Breslow thickness plus a 26-slide sample zip that repeats main slides; 1,883
+  slides in the main zips, one per CSV row. License: metadata says cc-by, description cites CC BY 3.0
+  and Licence Ouverte 2.0, so recorded as custom; please confirm. Pixel size varies per slide (CSV resolution
+  column: 0.25 for 1,026 slides, others 0.12-0.26, unit not stated), so voxel size is null. Stain and
+  scanner not stated; no dataset paper found. enricher: n_items 1883 from listing and CSV (was null);
+  channels 3 from TIFF header (was null); size_bytes = listed files + PDF content-length (was zips + CSV
+  only).'
+technical:
+  method: header
+  size_source: page-stated
+  layout:
+    tree: "Visiomel/\n  breslow_under_1.zip        857.8 GB  834 tif (993.8 GB unpacked)\n  breslow_1_2.zip\
+      \            451.4 GB  436 tif\n  breslow_2_4.zip            358.4 GB  320 tif (413.6 GB unpacked)\n\
+      \  breslow_above_or_eq_4.zip  316.8 GB  245 tif (341.6 GB unpacked)\n  breslow_empty.zip       \
+      \    44.2 GB   48 tif (47.4 GB unpacked)\n    members: mnt/raid10/opendata_files/images_breslow_categ_final/<zip\
+      \ name>/<slide id>.tif\n  clinical_variables_opendata_all_dataset.csv  215,454 B  1,883 rows (;-separated)\n\
+      \  Sample/images_breslow_samples.zip  26.7 GB  26 tif (mnt/raid10/opendata_files/images_breslow_samples/)\n\
+      \  Sample/clinical_variables_opendata_sample_dataset.csv\nstatic.data.gouv.fr/.../visualized-annotations.pdf\
+      \  94.6 MB (16 annotated example slides)\n"
+    n_files: 9
+    listing_complete: false
+  sample:
+    urls:
+    - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Visiomel/breslow_under_1.zip::mnt/raid10/opendata_files/images_breslow_categ_final/breslow_under_1/hpk9awpt.tif
+    - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Visiomel/clinical_variables_opendata_all_dataset.csv
+    size_bytes: 27216158
+    description: Smallest slide hpk9awpt.tif (27 MB, 0.2265 per CSV) and the clinical/label CSV.
+  arrays:
+  - role: raw
+    path_pattern: mnt/raid10/opendata_files/*/*/*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 15360
+    - 15872
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Pyramidal tiled TIFF (256x256 JPEG tiles, 7 levels, factor 2); shape of hpk9awpt.tif
+      level 0. Per-slide width, height, resolution and magnification in the CSV.
+  - role: label
+    path_pattern: clinical_variables_opendata_all_dataset.csv
+    format: csv
+    axes: null
+    shape:
+    - 1883
+    - 22
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    normalization: unknown
+    encoding: other
+    classes: null
+    alignment: not-applicable
+    alignment_notes: 'One row per slide (filename = TIFF name): clinical variables plus locoregional_relapse,
+      distant_relapse, global_relapse (YES/NO; global YES 321 / NO 1,562) and times to relapse.'
+  notes: 'Listing: 5 image zips, sample zip and 2 CSVs on oos.eu-west-2.outscale.com, 2,055,173,434,073
+    B exact (1,909 tif members); the 94.6 MB annotation PDF on static.data.gouv.fr could not be reached
+    from this session (connection reset), so its size is the API content-length and size_source is page-stated.
+    Header of hpk9awpt.tif read by downloading the deflated member (29.5 MB) to a temp file: 15360x15872x3
+    uint8, JPEG 256x256 tiles, 7 levels, XResolution 10/cm (placeholder). probe.py cannot read headers
+    by range (deflated). value_range not measured. voxel size not set: CSV resolution varies per slide
+    (0.25 x1026, 0.2302 x234, 0.2265 x138, 0.1214 x133, 0.2644 x89, ...; magnification 40 x1839, 20 x44)
+    and its unit is not stated on the pages read (data.gouv API, DrivenData). Download: host not on the
+    TensorSwitch allowlist; dataset is several zips, so data.download_url stays null.'
