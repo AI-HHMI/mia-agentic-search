@@ -2,7 +2,11 @@ schema_version: '1.2'
 id: data-gouv-tissuenet-cervical-biopsy-wsi
 title: 'TissueNet: detect lesions in uterine cervix specimens - Open data set'
 short_name: Uterine cervix biopsy lesions (histology WSI)
-description: 1,272 whole-slide images of uterine cervical biopsies and conizations from French medical centres, released for the TissueNet data challenge (French Society of Pathology and Health Data Hub). 464 slides carry a slide-level four-class WHO severity label (benign to invasive cancer), 295 biopsies carry lesion region annotations (300x300 um regions that may not cover all lesioned tissue), and 513 slides are undiagnosed. Pyramidal TIFF with JPEG Q=75 compression, plus small sample archives.
+description: 1,272 whole-slide images of uterine cervical biopsies and conizations from French medical
+  centres, released for the TissueNet data challenge (French Society of Pathology and Health Data Hub).
+  464 slides carry a slide-level four-class WHO severity label (benign to invasive cancer), 295 biopsies
+  carry lesion region annotations (300x300 um regions that may not cover all lesioned tissue), and 513
+  slides are undiagnosed. Pyramidal TIFF with JPEG Q=75 compression, plus small sample archives.
 landing_url: https://www.data.gouv.fr/datasets/tissuenet-detect-lesions-in-uterine-cervix-specimens-open-data-set
 doi: 10.60597/eaqa-k904
 repository: other
@@ -17,7 +21,7 @@ imaging:
   - histology-WSI
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 3
   organism:
   - Homo sapiens
   sample: Uterine cervix biopsies and conizations from French medical centres (2020)
@@ -25,7 +29,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: 754137311549
+  size_bytes: 767808033140
   n_items: 1272
   access: open
   download_url: null
@@ -36,7 +40,9 @@ annotations:
   - classification
   - bounding-box
   coverage: partial
-  format: 'CSV: slide-level labels (one-hot over classes 0-3) for diagnosed slides; annotations.csv with a rectangular POLYGON geometry in slide pixel coordinates and an annotation_class per lesion region for 295 biopsies'
+  format: 'CSV: slide-level labels (one-hot over classes 0-3) for diagnosed slides; annotations.csv with
+    a rectangular POLYGON geometry in slide pixel coordinates and an annotation_class per lesion region
+    for 295 biopsies'
   source: manual
 ml:
   tasks:
@@ -57,10 +63,100 @@ provenance:
   - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotations.csv
   - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotated_biopsies_labels.csv
   - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/fully_annotated_biopsies_images.zip
+  - https://www.drivendata.org/competitions/67/competition-cervical-biopsy/page/256/
   confidence: 0.75
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T21:10:00Z'
-notes: 'Not the DeepCell TissueNet (multiplexed imaging) in the catalog. Files (data.gouv.fr API): five image zips (annotated biopsies 122 GB with 295 slides listed by peek_archive; diagnosed biopsies 187 GB; diagnosed conizations 28 GB; undiagnosed biopsies 82 GB; undiagnosed conizations 335 GB), metadata/label CSVs, and small sample archives under echantillon/. size_bytes sums the main archives and CSVs as reported by the server (Content-Length). License: the API lists lov2 (Licence Ouverte v2.0) and the page also lists CC BY 3.0; recorded as custom, please confirm. Pixel size: the metadata CSVs have a resolution column (0.2425 for the annotated biopsies) and magnification 20, but its unit is not stated on the page, so voxel_size_nm is null. Stain was not stated on the pages read; the related ScienceDirect challenge papers could not be retrieved with tools/paper.py. Labels cover only the diagnosed and annotated subsets; undiagnosed slides are unlabeled.'
+  last_checked: '2026-12-12T22:25:00Z'
+notes: 'Not the DeepCell TissueNet in the catalog. Five image zips (annotated biopsies 295 slides, diagnosed
+  biopsies 443, diagnosed conizations 21, undiagnosed biopsies 217, undiagnosed conizations 296) with
+  metadata/label CSVs, plus sample archives under echantillon/ (20 slides that repeat main slides). License:
+  API lists lov2 (Licence Ouverte v2.0), page also says CC BY; recorded as custom, please confirm. Pixel
+  size varies per slide: metadata CSV resolution (µm/pixel per the DrivenData challenge page) is 0.2263
+  (40x), 0.2425 (20x) or 0.2532, so voxel_size_nm is null; use the per-slide resolution column. Stain
+  not stated on the pages read. Labels cover only the diagnosed and annotated subsets. enricher: size_bytes
+  from file listing incl. sample archives (was 754.1 GB server-reported); channels 3 from TIFF header
+  (was null).'
+technical:
+  method: header
+  size_source: file-listing
+  layout:
+    tree: "Tissuenet/  28 files, 767,808,033,140 B\n  fully_annotated_biopsies/  fully_annotated_biopsies_images.zip\
+      \ (122.2 GB; images/*.tif 295, 425.0 GB unpacked)\n                             annotations.csv\
+      \ (1,617 boxes), annotated_biopsies_labels.csv, annotated_biopsies_metadata.csv\n  diagnosed_biopsies/\
+      \        diagnosed_biopsies_images.zip (187.1 GB; 443 tif), *_labels.csv, *_metadata.csv\n  diagnosed_conizations/\
+      \     diagnosed_conizations_images.zip (28.0 GB; 21 tif), *_labels.csv, *_metadata.csv\n  undiagnosed_biopsies/\
+      \      undiagnosed_biopsies_images.zip (82.1 GB; 217 tif), *_metadata.csv\n  undiagnosed_conizations/\
+      \   undiagnosed_conizations_images.zip (334.8 GB; 296 tif), *_metadata.csv\n  echantillon/<same\
+      \ 5 subsets>/  *_sample_images.zip (4 tif each) + the same CSVs, subsetted\n"
+    n_files: 28
+    listing_complete: true
+  sample:
+    urls:
+    - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/fully_annotated_biopsies_images.zip::images/S01_B0322.tif
+    - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotations.csv
+    - https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotated_biopsies_labels.csv
+    size_bytes: 55818193
+    description: Smallest annotated slide S01_B0322.tif (55 MB, 40x, 0.2263 µm/px, slide label 0, 5 boxes)
+      with the annotation and label CSVs.
+  arrays:
+  - role: raw
+    path_pattern: images/*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 13568
+    - 67456
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Pyramidal tiled TIFF (512x512 JPEG tiles, Q75 per the challenge page; 9 levels, factor
+      2) inside each subset zip; shape is of S01_B0322.tif level 0. Per-slide width, height, resolution
+      (µm/px) and magnification are in <subset>_metadata.csv.
+  - role: label
+    path_pattern: fully_annotated_biopsies/annotations.csv
+    format: csv
+    axes: null
+    shape:
+    - 1617
+    - 4
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    normalization: unknown
+    encoding: boxes-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: annotation_id, filename, geometry (WKT POLYGON rectangle in level-0 pixels, 300x300
+      µm, e.g. 1325 px at 0.2263 µm/px), annotation_class 0-3; 1,617 boxes on 295 slides. Paired with
+      images/<filename> in fully_annotated_biopsies_images.zip.
+  - role: label
+    path_pattern: '*/*_labels.csv'
+    format: csv
+    axes: null
+    shape:
+    - 295
+    - 5
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    normalization: unknown
+    encoding: other
+    classes: null
+    alignment: not-applicable
+    alignment_notes: 'Slide-level one-hot labels: filename,0,1,2,3 (four severity classes, benign to invasive
+      cancer per the page); 295 rows for annotated biopsies, 443 / 21 in the diagnosed subsets.'
+  notes: 'Listing: all 28 files from the data.gouv.fr API, 767,808,033,140 B (file-listing, complete,
+    incl. echantillon/ sample archives that repeat 20 main slides); 1,292 tif members, ~1.85 TB unpacked.
+    Header of S01_B0322.tif read by downloading the deflated member (46.2 MB) to a temp file: 13568x67456x3
+    uint8, JPEG 512x512 tiles, 9 levels, XResolution 10/cm (placeholder). probe.py cannot read headers
+    by range (deflated members). value_range not measured. voxel size: per-slide resolution column in
+    the metadata CSVs, in µm/pixel per the DrivenData challenge page; three values occur (0.2263, 0.2425,
+    0.2532), so voxel_size_nm stays null. Download: host oos.eu-west-2.outscale.com supports ranges but
+    is not on the TensorSwitch allowlist; dataset is 5 zips + CSVs, so data.download_url stays null.'
