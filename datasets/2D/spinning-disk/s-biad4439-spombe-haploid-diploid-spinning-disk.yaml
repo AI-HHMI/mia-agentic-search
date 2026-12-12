@@ -1,12 +1,13 @@
 schema_version: '1.2'
 id: s-biad4439-spombe-haploid-diploid-spinning-disk
-title: High-throughput spinning-disk imaging of haploid and diploid Schizosaccharomyces pombe stained for cell wall and
-  neutral lipids, at three magnifications
+title: High-throughput spinning-disk imaging of haploid and diploid Schizosaccharomyces pombe stained
+  for cell wall and neutral lipids, at three magnifications
 short_name: S. pombe septa and lipid droplets (spinning disk)
-description: 16,200 raw ND2 images (brightfield, calcofluor white for cell wall and septa, BODIPY 493/503 for lipid
-  droplets) of haploid and diploid fission yeast strains from six automated spinning-disk runs at 20x, 40x and 40x with
-  a 2.8x SoRa magnifier, with per-cell tables of segmented objects and blinded hand-graded validation sets (segmentation
-  calls, cell orientation, septum calls and hand-marked lipid droplet positions with confidence).
+description: 16,200 raw ND2 images (brightfield, calcofluor white for cell wall and septa, BODIPY 493/503
+  for lipid droplets) of haploid and diploid fission yeast strains from six automated spinning-disk runs
+  at 20x, 40x and 40x with a 2.8x SoRa magnifier, with per-cell tables of segmented objects and blinded
+  hand-graded validation sets (segmentation calls, cell orientation, septum calls and hand-marked lipid
+  droplet positions with confidence).
 landing_url: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD4439
 doi: 10.6019/S-BIAD4439
 repository: BioImageArchive
@@ -25,16 +26,17 @@ imaging:
   channels: 3
   organism:
   - Schizosaccharomyces pombe
-  sample: Haploid and diploid fission yeast strains (wild type and gene deletions, each with empty vector or expression
-    plasmid) grown in 96-well plates, stained in plate and imaged in 384-well glass-bottom plates; Nikon Ti2-E with Yokogawa
-    CSU-W1 SoRa spinning disk
+  sample: Haploid and diploid fission yeast strains (wild type and gene deletions, each with empty vector
+    or expression plasmid) grown in 96-well plates, stained in plate and imaged in 384-well glass-bottom
+    plates; Nikon Ti2-E with Yokogawa CSU-W1 SoRa spinning disk
   labels_stains:
   - Calcofluor white
   - BODIPY 493/503
 data:
   formats:
   - nd2
-  size_bytes: null
+  - tiff
+  size_bytes: 568020400361
   n_items: 16200
   access: open
   download_url: https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files
@@ -42,12 +44,14 @@ data:
 annotations:
   present: true
   types:
+  - instance-segmentation
   - classification
   - points
   coverage: partial
-  format: CSV files under processed/hand_grading (hand calls and hidden-key sample lists for segmentation, orientation, septa
-    and droplet validation sets; droplet marks with high/low confidence and a blind re-marking pass)
-  source: manual
+  format: 'Cellpose label images (processed/per_image/*_mask.tiff, runs 7-9, automatic) and hand-graded
+    CSVs under processed/hand_grading (manual: segmentation/orientation/septum calls, droplet click marks
+    with confidence and a blind re-marking pass)'
+  source: mixed
 ml:
   tasks:
   - classification
@@ -68,18 +72,108 @@ provenance:
   - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/file_list_20x_runs4-6.tsv
   - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/file_list_40x_runs7-8.tsv
   - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/file_list_40x-2.8x_run9.tsv
+  - https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4439/info
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/file_list_annotations.json
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/processed/hand_grading/droplet_validation/droplet_key_r78.csv
   confidence: 0.75
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-12T03:10:00Z'
-notes: >-
-  Pixel size differs by run and the record has one slot: 0.325 um (20x, runs 4-6), 0.1625 um (40x, runs 7-8) and
-  0.0580357 um (40x with SoRa 2.8x, run 9), so voxel_size_nm is left null. Total size is not stated and the file lists carry no
-  sizes (individual ND2 files are about 24 MB at 20x). No publication is listed on the BioStudies entry (the description
-  mentions a methods publication in preparation), so the paper could not be read; fields come from the study description,
-  annotation section and FTP listings. The hand-graded sets validate and calibrate the authors' Cellpose segmentation, QC
-  filters, orientation, septum and droplet calls; they are not dense masks, and the ND2 files hold raw images only. Per-cell
-  tables of segmented objects (processed/per_cell) are automatic output. Whether ND2 files hold a single plane was inferred
-  from the file size and not opened.
+  last_checked: '2026-12-12T03:40:00Z'
+notes: 'Pixel size differs by run and the record has one slot: 0.325 um (20x, runs 4-6), 0.1625 um (40x,
+  runs 7-8) and 0.0580357 um (40x with SoRa 2.8x, run 9), so voxel_size_nm is left null. No publication
+  is listed on the BioStudies entry (the description mentions a methods publication in preparation), so
+  the paper could not be read; fields come from the study description, annotation section and FTP listings.
+  The hand-graded sets validate and calibrate the authors'' Cellpose segmentation, QC filters, orientation,
+  septum and droplet calls; they are not dense masks, and the ND2 files hold raw images only. Per-cell
+  tables of segmented objects (processed/per_cell) are automatic output. enricher: size summed from the
+  BioStudies JSON file lists (66,033 files); added tiff + instance-segmentation (Cellpose masks, runs
+  7-9), source mixed: masks automatic, hand_grading manual.'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "S-BIAD4439/  (66,033 files, 568,020,400,361 B; BioStudies file lists)\n  S-BIAD4439.json, S-BIAD4439.tsv\n\
+      \  Files/\n    file_list_{annotations,20x_runs4-6,40x_runs7-8,40x-2.8x_run9}.{json,tsv}\n    20260923_142855_252/\
+      \  (run 4, 20x)   Well<RC>_Point<RC>_<NNNN>_ChannelBrightfield-FITC-DAPI_Seq<NNNN>.nd2\n    20260924_105848_813/\
+      \  (run 5, 20x)   .nd2 + processed/per_cell, well_maps\n    20260925_113145_064/  (run 6, 20x) \
+      \  .nd2 + processed/per_cell, well_maps\n    20261028_110440_432/  (run 7, 40x)   .nd2 + processed/per_image/*_mask.tiff,\
+      \ *_corners.csv ...\n    20261029_110541_403/  (run 8 + run 7 row N, 40x)\n    20261031_115314_049/\
+      \  (run 9, 40x + SoRa 2.8x)\n      processed/per_cell/*_cells_qc.csv    per-cell tables (automatic)\n\
+      \      processed/well_maps/*_well_map.csv\n    processed/image_traits/*.csv\n    processed/hand_grading/\n\
+      \      droplet_validation/       8 csv (marks, confidence, re-marks, keys)\n      orientation_validation/\
+      \   7 csv\n      segmentation_validation/ 15 csv\n      septa_validation/         6 csv\n  by type:\
+      \ 16,200 .nd2 (454.0 GB), 9,964 .tiff (96.5 GB), 39,869 .csv (17.5 GB)\n"
+    n_files: 66033
+    listing_complete: true
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261028_110440_432/WellB02_PointB02_0000_ChannelBrightfield-FITC-DAPI_Seq0000.nd2
+    - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261028_110440_432/processed/per_image/WellB02_PointB02_0000_ChannelBrightfield-FITC-DAPI_Seq0000_mask.tiff
+    size_bytes: 30824704
+    description: 'Run 7 (40x, 0.1625 um), well B02 field Seq0000: the 3-channel ND2 and its Cellpose label
+      image.'
+  arrays:
+  - role: raw
+    path_pattern: Files/*/*.nd2
+    format: nd2
+    axes: cyx
+    shape:
+    - 3
+    - 1952
+    - 1952
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 45
+    - 65535
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Channels Brightfield, FITC (BODIPY), DAPI (calcofluor white), single plane. YX size
+      per run (docs): 2048 (runs 4-6), 1952 (run 7), 2304 (runs 8-9).'
+  - role: label
+    path_pattern: Files/*/processed/per_image/*_mask.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 1952
+    - 1952
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 468
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairs with the ND2 of the same stem in the run folder (<stem>_mask.tiff); BioStudies:
+      one integer label per segmented object (Cellpose on brightfield), 0 = background. Only runs 7-9
+      have masks (9,964).'
+  - role: label
+    path_pattern: Files/processed/hand_grading/droplet_validation/droplet_confidence_*.csv
+    format: csv
+    axes: null
+    shape:
+    - 448
+    - 6
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    encoding: points-table
+    classes: null
+    alignment: offset
+    alignment_notes: Columns uid, mark, x, y, confidence (high/low), visited. x/y are in a per-cell crop;
+      droplet_key_*.csv maps uid to run_id, stem (image), Cellpose label and crop_y0/crop_x0 (offset into
+      the full image).
+  notes: 'Size: sum of the four BioStudies JSON file lists (every file with an exact size; they cover
+    all 66,033 files the /info API counts). listing.py stopped early (FTP refused, HTTP index cut off
+    at 31 dirs). ND2 read with the nd2 package (23.2 MB): sizes C=3,Y=1952,X=1952, uint16, uncompressed,
+    ND2 voxel 0.1625 um (matches run 7 docs); per-channel ranges BF 164-1138, FITC 140-23672, DAPI 45-65535
+    (one sample). Mask sampled (7.6 MB): 1952x1952 uint16, 468 unique values. Voxel size differs by run
+    (0.325 / 0.1625 / 0.0580357 um, BioStudies acquisition sections), so voxel_size_nm stays null. No
+    single archive: data.download_url stays the Files/ folder; direct per-file https URLs follow the file
+    lists.'
