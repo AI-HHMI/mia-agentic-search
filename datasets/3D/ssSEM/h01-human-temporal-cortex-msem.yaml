@@ -1,0 +1,225 @@
+schema_version: '1.2'
+id: h01-human-temporal-cortex-msem
+title: 'H01: petavoxel fragment of human temporal cortex (4 nm multi-beam SEM) with segmentation and synapse layers'
+short_name: H01 human temporal cortex segmentation (mSEM)
+description: 'Public release of the H01 volume: a cubic millimetre of human temporal cortex imaged by multi-beam SEM at 4
+  x 4 x 33 nm (1.4 PB), with two automated neuropil segmentations (c2, c3), a masking model, 104 proofread cells, about 50k
+  somas, 6-class subcompartment labels, cilia points, synapses (points, meshes, volumes; excitatory/inhibitory) and SimCLR
+  embeddings, in Neuroglancer precomputed format on Google Cloud Storage.'
+landing_url: https://h01-release.storage.googleapis.com/data.html
+doi: null
+repository: other
+accession: null
+authors:
+- Shapson-Coe, Alexander
+- Januszewski, Michal
+- Berger, Daniel R
+- Lichtman, Jeff W
+publications:
+- title: A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution
+  doi: 10.1126/science.adk4858
+  url: https://pubmed.ncbi.nlm.nih.gov/38723085/
+date_published: null
+imaging:
+  modality:
+  - ssSEM
+  dimensionality: 3D
+  voxel_size_nm:
+    x: 4
+    y: 4
+    z: 33
+  channels: null
+  organism:
+  - Homo sapiens
+  sample: Human temporal cortex surgically removed to reach an epileptic focus; about 57,000 cells, 230 mm of blood vessels,
+    150 million synapses
+  labels_stains: []
+data:
+  formats:
+  - precomputed
+  size_bytes: 1400000000000000
+  n_items: 1
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  - semantic-segmentation
+  - synapse
+  - organelle
+  coverage: dense
+  format: Neuroglancer precomputed segmentation layers (c2, c3, subcompartments, masks), SWC for 104 proofread cells, Apache
+    Avro synapse connections
+  source: mixed
+ml:
+  tasks:
+  - segmentation
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-13T22:39:36Z'
+  evidence_urls:
+  - https://h01-release.storage.googleapis.com/data.html
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1126%2Fscience.adk4858%22&format=json&resultType=core&pageSize=3
+  - https://h01-release.storage.googleapis.com/landing.html
+  - https://storage.googleapis.com/h01-release/data/20210601/4nm_raw/info
+  - https://storage.googleapis.com/h01-release/data/20210601/c3/info
+  confidence: 0.7
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-13T22:58:41Z'
+notes: 'Layer list, formats, gs://h01-release/data/20210601/4nm_raw path (not an https URL, so download_url is null), 4x4x33
+  nm resolution and CC BY 4.0 licence are from the H01 data page; tissue, cell/synapse counts and 1.4 PB size are from the
+  paper abstract (Europe PMC). Paper full text is not open access via Europe PMC and the bioRxiv preprint returned 403, so
+  Methods (annotation procedure, proofreading extent) were not read; the layers page gives no production details. Segmentation
+  layers are mostly automated (flood-filling networks) with 104 proofread cells, hence source mixed. This is the full H01
+  release; the existing record zenodo-10864205-h01-synapse-gt is a different, small ground-truth set (6 subvolumes) used to
+  train the synapse network. enricher: modality other -> ssSEM (landing page: ''imaged ... by serial section electron microscopy'';
+  data page: multi-beam SEM); annotations_verified true (label info files, SWC zip listed).'
+technical:
+  method: header
+  size_source: paper
+  layout:
+    tree: "gs://h01-release/data/  (https://storage.googleapis.com/h01-release/data/)\n  20210601/\n    4nm_raw/         \
+      \   precomputed image uint8, jpeg, 4x4x33 nm, 13 scales (+ info)\n    8nm_raw/  highpass_4nm_q60/  base/\n    c2/  c3/\
+      \            precomputed segmentation uint64, 8x8x33 nm, 12 scales\n      mesh/ skeletons/ subcompartments/ (64x64x66\
+      \ nm) synapses/\n    proofread_104/      segmentation 8x8x33 nm; mesh/ skeletons/ subcompartments/\n      skeletons/104_proofread_neurons_swc.zip\
+      \   59.8 MB, 3327 .swc files\n    masking/  masking_cc/   segmentation uint64, 64x64x66 nm\n    cell_bodies/  blood_vessels/\
+      \  blood_vessels_segmented/  layers/\n    roi215/  images/  svg/  videos/  neuroglancer_states/\n  20210729/c3/synapses/\
+      \  precomputed/ exported/ incoming_*/ whole_ei_onlyvol/\n"
+    n_files: null
+    listing_complete: false
+  sample:
+    urls:
+    - https://storage.googleapis.com/h01-release/data/20210601/4nm_raw
+    - https://storage.googleapis.com/h01-release/data/20210601/c3
+    size_bytes: null
+    description: 'No small file unit: chunked precomputed volumes read remotely; a sample is a crop of 4nm_raw with the matching
+      c3 crop (c3 grid = raw scale 1).'
+  arrays:
+  - role: raw
+    path_pattern: 20210601/4nm_raw
+    format: precomputed
+    axes: zyx
+    shape:
+    - 5293
+    - 712800
+    - 1031784
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Precomputed image, resolution 4x4x33 nm (x, y, z), 13 scales, chunks 128x128x16 (xyz), no voxel_offset.
+  - role: label
+    path_pattern: 20210601/c3
+    format: precomputed
+    axes: zyx
+    shape:
+    - 5293
+    - 356400
+    - 515892
+    shape_varies: false
+    dtype: uint64
+    compression: compressed-segmentation
+    value_range: null
+    encoding: instance-ids
+    classes:
+    - id: null
+      name: neuropil segment (c3 agglomeration)
+    alignment: scaled
+    alignment_notes: 'Resolution 8x8x33 nm: 2x coarser than raw scale 0 in x and y, same z; equals raw scale 1 (8x8x33). No
+      voxel_offset in either.'
+  - role: label
+    path_pattern: 20210601/proofread_104
+    format: precomputed
+    axes: zyx
+    shape:
+    - 5293
+    - 356400
+    - 515892
+    shape_varies: false
+    dtype: uint64
+    compression: compressed-segmentation
+    value_range: null
+    encoding: instance-ids
+    classes:
+    - id: null
+      name: proofread cell
+    alignment: scaled
+    alignment_notes: Same 8x8x33 nm grid as c3 (= raw scale 1). 104 manually traced and proofread cells (data page).
+  - role: label
+    path_pattern: 20210601/c2/subcompartments
+    format: precomputed
+    axes: zyx
+    shape:
+    - 2647
+    - 44550
+    - 64487
+    shape_varies: false
+    dtype: uint64
+    compression: compressed-segmentation
+    value_range: null
+    encoding: semantic-ids
+    classes:
+    - id: null
+      name: axon
+    - id: null
+      name: dendrite
+    - id: null
+      name: soma
+    - id: null
+      name: astrocyte
+    - id: null
+      name: axon initial segment
+    - id: null
+      name: cilia
+    alignment: scaled
+    alignment_notes: 'Resolution 64x64x66 nm: 16x coarser than raw scale 0 in x and y, 2x in z. Class ids not stated on the
+      data page.'
+  - role: label
+    path_pattern: 20210601/masking
+    format: precomputed
+    axes: zyx
+    shape:
+    - 2647
+    - 44549
+    - 64486
+    shape_varies: false
+    dtype: uint64
+    compression: compressed-segmentation
+    value_range: null
+    encoding: semantic-ids
+    classes:
+    - id: null
+      name: neuropil
+    - id: null
+      name: nuclei
+    - id: null
+      name: blood vessels
+    - id: null
+      name: myelin
+    - id: null
+      name: fissures
+    alignment: scaled
+    alignment_notes: Resolution 64x64x66 nm (16x / 16x / 2x coarser than raw scale 0). Class ids not stated on the data page.
+  notes: 'Listed the bucket prefix data/20210601/ (GCS JSON API, delimiter; 18 folders) and probed the precomputed info files
+    of 4nm_raw, c3, proofread_104, c2/subcompartments, masking and cell_bodies (0 B of chunk data). Raw: uint8, jpeg-encoded
+    chunks, 1031784x712800x5293 (xyz) voxels at 4x4x33 nm. c3 / proofread_104: uint64 compressed_segmentation at 8x8x33 nm;
+    subcompartments and masking at 64x64x66 nm. Not sampled: tools/sample.py does not read precomputed chunks (jpeg / compressed_segmentation),
+    so value ranges are not recorded and label encodings follow the data page (neuropil segmentation = instance ids; 6-class
+    subcompartments and the masking model''s classes = semantic ids, ids not stated). The proofread SWC zip (104_proofread_neurons_swc.zip,
+    59,832,937 B, 3327 .swc members) is a direct file with range requests, but storage.googleapis.com is not on TensorSwitch''s
+    allowlist. Synapse point/mesh layers (c2/synapses, 20210729/c3/synapses) not described as arrays. Size 1.4 PB is the paper
+    abstract''s figure (whole release). No single archive: data.download_url stays null (gs:// paths only; https equivalents
+    under storage.googleapis.com/h01-release/).'
