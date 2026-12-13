@@ -1,13 +1,13 @@
 schema_version: '1.2'
 id: zenodo-25125596-thin2seg-flim-macrophage-organoid
-title: 'Thin2Seg dataset: NAD(P)H FLIM of human macrophages and mouse small intestinal organoids with
-  single-cell annotations'
+title: 'Thin2Seg dataset: NAD(P)H FLIM of human macrophages and mouse small intestinal organoids with single-cell
+  annotations'
 short_name: Macrophage and organoid NAD(P)H FLIM (two-photon)
-description: 'Two-photon fluorescence lifetime imaging (FLIM) recordings of NAD(P)H autofluorescence:
-  186 recordings of human monocyte-derived macrophages (five donors, four polarization states) and 63
-  recordings of live mouse small intestinal organoids (Lgr5-GFP), stored as PicoQuant PTU files. Single-cell
-  label images (0 = background, one integer id per cell) are provided for 8 macrophage and 8 organoid
-  recordings; the rest are unlabelled raw photon data usable for self-supervised adaptation.'
+description: 'Two-photon fluorescence lifetime imaging (FLIM) recordings of NAD(P)H autofluorescence: 186 recordings
+  of human monocyte-derived macrophages (five donors, four polarization states) and 63 recordings of live mouse
+  small intestinal organoids (Lgr5-GFP), stored as PicoQuant PTU files. Single-cell label images (0 = background,
+  one integer id per cell) are provided for 8 macrophage and 8 organoid recordings; the rest are unlabelled raw
+  photon data usable for self-supervised adaptation.'
 landing_url: https://zenodo.org/records/25125596
 doi: 10.5281/zenodo.25125596
 repository: Zenodo
@@ -32,32 +32,33 @@ imaging:
   organism:
   - Homo sapiens
   - Mus musculus
-  sample: Human monocyte-derived macrophages (M-phi, M1, M2a, M2c; 760 nm excitation, 512x512, five frames
-    of time-tagged photons) and live Lgr5-GFP mouse small intestinal organoids (740 nm excitation, 512x512
-    per-pixel decay histograms with 128 time bins)
+  sample: Human monocyte-derived macrophages (M-phi, M1, M2a, M2c; 760 nm excitation, 512x512, five frames of time-tagged
+    photons) and live Lgr5-GFP mouse small intestinal organoids (740 nm excitation, 512x512 per-pixel decay histograms
+    with 128 time bins)
   labels_stains:
   - NAD(P)H autofluorescence
   - NR12S
 data:
   formats:
   - other
-  size_bytes: 9737398440
+  size_bytes: 9737398358
   n_items: 249
   access: open
-  download_url: null
+  download_url: https://zenodo.org/records/25125596
   download_method: http
 annotations:
   present: true
   types:
   - instance-segmentation
   coverage: sparse
-  format: Label images (0 = background, unique integer id per cell) for 8 macrophage and 8 organoid recordings,
-    with CSV manifests mapping annotations to source recordings; shipped inside macrophage.7z and organoid.7z
+  format: 'Instance label TIFFs (0 = background, one integer id per cell): macrophage.7z annotations/<recording>_gt.tif
+    (8); organoid.7z objectives/<recording>_inst.tif and _nuc.tif (8 pairs); labeled.csv manifests map each label
+    to its PTU recording'
   source: unknown
 ml:
   tasks:
   - segmentation
-  splits_provided: false
+  splits_provided: true
   benchmark: null
   baseline_code_url: null
 license:
@@ -69,18 +70,111 @@ provenance:
   evidence_urls:
   - https://zenodo.org/api/records/25125596
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.64898%2F2026.11.26.769454%22&format=json&resultType=core&pageSize=3
-  confidence: 0.7
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-13T01:43:41Z'
-notes: 'Read from the Zenodo API record (published 2026-12-12) and the Europe PMC abstract of the Thin2Seg
-  bioRxiv preprint (10.64898/2026.11.26.769454). The preprint full text could not be retrieved (bioRxiv
-  returned 403; Europe PMC has the abstract only), so pixel/voxel size, objective, annotation procedure
-  and any train/test split were not checked and are left null/unknown. Two archives: macrophage.7z (8.9
-  GB) and organoid.7z (0.84 GB); .7z contents were not listed (peek_archive supports zip only), so annotations_verified
-  is false and label-file format is taken from the record description. Only 16 recordings carry labels
-  (8 per tissue type); the paper trains from a single annotated image plus unlabelled recordings. Raw
-  data are PicoQuant PTU time-tagged photon files (macrophage) and per-pixel decay histograms (organoid),
-  not conventional intensity images.'
+  annotations_verified: true
+  last_checked: '2026-12-13T02:05:00Z'
+notes: 'Zenodo API record and Europe PMC abstract of the Thin2Seg preprint (10.64898/2026.11.26.769454); preprint
+  full text not retrievable, so pixel size, objective and annotation procedure are unchecked. Raw data are PicoQuant
+  PTU time-tagged photon files (no listed format, hence formats: other); labels are TIFFs. organisms: Homo sapiens
+  = macrophage.7z, Mus musculus = organoid.7z. Only 16 recordings are labelled (8 per archive). enricher: annotations
+  verified from the 7z headers and 8 decoded macrophage label TIFFs (was unverified); size from the Zenodo file
+  listing (was 9737398440); splits_provided true: macrophage.7z ships unlabeled_train.csv / unlabeled_heldout.csv
+  and a split column A-H in labeled.csv (was false); download_url = landing page (two archives, no single file).'
+technical:
+  method: sample
+  inspected_at: '2026-12-13T02:05:00Z'
+  inspected_urls:
+  - https://zenodo.org/api/records/25125596
+  - https://zenodo.org/api/records/25125596/files/macrophage.7z/content
+  - https://zenodo.org/api/records/25125596/files/organoid.7z/content
+  bytes_downloaded: 404467
+  size_source: file-listing
+  layout:
+    tree: "25125596/  (Zenodo, 2 .7z archives, LZMA2 solid, 9.7 GB)\n  macrophage.7z  (8.9 GB, 197 files)\n    recordings/BFPMP4P<donor>_<state>_<dish>.<field>.ptu\
+      \   186 PTU, 18-46 MB each\n    annotations/<recording>_gt.tif                         8 label TIFFs\n   \
+      \ labeled.csv, unlabeled_train.csv, unlabeled_heldout.csv\n  organoid.7z  (0.84 GB, 81 files)\n    0724_Intesticult_nr12s_NAD(P)H/\
+      \ ... 0808_intesticult_nr12s_NAD(P)H/   63 PTU (6 dated folders)\n    objectives/<recording>_inst.tif, <recording>_nuc.tif\
+      \   8 pairs\n    labeled.csv, unlabeled.csv"
+    n_files: 278
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: recordings/*.ptu
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: uint32
+    compression: none
+    lossy: false
+    chunks: null
+    value_range: null
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'macrophage.7z: PicoQuant PTU (PQTTTR) T3 time-tagged photon records, 32 bits each (PicoHarp,
+      TTTRRecType 66307), image header 512x512 px; one NAD(P)H channel (labeled.csv channel 0). Not an intensity
+      image: needs photon binning to an image first.'
+  - role: raw
+    path_pattern: '*_NAD(P)H/*.ptu'
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    lossy: false
+    chunks: null
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'organoid.7z: 63 PTU files; per Zenodo, 512x512 per-pixel decay histograms (128 time bins),
+      channel 1 = NR12S, channel 2 = NAD(P)H. Not opened (end of a 0.84 GB solid LZMA2 stream).'
+  - role: label
+    path_pattern: annotations/*_gt.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: int32
+    compression: deflate
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 274
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairing: labeled.csv maps recordings/<stem>.ptu -> annotations/<stem>_gt.tif (channel 0, split
+      A-H). 512x512 matches the PTU image header. One of 8 files is uint32, the rest int32; 61-274 ids per image.'
+  - role: label
+    path_pattern: objectives/*_{inst,nuc}.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: unknown
+    compression: unknown
+    lossy: false
+    chunks: null
+    value_range: null
+    encoding: instance-ids
+    classes: null
+    alignment: unknown
+    alignment_notes: 'organoid.7z: <recording>_inst.tif and <recording>_nuc.tif per labelled recording (8 pairs),
+      mapped by labeled.csv; seen in the 7z header only (end of the solid stream, not decoded). Encoding per the
+      Zenodo description (0 = background, unique id per cell); what _nuc holds is not documented.'
+  notes: 'Listed both 7z archives from their headers (range requests, 4.5 kB) and decoded the first 400 kB of macrophage.7z''s
+    LZMA2 stream: 8 label TIFFs, labeled.csv and the first PTU header. value_range [0, 274] is over those 8 labels.
+    organoid.7z labels sit at the end of an 0.84 GB solid stream and were not decoded. 7z members cannot be fetched
+    individually (solid LZMA2, no zip::member), so there is no sample unit and no direct per-file links; the archives
+    themselves are direct (download-check usable, range requests). Raw PTU photon streams need FLIM processing before
+    they are images; TensorSwitch has no PTU reader. voxel size not found; checked: PTU header (ImgHdr_PixResol
+    1.0 um, a default, not used), Zenodo API record and description, labeled.csv, paper (Europe PMC abstract only;
+    bioRxiv full text not retrievable), no code repo linked.'
