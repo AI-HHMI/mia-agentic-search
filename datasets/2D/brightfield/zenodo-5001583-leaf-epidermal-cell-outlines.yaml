@@ -32,7 +32,9 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: 6670000000
+  - png
+  - jpeg
+  size_bytes: 6671887103
   n_items: null
   access: open
   download_url: null
@@ -61,10 +63,70 @@ provenance:
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1111%2Fnph.15461%22&format=json&resultType=core&pageSize=3
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6585845/fullTextXML
   - https://zenodo.org/api/records/5001583
+  - https://zenodo.org/api/records/5001583/files/README_for_CellImages.txt/content
+  - https://zenodo.org/api/records/5001583/files/README_for_CellCoordinates.txt/content
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-13T06:10:00Z'
-notes: 'Zenodo copy of the Dryad deposit (doi 10.5061/dryad.g4q6pv3). Sizes from the Zenodo file list (CellImages.zip 5.9 GB, LeafImages.zip 751 MB, CellCoordinates.zip 19.6 MB); size_bytes is the record total as listed (~6.7 GB). CellImages.zip holds about 1,560 files (mostly .tif, some .png/.jpg and two Leica SP8 confocal .tiff stacks of Zea mays and Arabidopsis); n_items left null because the zip also holds overview images. Images were taken with a Keyence VHX-5000 or Zeiss Axioplan at x100 to x1000; pixel/voxel size is not given, magnification is in file names, CellMagnifications.txt or the on-image scale bar, so voxel_size_nm is null. Only 30 cells per leaf side per species were traced (partial coverage); outlines are text coordinates, not masks, so using them as masks needs rasterising. Organism is given as Viridiplantae because 278 taxa are covered (see SampleTable.csv).'
+  last_checked: '2026-12-13T07:15:00Z'
+notes: 'Zenodo copy of the Dryad deposit (doi 10.5061/dryad.g4q6pv3). CellImages.zip holds about 1,560 files (mostly .tif, some .png/.jpg and two Leica SP8 confocal .tiff stacks of Zea mays and Arabidopsis); n_items left null because the zip also holds overview images. Images were taken with a Keyence VHX-5000 or Zeiss Axioplan at x100 to x1000; pixel/voxel size is not given, magnification is in file names, CellMagnifications.txt or the on-image scale bar, so voxel_size_nm is null. Only 30 cells per leaf side per species were traced (partial coverage); outlines are text coordinates, not masks, so using them as masks needs rasterising. Organism is given as Viridiplantae because 278 taxa are covered (see SampleTable.csv). enricher: size_bytes exact from file listing; formats + png, jpeg (in CellImages.zip).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: './  (11 files, 6.7 GB: CellImages.zip, LeafImages.zip, CellCoordinates.zip, PhylogeneticResources.zip, SampleTable.csv, Table S1.xlsx, 5 README_for_*.txt)
+
+      CellImages.zip/CellImages/               1559 files  9.1 GB  .tif 1521, .png 25, .jpg 6, .tiff 5 (+ README.txt, CellMagnifications.txt)
+
+      CellImages.zip/CellImages/ConfocalImages/   2 files 94.6 MB  .tif (Leica SP8 stacks, Zea mays and Arabidopsis)
+
+      CellCoordinates.zip/CellCoordinates/    11347 files 94.2 MB  .txt (one outline per cell)
+
+      LeafImages.zip/LeafImages/                255 files  1.2 GB  .png 107, .jpeg 83, .jpg 37, .tif 27
+
+      PhylogeneticResources.zip/PhylogeneticResources/  3 files 3.4 MB  .tre 2, .phy 1'
+    n_files: 11
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/3-03-700x-1-01.tif
+    - https://zenodo.org/records/5001583/files/CellCoordinates.zip::CellCoordinates/3.03.1.1.txt
+    size_bytes: 5899523
+    description: one brightfield image of species 3.03, leaf side 1, and one traced cell outline of the same species and side (which image each outline was traced on is not stated)
+  arrays:
+  - role: raw
+    path_pattern: CellImages.zip/CellImages/*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 1200
+    - 1600
+    - 3
+    shape_varies: null
+    dtype: uint8
+    compression: none
+    value_range:
+    - 14
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB colour (photometric 2, samples not identical). Each file also holds a 120x160 RGB thumbnail as a second page/series; the full image is page 0.
+  - role: label
+    path_pattern: CellCoordinates.zip/CellCoordinates/*.txt
+    format: other
+    axes: null
+    shape:
+    - 377
+    - 2
+    shape_varies: true
+    dtype: float64
+    compression: none
+    encoding: polygons
+    classes:
+    - id: null
+      name: pavement cell outline
+    alignment: unknown
+    alignment_notes: 'Whitespace-separated x y coordinate pairs, one closed outline per file, centred on the cell (negative values), so not in image pixel coordinates. Pairing: coordinate file <f1>.<f2>.<side>.<cell> belongs to images <f1>-<f2>-<mag>-<side>-<n>.tif (species + leaf side), gp/JH files by prefix; the exact source image of each outline is not stated. Outlines were traced manually in GIMP and extracted in MATLAB (paper Methods).'
+  notes: 'Listing: Zenodo API + zip directories (complete, exact sizes). Probed 2 CellImages TIFFs (uint8 RGB 1200x1600, uncompressed, plain layout with a thumbnail page); sampled 3-03-700x-1-01.tif (value range [14, 255] from one sample) and read outline files 3.01.1.1.txt (377 x 2) and 3.03.1.1.txt. Image shapes may vary across microscopes (Keyence VHX-5000 / Zeiss Axioplan); some images are png/jpg; ''overv'' images are overviews, not traced. Voxel size not found: TIFF headers carry no calibration, README/CellMagnifications.txt give only magnification (x40 to x1000, varying per image), paper Methods states none; ''9.*'' images have an on-image scale bar only. No single archive holds the dataset (4 zips + tables), so data.download_url stays null; direct files are https://zenodo.org/records/5001583/files/<name>. Outlines are not registered to image pixels, so raw/label pairing for segmentation training needs re-registration.'
