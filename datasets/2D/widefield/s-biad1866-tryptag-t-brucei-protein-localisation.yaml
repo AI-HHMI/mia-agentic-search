@@ -131,9 +131,9 @@ technical:
     - 48338
     normalization: unknown
     alignment: not-applicable
-    alignment_notes: ImageJ hyperstack, 3 channels (channels=3 in the ImageJ header; channel order not
-      stated in the metadata read). "Corrected" per the paper (camera column offset subtracted, flat-field
-      by median image).
+    alignment_notes: ImageJ hyperstack, 3 channels (channels=3 in the ImageJ header; channel order per
+      the deposit readme.docx is phase contrast, green fluorescence (mNeonGreen), blue fluorescence (Hoechst
+      33342)). "Corrected" per the paper (camera column offset subtracted, flat-field by median image).
   - role: label
     path_pattern: '*_*/*_[NC]_*[0-9].json'
     format: json
@@ -167,7 +167,7 @@ technical:
   - role: label
     path_pattern: '*_*/*_thr.tif'
     format: tiff
-    axes: zyx
+    axes: cyx
     shape:
     - 2
     - 2160
@@ -180,11 +180,16 @@ technical:
     - 255
     normalization: none
     encoding: binary
-    classes: null
+    classes:
+    - id: 0
+      name: cell
+    - id: 1
+      name: dna
     alignment: same-grid
     alignment_notes: Automatic threshold masks, same stem and yx grid as the .tif. The ImageJ header calls
-      the 2 planes slices (z), though they are presumably thresholds of 2 of the 3 channels (not documented);
-      axes copied from the header.
+      the 2 planes slices (z), but they are two separate binary masks, not depth. The deposit readme.docx
+      says white (255) in plane one is cells and in plane two is DNA-containing organelles (kinetoplasts
+      and nuclei); class ids are the 0-based plane index.
   notes: 'Files.tsv (read in full) lists 4 x 71,206 per-field files plus 4 top-level files; tools/listing.py
     was not run over the 221 folders. Probed Tb927.8.620_4_C_1.tif (ImageJ, cyx 3x2160x2560 uint16, spacing
     0.1032 um) and _thr.tif (ImageJ, 2x2160x2560 uint8); sampled both (44 MB): raw min 62, max 48338 (one
