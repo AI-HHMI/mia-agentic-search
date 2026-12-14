@@ -38,7 +38,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: 336654819
+  size_bytes: 336668322
   n_items: 57
   access: open
   download_url: https://zenodo.org/api/records/24634230/files/CellAnalyzer.zip/content
@@ -67,16 +67,105 @@ provenance:
   evidence_urls:
   - https://zenodo.org/api/records/24634230
   - https://zenodo.org/api/records/24634230/files/CellAnalyzer.zip/content
+  - https://zenodo.org/records/24634230/files/CellAnalyzer.zip
   confidence: 0.8
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-14T19:35:30Z'
-notes: Per the README, this release is a 5% subset (57 of 1,141 annotated fields) of the study's data; masks were generated
-  automatically from matched fluorescence images (Cellpose-SAM on Hoechst for nuclei, ilastik on calcein for covered area),
-  not drawn by hand; some area masks are empty. Pixel size 0.586 um from the README. fields.csv gives the split role per field
-  and flags membership in the paper's test subsets. The zip also contains two frozen TorchScript models (about 199 MB) and
-  an inference script (MIT). The companion article 'Stain-Free Counting of Adherent Cells by Direct Detection of Nucleus Centers
-  in Brightfield Images' was not found in Europe PMC, so no publication is listed and its Methods were not read; details come
-  from the README and file listing.
+  last_checked: '2026-12-14T21:05:00Z'
+notes: 'Per the README, a 5% subset (57 of 1,141 annotated fields) of the study''s data; masks were generated automatically
+  from matched fluorescence images (Cellpose-SAM on Hoechst for nuclei, ilastik on calcein for covered area); some area masks
+  are empty. Pixel size 0.586 um from the README. fields.csv gives split roles and the paper''s test-subset flags. The zip
+  also holds two TorchScript models (~199 MB) and an inference script (MIT). The companion article was not found in Europe
+  PMC, so no paper was read. organisms: Mus musculus = NIH/3T3 fields, Homo sapiens = U-251 MG, HaCaT, MCF7 fields (dataset/fields.csv
+  cell_line per image; file names carry well IDs, not the cell line). enricher: size_bytes is the whole record (zip + checksum
+  file).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "CellAnalyzer.zip  336.7 MB (178 members)\n  CellAnalyzer/\n    README.md, SHA256SUMS.txt, inference.py, requirements.txt\n\
+      \    models/   2 .torchscript  199.4 MB\n    dataset/fields.csv   (field -> cell line, well, split roles, image/mask\
+      \ paths)\n    dataset/train|selection|test/        46 | 3 | 8 fields\n      images/      BF_<well>f<field>.tif     \
+      \ (154.6 MB total)\n      nuclei/      NUC_<well>f<field>.tif\n      confluence/  CYTO_<well>f<field>.tiff\nsha256 checksum\
+      \ file"
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/24634230/files/CellAnalyzer.zip::CellAnalyzer/dataset/test/images/BF_C03f03060003.tif
+    - https://zenodo.org/records/24634230/files/CellAnalyzer.zip::CellAnalyzer/dataset/test/nuclei/NUC_C03f03060003.tif
+    - https://zenodo.org/records/24634230/files/CellAnalyzer.zip::CellAnalyzer/dataset/test/confluence/CYTO_C03f03060003.tiff
+    size_bytes: 2406125
+    description: 'Test field C03f03060003: brightfield image, nuclear instance mask and cell-covered-area mask'
+  arrays:
+  - role: raw
+    path_pattern: CellAnalyzer/dataset/*/images/BF_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1200
+    - 1600
+    shape_varies: false
+    dtype: uint16
+    compression: lzw
+    value_range:
+    - 9024
+    - 63120
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Single-page plain greyscale TIFF (photometric 1, 1 sample). README: 16-bit brightfield, 1600 x 1200
+      px, 10x.'
+  - role: label
+    path_pattern: CellAnalyzer/dataset/*/nuclei/NUC_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1200
+    - 1600
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 22
+    normalization: none
+    encoding: instance-ids
+    classes:
+    - id: 0
+      name: background
+    - id: null
+      name: nucleus (each positive integer one nucleus)
+    alignment: same-grid
+    alignment_notes: 'Pairing: images/BF_<id>.tif <-> nuclei/NUC_<id>.tif in the same split folder (fields.csv image / nucleus_instances).
+      Generated with Cellpose-SAM from a matched Hoechst image (README); same shape as the brightfield image.'
+  - role: label
+    path_pattern: CellAnalyzer/dataset/*/confluence/CYTO_*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 1200
+    - 1600
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 65535
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 65535
+      name: cell-covered area
+    alignment: same-grid
+    alignment_notes: 'Pairing: images/BF_<id>.tif <-> confluence/CYTO_<id>.tiff (.tiff extension; fields.csv occupied_area).
+      Generated with ilastik from a matched calcein image (README); some masks are empty.'
+  notes: 'Listing: Zenodo API, 2 files, 336,668,322 B exact; zip central directory read (178 members: 57 fields x 3 TIFFs
+    plus docs and models). Probed one image, nuclear and area mask (selection C10f03070004): all single-page uint16 1200x1600.
+    Sampled test field C03f03060003 (2.4 MB): image 9024-63120, nuclei 23 values 0-22, area mask {0, 65535}; value ranges
+    are from that one field. Models and inference.py not loaded or run. No pixel-size tag in the TIFFs; 0.586 um/px from README.
+    sample.py needs a URL ending .zip, so sample URLs use /records/<n>/files/CellAnalyzer.zip; download_url keeps the API
+    link (both usable).'
