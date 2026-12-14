@@ -41,17 +41,18 @@ data:
   - tiff
   - jpeg
   - png
-  size_bytes: 11200000000
+  - lif
+  size_bytes: 11197437934
   n_items: null
   access: open
-  download_url: null
+  download_url: https://zenodo.org/records/18351890
   download_method: http
 annotations:
   present: true
   types:
   - semantic-segmentation
   coverage: dense
-  format: Ground-truth hypocotyl masks (RootPainter training and benchmark folders; mask file format not verified)
+  format: 'Binary PNG masks (0/255, uint8 grey), one --msk.png per --img.tif in the figure-data zips; RootPainter training/benchmark sets are inside the RAR (members compressed, masks not listed)'
   source: mixed
 ml:
   tasks:
@@ -71,10 +72,74 @@ provenance:
   - https://www.cambridge.org/core/journals/quantitative-plant-biology/article/rrquant-highthroughput-quantification-of-arabidopsis-hypocotyl-epidermal-integrity/D4B4A188B27AD729A5BD4DBFDE9661DF
   - https://doi.org/10.1017/qpb.2026.10053
   - https://github.com/VergerLab/RRQuant
-  confidence: 0.65
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-14T02:16:25Z'
-notes: 'Stereomicroscope (Leica M205CFA) tile scans at 6.29 um/pixel, brightfield/epi/darkfield (paper Methods); some figure data use other systems (9, 11, 21 um/px). Per paper: V0 121, V1 67, V2 397 training images (4:1 train/val), 48-image manual-mask benchmark; masks corrected by several annotators from model output (source mixed). The 5.3 GB .rar could not be listed (peek_archive handles zip only), so annotations_verified is false and file formats inside are unconfirmed. Total ~11.2 GB in 6 files, no single archive. Borderline: stereomicroscope macro imaging of seedlings.'
+  annotations_verified: true
+  last_checked: '2026-12-14T03:25:00Z'
+notes: 'Stereomicroscope (Leica M205CFA) tile scans at 6.29 um/pixel, brightfield/epi/darkfield (paper Methods); some figure data use other systems (9, 11, 21 um/px). Per paper: V0 121, V1 67, V2 397 training images (4:1 train/val), 48-image manual-mask benchmark; masks corrected by several annotators from model output (source mixed). Borderline: stereomicroscope macro imaging of seedlings. enricher: size 11,197,437,934 B from Zenodo file listing (was ~11.2 GB); annotations verified from img.tif/msk.png pairs in FigS1_data.zip; lif added to formats (FigS1 raw .lif); voxel size kept at 6290 nm (TIFF header says 2.54 um, an ImageJ/DPI default; docs win). No single archive: download_url is the record page.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: |
+      ./  6 files, 11.2 GB (.zip 5, .rar 1)
+      rootpainter_compiled_datasets.rar  5.27 GB  RAR5, compressed members
+        Benchmarking/Benchmarking_dataset/<conc>--<Stained|NonStained>--rep_1--img[_N].tif  (first 40 members read)
+        (rest of the RAR not listed: RAR has no central directory)
+      FigS1_data.zip  3.51 GB -> 10.5 GB, 299 members
+        DATA_FigS1/Rep1..Rep3/<line>_<time>--<Stained|NonStained>--rep_N--img.tif / --img.png / --msk.png / --Morphometry.csv / --RRstaining.csv
+        DATA_FigS1/Rep#/  also 1 .lif + .lifext (raw Leica project), Log_Analysis_RRQuant.txt
+      FigS2-3_data.zip  0.76 GB -> 1.15 GB, 581 members
+        DATA_FigS2-3/{M205CFA,MZ16,S9i,Scanner}/  img.tif / png / csv per sample; MZ16|S9i/Original_images/ (.png, .jpg)
+      Figure5_data.zip  1.64 GB -> 5.18 GB, 137 members
+        Figure5_data/rep1..rep3/repN_bf.tif, repN_dark.tif (0.6-0.7 GB tile scans)
+        Figure5_data/split_Img/  img.tif / png / csv per sample
+      segmentation_comparison.zip  24 MB  4 PNG (V0 vs V2 model outputs)
+      rootpainter_retraining_utilities.zip  35 KB  3 .py, 2 .json, 2 .docx, script_descriptions.txt
+    n_files: 6
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/18351890/files/FigS1_data.zip?download=1::DATA_FigS1/Rep1/arp2_01min--NonStained--rep_1--img.tif
+    - https://zenodo.org/records/18351890/files/FigS1_data.zip?download=1::DATA_FigS1/Rep1/arp2_01min--NonStained--rep_1--msk.png
+    size_bytes: 19423014
+    description: One stereomicroscope tile-scan image (RGB TIFF) and its binary hypocotyl mask from FigS1_data.zip
+  arrays:
+  - role: raw
+    path_pattern: DATA_FigS1/Rep*/*--img.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 2480
+    - 2608
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 2
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: ImageJ TIFF, RGB colour (photometric 2, 3 samples per pixel, samples not identical), one page, unit um. Sizes vary per seedling plate scan (member sizes 19-56 MB). Same layout in FigS2-3_data.zip and Figure5_data.zip/split_Img.
+  - role: label
+    path_pattern: DATA_FigS1/Rep*/*--msk.png
+    format: png
+    axes: yx
+    shape:
+    - 2480
+    - 2608
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: same stem, --img.tif <-> --msk.png (Log_Analysis_RRQuant.txt lists both as inputs per sample). Sampled pair has the same yx grid; 255 = hypocotyl foreground (3.9% of pixels), 0 = background.'
+  notes: 'Listing: Zenodo record, 6 files, 11,197,437,934 B exact (zip members listed via range requests; RAR members are compressed, first 40 headers read: Benchmarking_dataset img.tif files). Sample (one pair, 6.8 MB downloaded): raw RGB uint8 min 2 max 255 mean 31.4; mask grey uint8 {0: 6,218,287, 255: 249,553}. value_range from one sample. TIFF header calibration 2.54 um/px conflicts with the paper Methods value 6.29 um/px kept in the record (header likely a DPI default). Masks in the figure zips are the RRQuant analysis inputs; whether they are manual ground truth or model output is not stated per file. The RootPainter ground-truth training/benchmark masks are inside the 5.3 GB RAR, which TensorSwitch cannot open member-wise; download_url is the record page (no single archive). 2D only, so not covered by the miao layout yet.'
