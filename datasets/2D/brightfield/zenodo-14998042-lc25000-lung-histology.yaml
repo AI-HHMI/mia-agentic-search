@@ -55,10 +55,42 @@ provenance:
   - https://zenodo.org/records/14998042
   - https://zenodo.org/api/records/14998042
   - https://arxiv.org/abs/1912.12142
-  confidence: 0.75
+  - https://arxiv.org/pdf/1912.12142
+  confidence: 0.8
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-14T21:30:00Z'
-notes: 'Zip listed with peek_archive: 15,000 JPEG files, folders train (3 x 3750), val (3 x 750), test (3 x 500) for lung_aca, lung_n, lung_scc; no colon folders. The Zenodo description gives 750 lung source images, so the 15,000 files are presumably augmented versions (the arXiv abstract states 25,000 images in 5 classes, 5,000 per class); augmentation is not stated on the Zenodo page and the full paper text was not read. Pixel size, magnification and annotation procedure not stated on the Zenodo page or arXiv abstract. Labels are slide-level diagnoses by folder name.'
+  last_checked: '2026-12-14T22:30:00Z'
+notes: 'Zip listed: 15,000 JPEG files, folders train (3 x 3750), val (3 x 750), test (3 x 500) for lung_aca, lung_n, lung_scc; no colon folders. Labels are slide-level diagnoses by folder name. enricher: arXiv full text read: 750 lung source images (1024x768) cropped to 768x768 and augmented to 5,000 per class with Augmentor (rotations up to 25 degrees, horizontal/vertical flips), so the 15,000 files include augmented copies of the same fields. Pixel size, magnification and annotation procedure not stated in the paper or on Zenodo (paper refers to Borkowski et al. 2019 Fed Pract for acquisition, not open access).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "LC25000.zip (928.5 MB, 15,000 members)\n  LC25000/\n    train/  lung_aca/ 3750  lung_n/ 3750  lung_scc/ 3750   (e.g. lungaca1728.jpeg)\n    val/    lung_aca/ 750   lung_n/ 750   lung_scc/ 750    (e.g. lungn1000.jpeg)\n    test/   lung_aca/ 500   lung_n/ 500   lung_scc/ 500    (e.g. lungscc1.jpeg)"
+    n_files: 15000
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/14998042/files/LC25000.zip::LC25000/test/lung_n/lungn1.jpeg
+    size_bytes: 57434
+    description: one 768x768 RGB JPEG of benign lung tissue (class lung_n, test split); the class is the folder name, so there is no label file
+  arrays:
+  - role: raw
+    path_pattern: LC25000/*/*/*.jpeg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 768
+    - 768
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: class label = parent folder (lung_aca = lung adenocarcinoma, lung_n = benign lung tissue, lung_scc = lung squamous cell carcinoma); split = grandparent folder (train/val/test). RGB colour (photometric RGB), samples not identical
+  notes: 'Zip listed with tools/listing.py (15,000 JPEG members, 928,505,786 bytes, the only file in the record). 4 headers probed (all 768x768x3 uint8 JPEG, matching the paper''s 768x768). Sample lungn1.jpeg (57 KB): range [0, 255], mean 191, p1 41, p99 236; value_range from one sample, normalization unknown (JPEG camera images, no stated processing). No label arrays: classification by folder name. Pixel size not found; checked: JPEG header (no calibration), Zenodo API record, arXiv 1912.12142 full text, PMC record of the 2019 acquisition paper (not open access). data.download_url is the single direct zip (usable, range requests).'
