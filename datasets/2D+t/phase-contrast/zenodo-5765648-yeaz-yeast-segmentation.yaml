@@ -40,7 +40,7 @@ data:
   formats:
   - tiff
   size_bytes: 321990589
-  n_items: 384
+  n_items: 349
   access: open
   download_url: https://zenodo.org/records/5765648
   download_method: http
@@ -49,7 +49,7 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: Mask images of the same size as the raw images; pixel values are cell ID numbers, background 0 (multi-layer TIFF)
+  format: uint16 TIFF masks (<stem>_mask.tif) of the same size as each <stem>_im.tif; pixel values are cell IDs, background 0
   source: mixed
 ml:
   tasks:
@@ -68,13 +68,103 @@ provenance:
   - https://zenodo.org/api/records/5765648
   - https://zenodo.org/records/5765648
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7665014/fullTextXML
-  confidence: 0.75
+  confidence: 0.8
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-14T04:18:17Z'
-notes: 'Archive contents (gold-standard-BF-V-1.tar.gz, gold-standard-PhC-plus-2.tar.gz) could not be listed remotely (tar.gz); image/mask structure taken from the paper (Methods: 384 multi-layer TIFFs with
-  manual annotation masks, cell IDs as pixel values, background 0; BF masks transferred from phase-contrast segmentation). Pixel size not stated on the Zenodo page or in the paper Methods (60x objective,
-  Hamamatsu Orca-Flash4.0). Time-lapse content per the paper, so dimensionality 2D+t. Splits: paper used 17 separate test images not in this set. The 384 count is for the full training set; per-archive
-  split not verified.'
+  annotations_verified: true
+  last_checked: '2026-12-14T05:05:00Z'
+notes: 'Pixel size not stated on the Zenodo page, in the paper or in the TIFF tags. Annotation source: PhC masks semi-manual, checked by 1-2 people; BF masks transferred from YeaZ CNN segmentations of PhC
+  images of the same scenes (paper Results), hence mixed. Splits: paper used 17 separate test images not in this set. enricher: archives streamed and listed: gold-standard-BF-V-1 = 306 single-frame image/mask
+  pairs, gold-standard-PhC-plus-2 = 43 image/mask pairs, some multi-page time series (paper: 384 PhC images in multi-layer TIFFs). n_items 384 -> 349 (TIFF image files: 306 BF + 43 PhC). annotations verified
+  from samples.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "zenodo.org/records/5765648: 2 files, 321,990,589 B (file-listing)\ngold-standard-BF-V-1.tar.gz        177,902,345 B\n  gold-standard-BF-V-1/\n    <stem>_im.tif     306 files  (bright-field, 1\
+      \ page, 301-1311 x 301-1463 px, uint16)\n    <stem>_mask.tif   306 files  (instance masks, same shape)\n    Thumbs.db\ngold-standard-PhC-plus-2.tar.gz    144,088,244 B\n  gold-standard-PhC-plus-2/\n\
+      \    <stem>_im.tif      43 files  (phase contrast, 1 or more pages, uint16)\n    <stem>_mask.tif    43 files  (instance masks, same shape)\n  e.g. FOV3_20p_PhC_present_crop_1_{im,mask}.tif (441x531,\
+      \ 1 page)\n       Ahmad_frame_16_crop_1_{im,mask}.tif (5x700x650)"
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+    size_bytes: 144088244
+    description: 'The smaller of the two archives (gzip tar, no per-file access): 43 phase-contrast image/mask pairs.'
+  arrays:
+  - role: raw
+    path_pattern: gold-standard-BF-V-1/*_im.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1026
+    - 1094
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 8067
+    - 47846
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: Bright-field, plain single-page TIFF (header shape [Y, X]); shapes 301-1311 x 301-1463.
+  - role: label
+    path_pattern: gold-standard-BF-V-1/*_mask.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1026
+    - 1094
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 184
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairs: <stem>_im.tif with <stem>_mask.tif in the same archive folder (all 306 BF and 43 PhC images have their mask). Shapes match for every pair in the listing.'
+  - role: raw
+    path_pattern: gold-standard-PhC-plus-2/*_im.tif
+    format: tiff
+    axes: tyx
+    shape:
+    - 5
+    - 340
+    - 480
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 263
+    - 8374
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Plain TIFF, 1 or more pages. Page axis taken as t: paper says the 384 PhC images are time courses saved in multi-layer TIFFs and its tracking test ran on training-set frames; the sampled
+      5-page mask keeps cell IDs across pages while the cell count grows (37->59). Single-page files are one frame.'
+  - role: label
+    path_pattern: gold-standard-PhC-plus-2/*_mask.tif
+    format: tiff
+    axes: tyx
+    shape:
+    - 5
+    - 700
+    - 650
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 229
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairs: <stem>_im.tif with <stem>_mask.tif in the same archive folder (all 306 BF and 43 PhC images have their mask). Same page count and shape as its image (sizes match in the listing).'
+  notes: 'Both archives are gzip tars (no index, no ranged member access), so I streamed each once (322 MB total, within budget), listed every member and decoded TIFF headers of all BF members and 4 sampled
+    TIFFs per archive in memory; nothing kept. value_range from the sampled files only (BF raw 3 files, BF mask 1, PhC raw 1, PhC mask 3). normalization none is inferred (16-bit camera values, no clipping;
+    paper: 16-bit images, varied light intensity). Voxel size not found; checked: TIFF tags (XResolution 1/1, no unit), Zenodo API record, paper full text (Methods: 60x objective, Orca-Flash4.0, only a
+    2 um scale bar), YeaZ-GUI GitHub README (404). No direct per-file links: download_url stays the record page; the two direct archives are https://zenodo.org/records/5765648/files/gold-standard-BF-V-1.tar.gz
+    and .../gold-standard-PhC-plus-2.tar.gz (both usable). Dimensionality: BF set is single 2D frames, PhC set contains time series (2D+t).'
