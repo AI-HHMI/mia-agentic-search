@@ -22,11 +22,8 @@ imaging:
   modality:
   - brightfield
   dimensionality: 2D
-  voxel_size_nm:
-    x: 31.847
-    y: 31.847
-    z: null
-  channels: null
+  voxel_size_nm: null
+  channels: 3
   organism:
   - Escherichia coli
   - Staphylococcus aureus
@@ -45,7 +42,7 @@ annotations:
   present: true
   types:
   - instance-segmentation
-  coverage: dense
+  coverage: partial
   format: 'ground_truth_hand_masks.json: hand-drawn outlines as polygon coordinates in source-image pixels (13,429 strokes,
     13,427 enter the benchmark); also PowerPoint ink files and manual count PPTX'
   source: manual
@@ -66,16 +63,91 @@ provenance:
   - https://zenodo.org/api/records/25178808/files/README.md/content
   - https://zenodo.org/api/records/25178808/files/raw_images_access.txt/content
   - https://zenodo.org/api/records/25178808/files/ground_truth_images_24.zip/content
+  - https://zenodo.org/records/25178808/files/ground_truth_images_24.zip
+  - https://zenodo.org/api/records/25178808/files/ground_truth_outlines_E_coli_summary.csv/content
+  - https://zenodo.org/api/records/25178808/files/ground_truth_hand_masks.json/content
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-14T19:38:05Z'
-notes: 'The annotated part is small: 24 micrographs (12 at 0 h, 12 at 72 h) in ground_truth_images_24.zip with hand outlines
-  in ground_truth_hand_masks.json (not seen in a listing; named in the README). The 363 + 291 raw micrographs of the study
-  are NOT in the record; they are linked from raw_images_access.txt (Google Drive) and are not counted here. size_bytes is
-  the whole record (code, tables, figures). Pixel size 0.031847 um/px is from the README; the E. coli outlines were traced
-  on resampled copies (1,660 or 2,213 px wide), so per-image pixel size differs (see ground_truth_outlines_E_coli_summary.csv).
-  Manuscript is described as submitted to Microscopy Research and Technique and has no DOI, so no publication is listed and
-  no paper was read.'
+  annotations_verified: true
+  last_checked: '2026-12-14T21:20:00Z'
+notes: 'Annotated part: 24 micrographs (12 E. coli, 12 S. aureus; 0 h and 72 h) in ground_truth_images_24.zip, hand outlines
+  in ground_truth_hand_masks.json. The 363 + 291 raw micrographs are not in the record (Google Drive link in raw_images_access.txt).
+  size_bytes is the whole record. enricher: voxel_size_nm null (was 31.847 x 31.847): the zip''s E. coli JPEGs are the resampled
+  copies the outlines were drawn on; per README and ground_truth_outlines_E_coli_summary.csv: S. aureus 2048 px native = 31.847
+  nm; E. coli 2213 px = 29.473 nm, 1660 px = 39.291 nm. enricher: coverage partial: README says the E. coli outlines are a
+  verified subset (many cells not outlined); S. aureus is dense. enricher: channels 3 (RGB JPEG). Manuscript submitted, no
+  DOI, so no paper read. organisms: Escherichia coli = H*_E*.jpg, Staphylococcus aureus = H*_S*.jpg (JSON ''species'' per
+  image).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'ground_truth_images_24.zip   8.6 MB  (24 .jpg: H<n>_<E|S><n>.<n>.<0H|72H>.jpg)
+
+      ground_truth_hand_masks.json  10.1 MB  (24 entries: species, image, width, height, n_polygons, polygons)
+
+      ground_truth_outlines_E_coli.pptx, ground_truth_outlines_S_aureus.pptx  (ink originals)
+
+      ground_truth_outlines_E_coli_summary.csv  (frame width, pixel size per E. coli image)
+
+      manual_counts_E_coli.pptx, manual_counts_S_aureus.pptx
+
+      measurements_*.xlsx (4), supplementary_tables_S1_S10.xlsx, manual_vs_automated_comparison.xlsx
+
+      benchmark_*.csv, image_selection_list.csv, ground_truth_descriptor_agreement_*.csv
+
+      paper_figure1..6_*.png, code_repository.zip 14.7 MB, prepare_annotation_crops.py
+
+      README.md, raw_images_access.txt, LICENSE.txt, CITATION.cff, MANIFEST.sha256, zenodo_metadata.json'
+    n_files: 31
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/25178808/files/ground_truth_images_24.zip::H2_S3.1.72H.jpg
+    - https://zenodo.org/api/records/25178808/files/ground_truth_hand_masks.json/content
+    size_bytes: 10331391
+    description: Smallest micrograph (S. aureus H2_S3.1.72H, 189 outlines) and the outline JSON (all 24 images)
+  arrays:
+  - role: raw
+    path_pattern: '*.jpg'
+    format: jpeg
+    axes: yxs
+    shape:
+    - 1532
+    - 2048
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 114
+    - 215
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'RGB JPEG (samples differ: colour). Frame sizes (from probe and JSON width/height): S. aureus 2048x1532
+      (native), E. coli 2213x1655 or 1660x1242 (resampled PowerPoint copies, README).'
+  - role: label
+    path_pattern: ground_truth_hand_masks.json
+    format: json
+    axes: null
+    shape:
+    - 24
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: unknown
+    encoding: polygons
+    classes:
+    - id: null
+      name: bacterial cell (one closed outline per cell)
+    alignment: same-grid
+    alignment_notes: 'List of 24 entries keyed by ''image'' (= JPEG stem in the zip) with width/height equal to that JPEG''s
+      frame and ''polygons'' as lists of float [a, b] vertex pairs in that frame''s pixels (README: source-image pixel coordinates;
+      x/y order not stated). 13,429 strokes, 13,427 used in the benchmark; per image 63-207 (E. coli) and 189-1,832 (S. aureus).'
+  notes: 'Listing: Zenodo API, 31 files, 90,763,567 B exact; images zip read via its central directory (24 JPEGs). Probed
+    two JPEGs (2213x1655 and 2048x1532, RGB uint8). Downloaded the outline JSON (10,146,597 B, twice) and sampled the smallest
+    JPEG (184,794 B); value_range from that one image. PPTX ink originals and code_repository.zip not opened. Pixel sizes
+    differ per frame width (see record notes), so voxel_size_nm is null.'
