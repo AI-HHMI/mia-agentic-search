@@ -18,10 +18,7 @@ imaging:
   modality:
   - fluorescence-other
   dimensionality: 3D
-  voxel_size_nm:
-    x: 131.8
-    y: 131.8
-    z: 368.5
+  voxel_size_nm: null
   channels: 1
   organism:
   - Mus musculus
@@ -32,7 +29,7 @@ imaging:
 data:
   formats:
   - ome-tiff
-  size_bytes: 444949280
+  size_bytes: 505590456
   n_items: 7
   access: open
   download_url: https://zenodo.org/api/records/24703899/files/NucRec3D-reference-dataset-v2.zip/content
@@ -61,15 +58,102 @@ provenance:
   - https://zenodo.org/api/records/24703899
   - https://zenodo.org/api/records/24703792
   - https://zenodo.org/api/records/24703899/files/NucRec3D-reference-dataset-v2.zip/content
+  - https://zenodo.org/records/24703899/files/NucRec3D-reference-dataset-v2.zip
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-14T19:31:07Z'
+  last_checked: '2026-12-14T20:55:00Z'
 notes: 'Masks cover reference ROIs inside larger stacks (e.g. 256x256 px within 3788x1024), not whole stacks; counts per region
-  are in Dataset_manifest.csv. E17.5/P0 cortex ROIs are the primary held-out evaluation; the E18.5 field was used in development,
-  not held out. Voxel size varies by stack (um): x=y 0.1318 (E17.5, P0, vibratome) or 0.0659 (E18.5, N2a); z 0.294-0.470;
-  the record lists the E17.5 values. Microscope type and annotation procedure are not stated in the record, README or manifest,
-  hence fluorescence-other and source unknown. Size is the reference-dataset-v2 zip only (the record also has a quick-test
-  and an evaluation-data zip). The manuscript is not linked on the record, so no paper was read.'
+  are in Dataset_manifest.csv. E17.5/P0 cortex ROIs are the primary held-out evaluation; E18.5 was used in development. enricher:
+  voxel_size_nm set to null (was the E17.5 values): stacks differ. Manifest/OME headers (x=y, z in nm): E17 131.8, 368.5;
+  P0 131.8, 404.3; E18 65.9, 403.9; Adult CP and DG_63x 131.8, 293.8; N2a 1 65.9, 470.1; N2a 2 65.9, 470.1. Microscope type
+  and annotation procedure are only in the manuscript (not linked), hence fluorescence-other and source unknown. enricher:
+  size_bytes is now the whole Zenodo record (5 files incl. quick-test and evaluation zips).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "NucRec3D-reference-dataset-v2.zip   444.9 MB (21 members, deflated)\n  NucRec3D_Reference_Dataset_v2/\n    README.md,\
+      \ Dataset_manifest.csv (ROI coords, voxel sizes, dtypes), SHA256SUMS.txt\n    E17_Paraffin_Cortex/   *_Nuclear.ome.tif\
+      \ + *_CP|IMZ|VZ_GT.ome.tif\n    P0_Paraffin_Cortex/    *_Nuclear.ome.tif + *_CP|IMZ|VZ_GT.ome.tif\n    E18_Paraffin_CP_HighResolution/\
+      \   *_Nuclear.ome.tif + *_GT.ome.tif\n    Adult_Mouse_Vibratome_CP/, Adult_Mouse_Vibratome_DG_63x/   *_Nuclear + *_GT\n\
+      \    Cultured_N2a_Image1/, Cultured_N2a_Image2/   *_Nuclear + *_GT\nNucRec3D-E18-quick-test-v1.zip   23.8 MB\nNucRec3D_evaluation_and_figure_source_data_20261210_v31.zip\
+      \   36.8 MB\nLICENSE_CC_BY_4.0.txt, SHA256SUMS.txt"
+    n_files: 5
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/24703899/files/NucRec3D-reference-dataset-v2.zip::NucRec3D_Reference_Dataset_v2/Cultured_N2a_Image2/Cultured_N2a_Image2_Nuclear.ome.tif
+    - https://zenodo.org/records/24703899/files/NucRec3D-reference-dataset-v2.zip::NucRec3D_Reference_Dataset_v2/Cultured_N2a_Image2/Cultured_N2a_Image2_GT.ome.tif
+    size_bytes: 8610734
+    description: 'Cultured N2a image 2: full nuclear stack (15x1024x1024) and its full-field instance mask (8 nuclei)'
+  arrays:
+  - role: raw
+    path_pattern: NucRec3D_Reference_Dataset_v2/[!P]*/*_Nuclear.ome.tif
+    format: ome-tiff
+    axes: zyx
+    shape:
+    - 15
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint16
+    compression: unknown
+    value_range:
+    - 0
+    - 1576
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Single-channel z-stacks (OME axes ZYX). Manifest sizes (z,y,x): E17 17x3788x1024, E18 16x1024x1024,
+      Adult CP 90x1024x1024, Adult DG 102x1024x1024, N2a 17|15x1024x1024. README: no resampling or intensity normalization
+      during packaging.'
+  - role: raw
+    path_pattern: NucRec3D_Reference_Dataset_v2/P0_*/*_Nuclear.ome.tif
+    format: ome-tiff
+    axes: zyx
+    shape:
+    - 19
+    - 3788
+    - 1024
+    shape_varies: false
+    dtype: uint8
+    compression: unknown
+    value_range: null
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'P0 paraffin cortex stack: uint8 per Dataset_manifest.csv (raw_dtype), shape from the manifest (19 planes,
+      3788x1024); not sampled.'
+  - role: label
+    path_pattern: NucRec3D_Reference_Dataset_v2/*/*_GT.ome.tif
+    format: ome-tiff
+    axes: zyx
+    shape:
+    - 15
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint32
+    compression: deflate
+    value_range:
+    - 0
+    - 8
+    normalization: none
+    encoding: instance-ids
+    classes:
+    - id: 0
+      name: background
+    - id: null
+      name: nucleus (each positive value one nucleus)
+    alignment: cropped
+    alignment_notes: 'Pairing: <region>/<region>_Nuclear.ome.tif <-> <region>/<region>[_CP|_IMZ|_VZ]_GT.ome.tif (Dataset_manifest.csv
+      raw_tiff/gt_tiff). GT has all z planes of its stack; E17/P0 (256x256) and Adult (304x304, 192x192) masks are y/x crops
+      at the manifest x_start/y_start (zero-based, stop-exclusive; README: prediction[:, y_start:y_stop, x_start:x_stop]);
+      E18 and N2a masks cover the full field (same grid). OME voxel sizes of GT match the manifest.'
+  notes: 'Listing: Zenodo API, 5 files, 505,590,456 B exact; reference zip central directory read (21 members). Probed GT
+    headers (N2a 2, E17 CP): OME-TIFF zyx uint32 deflate with voxel sizes matching the manifest. probe.py failed on the deflated
+    raw members, so raw compression is unknown (member 8.5 MB vs 31.5 MB uncompressed array implies in-file compression).
+    Sampled N2a 2 (8.6 MB): raw uint16 0-1576 (one sample), GT 9 values 0-8. sample.py needs a URL ending .zip, so sample
+    URLs use /records/<n>/files/<name>.zip; download_url keeps the API link (both checked usable). Voxel size differs per
+    stack (record notes).'
