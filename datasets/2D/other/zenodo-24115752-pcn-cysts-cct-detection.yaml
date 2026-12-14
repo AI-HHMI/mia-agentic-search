@@ -4,7 +4,7 @@ title: Potato Cyst Nematode (PCN) Cysts Lit Under Varying Levels of Correlated C
 short_name: Nematode cyst detection (stereo microscope)
 description: 384 stereo-microscope photographs (5472x3648 px JPG) of eight physical specimens of potato cyst nematode cysts
   re-imaged under six correlated colour temperatures and eight brightness levels, with COCO bounding-box annotations of 222,576
-  cysts (single class) on 640x640 tiles, per-CCT annotation files and illumination sensor logs.
+  cysts (single class) on the full images, per-CCT annotation files and illumination sensor logs.
 landing_url: https://zenodo.org/records/24115752
 doi: 10.5281/zenodo.24115752
 repository: Zenodo
@@ -40,7 +40,8 @@ annotations:
   types:
   - bounding-box
   coverage: dense
-  format: COCO JSON (annotations.json for all 384 images, plus six per-CCT files); single class PCN_Cyst
+  format: 'COCO JSON bounding boxes [x, y, w, h] in full-image pixels (5472x3648): annotations.json for all 384 images, plus
+    six per-CCT files (64 images each); single class PCN_Cyst (id 0)'
   source: unknown
 ml:
   tasks:
@@ -57,14 +58,75 @@ provenance:
   evidence_urls:
   - https://zenodo.org/api/records/24115752
   - https://zenodo.org/api/records/24115752/files/PCN-CCT-B1-8-COCO.zip/content
+  - https://zenodo.org/records/24115752/files/PCN-CCT-B1-8-COCO.zip
   confidence: 0.75
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-14T19:41:04Z'
-notes: Reflected-light stereo-microscope photographs from a DSLR (modality 'other'); pixel size not stated, so voxel_size_nm
-  is null. The same eight specimens are imaged 48 times each (6 CCT x 8 brightness), so split by bottle; no split is provided.
-  Each image is tiled into 54 640x640 patches (20,736 tiles, 222,576 cysts, median 38x38 px). Boxes were 'independently drawn
-  per CCT rendering'; how (by hand or model-assisted) is not stated, so source is unknown. The accompanying NLDL 2027 paper
-  has no DOI on the record and was not read; details come from the Zenodo record and zip listing.
+  last_checked: '2026-12-14T21:30:00Z'
+notes: 'Reflected-light stereo-microscope photographs from a DSLR (modality ''other''). The same eight specimens are imaged
+  48 times each (6 CCT x 8 brightness), so split by bottle; no split is provided. Boxes are ''independently drawn per CCT
+  rendering''; how is not stated, so source is unknown. enricher: the COCO boxes are on the full 5472x3648 images (the 640x640
+  tiling is the paper''s processing step, not in the files); annotations_2800K.json has 64 images and 37,096 boxes (x6 = 222,576).
+  organisms: G. pallida and G. rostochiensis are not distinguished per file or box (one class). Voxel size not stated anywhere
+  checked (JPEG headers, Zenodo description, zip contents; the NLDL 2027 paper has no DOI and is not in Europe PMC).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "PCN-CCT-B1-8-COCO.zip  1.14 GB (396 members)\n  PCN-CCT-B1-8-COCO/\n    images/   384 .jpg  1,135.2 MB  (B<bottle>-<index>_<date>.jpg,\
+      \ 5472x3648)\n    annotations.json            69.1 MB  (COCO, all 384 images)\n    annotations_<CCT>K.json      6 x\
+      \ ~11.5 MB  (2800, 3300, 3700, 4200, 4800, 5300 K; 64 images each)\n    combined_data_log.csv       (per-image lux,\
+      \ cct, x, y)\n    scripts/   3 .py, 1 .sh"
+    n_files: 1
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/24115752/files/PCN-CCT-B1-8-COCO.zip::PCN-CCT-B1-8-COCO/images/B3-00014_19112025.jpg
+    - https://zenodo.org/records/24115752/files/PCN-CCT-B1-8-COCO.zip::PCN-CCT-B1-8-COCO/annotations_2800K.json
+    size_bytes: 14056294
+    description: Smallest image (bottle 3, index 14) and one per-CCT COCO file (2800 K, 64 images); the image belongs to whichever
+      CCT bin combined_data_log.csv assigns
+  arrays:
+  - role: raw
+    path_pattern: PCN-CCT-B1-8-COCO/images/*.jpg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 3648
+    - 5472
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 198
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB JPEG from a Canon 6D Mark II (white balance locked at 3300 K per the record); samples differ (colour).
+  - role: label
+    path_pattern: PCN-CCT-B1-8-COCO/annotations*.json
+    format: json
+    axes: null
+    shape:
+    - 37096
+    - 4
+    shape_varies: true
+    dtype: float64
+    compression: none
+    value_range: null
+    normalization: none
+    encoding: boxes-table
+    classes:
+    - id: 0
+      name: PCN_Cyst
+    alignment: same-grid
+    alignment_notes: 'COCO: images[].file_name = ''images/<name>.jpg'' with width 5472, height 3648; annotations[].bbox [x,
+      y, w, h] floats in full-image pixels, empty segmentation. Shape is boxes x 4 for annotations_2800K.json; annotations.json
+      holds all 384 images. Pairing by file_name.'
+  notes: 'Listing: Zenodo API, 1 file (the zip), 1,138,614,332 B exact; zip central directory read (396 members). Probed and
+    sampled the smallest JPEG (2,547,117 B): [3648, 5472, 3] uint8, 0-198, mean 33.9 (dark frame; value_range from that one
+    image). Read annotations_2800K.json (1,787,274 B compressed): keys images/annotations/categories/info/licenses, 64 images
+    all 5472x3648, 37,096 boxes. Scripts not run. No pixel size in any source checked.'
