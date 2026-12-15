@@ -122,9 +122,12 @@ technical:
     value_range: null
     normalization: unknown
     alignment: not-applicable
-    alignment_notes: ImageJ hyperstack, 3 channels (channels=3 in the ImageJ header; channel order not
-      stated in the metadata read). "Corrected" per the paper (camera column offset subtracted, flat-field
-      by median image).
+    alignment_notes: ImageJ hyperstack, 3 channels in the order phase contrast, green fluorescence (mNeonGreen),
+      blue fluorescence (Hoechst 33342), per the deposit's readme.docx. "Corrected" per the paper (camera
+      column offset subtracted, flat-field by median image). 25 of the 1,836 files, all in R1566_20180201
+      (Tb427.02.3280_4_C, Tb427.02.3340_4_C, Tb427.02.6000_4_C, Tb427.03.2580_4_C), are float32 instead
+      of uint16 (about 66.4 MB each in Files.json), which the readme explains as green values that would
+      saturate 16 bit after exposure normalisation.
   - role: label
     path_pattern: '*_*/*_[NC]_*[0-9].json'
     format: json
@@ -158,7 +161,7 @@ technical:
   - role: label
     path_pattern: '*_*/*_thr.tif'
     format: tiff
-    axes: zyx
+    axes: cyx
     shape:
     - 2
     - 2160
@@ -168,13 +171,18 @@ technical:
     compression: none
     value_range: null
     normalization: unknown
-    encoding: unknown
-    classes: null
+    encoding: binary
+    classes:
+    - id: 0
+      name: cell
+    - id: 1
+      name: DNA-containing organelle (kinetoplast or nucleus)
     alignment: same-grid
-    alignment_notes: Automatic thresholded images (values not sampled here; binary 0/255 in the sister
-      set S-BIAD1866), same stem and yx grid as the .tif. The ImageJ header calls the 2 planes slices
-      (z), though they are presumably thresholds of 2 of the 3 channels (not documented); axes copied
-      from the header.
+    alignment_notes: Automatic thresholded images, same stem and yx grid as the .tif. Two binary 0/255
+      masks, one per plane; the class ids are the 0-based plane indices. Per the deposit's readme.docx,
+      white objects (255) in slice one are cells and in slice two are DNA-containing organelles (kinetoplasts
+      and nuclei). The ImageJ header calls the 2 planes slices (z); they are two masks of the same field,
+      not depth.
   notes: 'Size: sum of the exact per-file sizes in Files.json (7,348 files, 82,068,852,699 B; the top-level
     list files are not counted), so page-stated; tools/listing.py was not run. Probed Tb427.01.2670_4_C_1.tif
     (ImageJ cyx 3x2160x2560 uint16, uncompressed, spacing 0.1032 um, display min 138 max 17974) and _thr.tif
