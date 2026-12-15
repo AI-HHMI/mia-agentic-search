@@ -1,0 +1,175 @@
+schema_version: '1.2'
+id: gitlab-citius-oiadb-oral-ihc-cells
+title: OIADB immunohistochemical images of oral tissue with annotated cell positions
+short_name: Oral leukoplakia IHC cell positions (brightfield)
+description: 41 immunohistochemistry (IHC) images (4080 x 3072 px, 20x) of oral mucosa from patients with oral leukoplakia, each with an expert region-of-interest
+  outline, a binary ROI mask and the centroid and staining class (highly stained, low-stained, unstained) of every cell, about 40,000 cells in total.
+landing_url: https://gitlab.citius.gal/analyser/oiadb
+doi: null
+repository: other
+accession: null
+authors:
+- Faculty of Medicine and Dentistry, University of Santiago de Compostela
+publications:
+- title: Cell Detection in Biomedical Immunohistochemical Images Using Unsupervised Segmentation and Deep Learning
+  doi: 10.3390/electronics14183705
+  url: https://www.mdpi.com/2079-9292/14/18/3705
+date_published: null
+imaging:
+  modality:
+  - brightfield
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: Immunohistochemically stained oral mucosa sections from patients with oral leukoplakia of different dysplasia grades (one image per patient)
+  labels_stains:
+  - immunohistochemistry (antibody not stated)
+data:
+  formats:
+  - tiff
+  size_bytes: 865775602
+  n_items: 41
+  access: open
+  download_url: https://gitlab.citius.gal/analyser/oiadb/-/archive/main/oiadb-main.zip?ref_type=heads
+  download_method: http
+annotations:
+  present: true
+  types:
+  - points
+  - classification
+  coverage: dense
+  format: 'xml/: region outline polygon plus cell position and class (0 none, 1 highly stained, 2 middle stained, 3 unstained) per XSD; txt/: one row per
+    cell (class, x, y); mask/: binary JPEG ROI mask per image'
+  source: mixed
+ml:
+  tasks:
+  - detection
+  - classification
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-SA-4.0
+  url: http://creativecommons.org/licenses/by-sa/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-15T10:17:32Z'
+  evidence_urls:
+  - https://gitlab.citius.gal/analyser/oiadb
+  - https://gitlab.citius.gal/analyser/oiadb/-/raw/main/README.md
+  - https://gitlab.citius.gal/api/v4/projects/analyser%2Foiadb/repository/tree?recursive=true&per_page=100
+  - https://www.mdpi.com/2079-9292/14/18/3705
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.3390%2Felectronics14183705%22&format=json&resultType=core&pageSize=3
+  confidence: 0.75
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-15T11:40:00Z'
+notes: 'Read the GitLab project page, the README, the full repository tree via the GitLab API (4 folders, 41 files each: images/*.tif, xml/*.xml, txt/*.txt,
+  mask/*.jpg) and the MDPI Electronics paper. The README states CC BY-SA 4.0 and that XML annotations were generated with OralImmunoAnalyser software under
+  supervision of odontology experts, hence source mixed (software + expert supervision). The paper uses 40 of the 41 images (image 21 excluded for annotation
+  errors) and reports 20x, 4080 x 3072 px images, one per patient; scanner, pixel size and antibody are not stated in the README or paper. The paper is
+  not open access in Europe PMC, so its web page was read. enricher: download_url = GitLab repository zip (project page link); XML calibration="-1" (uncalibrated).'
+technical:
+  method: sample
+  size_source: estimated
+  layout:
+    tree: 'README.md
+
+      images/  41 .tif  (image1.tif ... image41.tif, RGB 4080x3072)
+
+      mask/    41 .jpg  (binary ROI masks, same stems)
+
+      txt/     41 .txt  (one row per cell: class x y)
+
+      xml/     41 .xml  (Poligonos: FreeHand ROI outline + cell points with clase)'
+    n_files: 165
+    listing_complete: true
+  sample:
+    urls:
+    - https://gitlab.citius.gal/analyser/oiadb/-/raw/main/images/image1.tif
+    - https://gitlab.citius.gal/analyser/oiadb/-/raw/main/txt/image1.txt
+    - https://gitlab.citius.gal/analyser/oiadb/-/raw/main/mask/image1.jpg
+    size_bytes: 21359785
+    description: 'image1: RGB TIFF, its cell table (540 cells) and its ROI mask'
+  arrays:
+  - role: raw
+    path_pattern: images/image*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 3072
+    - 4080
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: unknown
+    value_range:
+    - 0
+    - 217
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB brightfield IHC image (tifffile axes YXS)
+  - role: label
+    path_pattern: txt/image*.txt
+    format: other
+    axes: null
+    shape:
+    - 540
+    - 3
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: points-table
+    classes:
+    - id: 1
+      name: highly stained cell
+    - id: 2
+      name: middle stained cell
+    - id: 3
+      name: unstained cell
+    alignment: same-grid
+    alignment_notes: 'space-separated rows "class x y" in image pixel coordinates; same stem as the image (txt/imageN.txt <-> images/imageN.tif). image1:
+      540 cells (55 class 1, 64 class 2, 421 class 3).'
+  - role: label
+    path_pattern: mask/image*.jpg
+    format: jpeg
+    axes: yx
+    shape:
+    - 3072
+    - 4080
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    encoding: binary
+    classes:
+    - id: 255
+      name: region of analysis
+    alignment: same-grid
+    alignment_notes: 'binary ROI mask stored as lossy JPEG (image1: 108 distinct values from JPEG artefacts around 0/1 and 255); threshold before use. Same
+      stem as the image.'
+  - role: label
+    path_pattern: xml/image*.xml
+    format: other
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: unknown
+    compression: none
+    encoding: polygons
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'root Poligonos (filename, width 4080, height 3072, calibration -1): FreeHand ROI contour points (clase 0) plus cell points with clase
+      1-3 (README). Source of txt/ and mask/.'
+  notes: 'Listing: GitLab API tree (165 blobs). Samples: image1.tif (21,177,152 B; RGB uint8 0-217, one sample), mask/image1.jpg (176,680 B), txt/image1.txt
+    and the head of xml/image1.xml read. GitLab raw files and the repo zip have no range requests, and gitlab.citius.gal is not on the TensorSwitch allowlist.
+    Voxel size not found; checked: TIFF via sample (no calibration reported), XML calibration="-1", README, MDPI paper (harvester: 20x, no pixel size).
+    Size: exact sizes (GitLab files API X-Gitlab-Size) for 164 of 165 files sum to 865,775,602 B (images 849,735,596; xml 8,296,962 for 40; mask 7,243,357;
+    txt 497,180; README 2,507); xml/image9.xml could not be sized (host stopped answering), so the total is a lower bound short by one ~200 KB XML. image1.tif
+    is 21.2 MB vs 37.6 MB uncompressed, so the TIFFs are compressed (scheme not read: no range requests for a header probe).'
