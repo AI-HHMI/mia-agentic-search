@@ -2,9 +2,8 @@ schema_version: '1.2'
 id: zenodo-24891620-mxene-sem-flake-segmentation
 title: SEM-EDS MXene Segmentation
 short_name: MXene SEM tile segmentation (4 classes)
-description: 80 annotated scanning electron microscope tiles of MXene material (10 train, 35 validation,
-  35 test image/mask pairs, PNG) with 4-class semantic masks (background, flake, circle, other), shipped
-  inside a code repository together with SEM-EDS map folders, copy-paste augmented sets and model weights.
+description: 80 annotated scanning electron microscope tiles of MXene material (10 train, 35 validation, 35 test image/mask pairs, PNG) with 4-class semantic
+  masks (background, flake, circle, other), shipped inside a code repository together with SEM-EDS map folders, copy-paste augmented sets and model weights.
 landing_url: https://zenodo.org/records/24891620
 doi: null
 repository: Zenodo
@@ -20,8 +19,7 @@ imaging:
   voxel_size_nm: null
   channels: 1
   organism: []
-  sample: MXene tiles imaged by scanning electron microscopy (SEM) with matching SEM-EDS maps for some
-    images; grayscale tiles saved as RGB PNG
+  sample: MXene tiles imaged by scanning electron microscopy (SEM) with matching SEM-EDS maps for some images; grayscale tiles saved as RGB PNG
   labels_stains: []
 data:
   formats:
@@ -36,8 +34,7 @@ annotations:
   types:
   - semantic-segmentation
   coverage: dense
-  format: 'Single-channel PNG masks with the same basename as the image: 0 = background, 1 = flake, 2 =
-    circle, 3 = other (data/{train,val,test}/{image,mask}/)'
+  format: 'Single-channel PNG masks with the same basename as the image: 0 = background, 1 = flake, 2 = circle, 3 = other (data/{train,val,test}/{image,mask}/)'
   source: unknown
 ml:
   tasks:
@@ -59,12 +56,70 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-15T12:05:00Z'
-notes: 'Not biology: materials-science SEM. Read the Zenodo API record and the SEMEDS.zip contents with
-  peek_archive (1,442 files, 1.0 GB, one zip), including the bundled README.md and LICENSE (MIT; the
-  Zenodo record also says MIT). Counts: data/train 10 image/mask pairs, data/val 35, data/test 35 (the
-  training scripts use only five fixed train tiles); data/augmented_seed{1,52,88} are synthetic copy-paste
-  sets (100 each), data/eds holds 97 SEM images and EDS map files; the zip also holds 896 MB of model
-  weights and a web console. Not stated: pixel size, instrument, how the masks were made (annotation
-  source unknown), image size of the stored tiles (resized to 1024 x 1024 for training). A very small
-  annotated set; there is no paper.'
+  last_checked: '2026-12-15T11:50:00Z'
+notes: 'Not biology: materials-science SEM. Read the Zenodo API record and the SEMEDS.zip contents with peek_archive (1,442 files, 1.0 GB, one zip), including
+  the bundled README.md and LICENSE (MIT; the Zenodo record also says MIT). Counts: data/train 10 image/mask pairs, data/val 35, data/test 35 (the training
+  scripts use only five fixed train tiles); data/augmented_seed{1,52,88} are synthetic copy-paste sets (100 each), data/eds holds 97 SEM images and EDS
+  map files; the zip also holds 896 MB of model weights and a web console. Not stated: pixel size, instrument, how the masks were made (annotation source
+  unknown). A very small annotated set; there is no paper. enricher: sampled test tile is 1024x1024 single-channel (mode L), not RGB as the README says.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "SEMEDS.zip (1,015,487,989 B, 1,442 members)\nSEMEDS/\n  README.md  LICENSE  src/ ...  (code, web console, ~896 MB model weights)\n  data/train/{image,mask}/\
+      \   10 + 10 .png  (Tile_rNNN_cNNN.png)\n  data/val/{image,mask}/     35 + 35 .png\n  data/test/{image,mask}/    35 + 35 .png\n  data/augmented_seed{1,52,88}/{image,mask,overlay}/\
+      \  100 .png each (synthetic copy-paste)\n  data/eds/Set4_*_analysis_1_map/  8 folders: EDS map .jpeg (10-11), .emsa spectrum, .csv composition"
+    n_files: 1442
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/24891620/files/SEMEDS.zip/content::SEMEDS/data/test/image/Tile_r008_c011.png
+    - https://zenodo.org/api/records/24891620/files/SEMEDS.zip/content::SEMEDS/data/test/mask/Tile_r008_c011.png
+    size_bytes: 539065
+    description: one test tile and its 4-class mask
+  arrays:
+  - role: raw
+    path_pattern: SEMEDS/data/{train,val,test}/image/*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: null
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: greyscale SEM tile (mode L in the sample)
+  - role: label
+    path_pattern: SEMEDS/data/{train,val,test}/mask/*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: null
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 3
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: flake
+    - id: 2
+      name: circle
+    - id: 3
+      name: other
+    alignment: same-grid
+    alignment_notes: 'same basename in the sibling mask/ folder (README); test Tile_r008_c011: same 1024x1024 shape, values 0-3 (88% background).'
+  notes: 'Listing: zip central directory by range (1,442 members; zip is the whole record, 1,015,487,989 B). Sample: test Tile_r008_c011 image (uint8 0-255,
+    mean 37.6, one sample) + mask (0:924,044 1:121,614 2:2,381 3:537), 539,065 B. augmented_seed* sets are synthetic (copy-paste) and excluded from the
+    arrays. Voxel size not found; checked: sampled PNG (no calibration), README in the zip, EDS composition CSV, Zenodo record; no paper. Modality kept
+    other (SEM; no plain-SEM enum).'
