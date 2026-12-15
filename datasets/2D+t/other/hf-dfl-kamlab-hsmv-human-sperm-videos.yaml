@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: hf-dfl-kamlab-hsmv-human-sperm-videos
 title: 'HSMV: A Dataset of Human Sperm Microscopy Videos (formerly HSTLI)'
 short_name: HSMV human sperm videos with tracks (microscopy)
-description: Human sperm microscopy videos from a CASA system (Sperm Class Analyzer) and an optical microscope, 34 of them
-  (14 CASA, 20 optical; 900 frames each) manually annotated with per-sperm bounding boxes linked into tracks (about 1.5-1.6 million annotations),
-  plus thousands of unannotated clips, motility reports and YOLO weights.
+description: Human sperm microscopy videos from a CASA system (Sperm Class Analyzer) and an optical microscope, 34 of them (14 CASA, 20 optical; 900 frames
+  each) manually annotated with per-sperm bounding boxes linked into tracks (about 1.5-1.6 million annotations), plus thousands of unannotated clips, motility
+  reports and YOLO weights.
 landing_url: https://huggingface.co/datasets/DFL-KamLab/HSMV_A-Dataset-of-Human-Sperm-Microscopy-Videos
 doi: 10.57967/hf/11092
 repository: HuggingFace
@@ -37,7 +37,7 @@ imaging:
 data:
   formats:
   - other
-  size_bytes: null
+  size_bytes: 547576683432
   n_items: 3161
   access: open
   download_url: null
@@ -48,7 +48,8 @@ annotations:
   - bounding-box
   - tracking
   coverage: partial
-  format: Per-frame YOLO-style text files (class, x_center, y_center, width, height, track id; normalized) in *_gt folders, one per annotated video; motility reports as CSV
+  format: Per-frame YOLO-style text files (class, x_center, y_center, width, height, track id; normalized) in *_gt folders, one per annotated video; motility
+    reports as CSV
   source: manual
 ml:
   tasks:
@@ -73,10 +74,66 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-15T11:00:00Z'
-notes: 'File listing (HF API, 36,295 files): 3,161 .avi videos each with a .json sidecar, 29,900 per-frame .txt annotation files in 34 *_gt folders,
-  two motility CSVs and YOLOv5/YOLO26 weights (.pt). Videos are .avi, so formats is other. Size per card about 548 GB. Counts differ between sources (card: 3,266 videos, 1.61M annotations;
-  abstract: 3,161 clips, 1.49M annotations; listing: 3,161 videos); n_items follows the file listing. Frame rate 30 fps for CASA from sidecar JSON; pixel size and
-  exact optical modality (e.g. phase contrast vs brightfield) not stated on the card, README files or abstract, and the preprint full text could not be read
-  (bioRxiv returned HTTP 429, no Europe PMC copy), so modality is other and voxel size null. The sys-casa and sys-opt sub-READMEs carry a license: mit front matter
-  that conflicts with the main card (cc-by-4.0); the main card license is used. The card says the paper is under review at Scientific Data.'
+  last_checked: '2026-12-15T11:30:00Z'
+notes: 'File listing (HF API, 36,295 files): 3,161 .avi videos each with a .json sidecar, 29,900 per-frame .txt annotation files in 34 *_gt folders, two
+  motility CSVs and YOLOv5/YOLO26 weights (.pt). Videos are .avi, so formats is other. Counts differ between sources (card: 3,266 videos, 1.61M annotations;
+  abstract: 3,161 clips, 1.49M annotations; listing: 3,161 videos); n_items follows the file listing. Frame rate 30 fps for CASA from sidecar JSON; pixel
+  size and exact optical modality (e.g. phase contrast vs brightfield) not stated on the card, README files or abstract, and the preprint full text could
+  not be read (bioRxiv returned HTTP 429, no Europe PMC copy), so modality is other and voxel size null. The sys-casa and sys-opt sub-READMEs carry a license:
+  mit front matter that conflicts with the main card (cc-by-4.0); the main card license is used. The card says the paper is under review at Scientific Data.
+  enricher: size from the HF file listing (547.6 GB).'
+technical:
+  method: header
+  size_source: file-listing
+  layout:
+    tree: "README.md  .gitattributes\nsys-casa/  README.md  sys-casa_casaMotilityReports.csv\n  rawdata/sub-HC###/ses-01/  (27 subjects)  140 .avi + 140\
+      \ .json  165.2 GB\n    sys-casa_sub-HC###_ses-01_run-###_gt/  (14 annotated runs)  12,600 .txt  34.4 MB\nsys-opt/   README.md  sys-opt_technicianMotilityReports.csv\n\
+      \  rawdata/sub-HC###/ses-01/  (24 subjects)  3,021 .avi + 3,021 .json  381.4 GB\n    sys-opt_sub-HC###_ses-01_run-###_gt/  (20 annotated runs)  17,300\
+      \ .txt  53.7 MB\nyolo26-weights/  7 .pt   yolov5-weights/  10 .pt\n(run-NNN_video.avi + run-NNN_video.json sidecar; gt files: <run>_gt_frame-<N>.txt,\
+      \ N 0-based)"
+    n_files: 36295
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/DFL-KamLab/HSMV_A-Dataset-of-Human-Sperm-Microscopy-Videos/resolve/main/sys-opt/rawdata/sub-HC003/ses-01/sys-opt_sub-HC003_ses-01_run-031_video.avi
+    - https://huggingface.co/datasets/DFL-KamLab/HSMV_A-Dataset-of-Human-Sperm-Microscopy-Videos/resolve/main/sys-opt/rawdata/sub-HC003/ses-01/sys-opt_sub-HC003_ses-01_run-031_gt/sys-opt_sub-HC003_ses-01_run-031_gt_frame-0.txt
+    size_bytes: 113938165
+    description: one annotated optical-microscope run (AVI, 114 MB) and the first of its 900 per-frame ground-truth files
+  arrays:
+  - role: raw
+    path_pattern: sys-*/rawdata/sub-HC*/ses-*/*_video.avi
+    format: other
+    axes: tyxs
+    shape:
+    - 1800
+    - 1080
+    - 1321
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'AVI. sys-opt run-031: MJPEG, 1321x1080, 24-bit, 1800 frames at 16,683 us/frame (59.94 fps). sys-casa run-001: 1280x1024, 8-bit, uncompressed
+      DIB, 901 frames at 30 fps. Shape given for the sys-opt sample.'
+  - role: label
+    path_pattern: sys-*/rawdata/sub-HC*/ses-*/*_gt/*_gt_frame-*.txt
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: tracks-table
+    classes:
+    - id: 0
+      name: sperm
+    alignment: same-grid
+    alignment_notes: 'One space-separated text file per frame: "<class> <cx> <cy> <w> <h> <track_id>" with box centre/size normalised to [0,1] of the frame
+      (README); track_id is a string id persistent across frames. Pairs with <run>_video.avi of the same run; frame-<N> is 0-based. run-031 has 900 gt files
+      but its AVI header lists 1800 frames: frame correspondence not documented.'
+  notes: 'listing.py (HF API): 36,295 files, 547,576,683,432 bytes, complete. Headers: two AVI headers read by range (16 KB each, RIFF avih/strf parsed
+    in scratch; no tool reads AVI), sidecar JSONs (Magnification 200, SamplingFrequency 59.94 fps opt / 30 fps casa; no pixel size), one gt file (4,745
+    B). No pixel values sampled (AVI decoding not available), so value_range is unset. Voxel size not found; checked: AVI headers, sidecar JSONs, HF card,
+    sys-* READMEs, bioRxiv full text (HTTP 429). Direct files: /resolve/main/<path>; no single archive (download_url null). Modality kept other: CASA (Microptic
+    SCA) and Swift M10DB-MP optical microscope; contrast mode not stated.'
