@@ -2,9 +2,8 @@ schema_version: '1.2'
 id: github-fpklipic-bcisc-leukocyte-segmentation
 title: BCISC Blood Cell Images for Segmentation and Classification
 short_name: BCISC leukocyte segmentation (brightfield)
-description: Brightfield blood-smear images of five white-blood-cell types (basophil, eosinophil, lymphocyte,
-  monocyte, neutrophil) as 2048 x 1536 originals sorted into class folders, each with a companion PNG
-  annotation image, plus 268 cropped 256 x 256 sub-images with binary leukocyte masks.
+description: Brightfield blood-smear images of five white-blood-cell types (basophil, eosinophil, lymphocyte, monocyte, neutrophil) as 2048 x 1536 originals
+  sorted into class folders, each with a companion PNG annotation image, plus 268 cropped 256 x 256 sub-images with binary leukocyte masks.
 landing_url: https://github.com/fpklipic/BCISC
 doi: null
 repository: GitHub
@@ -12,8 +11,7 @@ accession: null
 authors:
 - Fan H
 publications:
-- title: 'LeukocyteMask: An automated localization and segmentation method for leukocyte in blood smear
-    images using deep neural networks'
+- title: 'LeukocyteMask: An automated localization and segmentation method for leukocyte in blood smear images using deep neural networks'
   doi: 10.1002/jbio.201800488
   url: null
 date_published: null
@@ -31,7 +29,7 @@ data:
   formats:
   - jpeg
   - png
-  size_bytes: null
+  size_bytes: 2401239040
   n_items: 515
   access: open
   download_url: https://github.com/fpklipic/BCISC
@@ -42,8 +40,8 @@ annotations:
   - semantic-segmentation
   - classification
   coverage: dense
-  format: 'Class from folder name under original-images/ (baso, eosi, lymp, mono, neut); sub-images/masks
-    holds 256 x 256 binary (0/255) PNG masks named like the crops in sub-images/images'
+  format: Class from folder name under original-images/ (baso, eosi, lymp, mono, neut); sub-images/masks holds 256 x 256 binary (0/255) PNG masks named
+    like the crops in sub-images/images
   source: unknown
 ml:
   tasks:
@@ -67,9 +65,101 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-15T11:10:00Z'
-notes: 'Read the repository page, README, LICENSE (Apache 2.0) and the full git file tree. Tree: original-images/<class>/N-M.jpg
-  (247 JPEGs, 2048 x 1536) with same-stem PNGs, and sub-images/images + sub-images/masks (268 each, masks
-  256 x 256 binary). The original-images PNGs are presumably annotation images (one sampled: near-black
-  RGB), not confirmed; JPEG and PNG counts per class differ. Not stated anywhere: annotation procedure,
-  microscope, pixel size. The only paper (LeukocyteMask, 2019) is not open access; its abstract was read.'
+  last_checked: '2026-12-15T11:20:00Z'
+notes: 'Read the repository page, README, LICENSE (Apache 2.0) and the full git file tree. Tree: original-images/<class>/N-M.jpg (247 JPEGs, 2048 x 1536)
+  with same-stem PNGs, and sub-images/images + sub-images/masks (268 each, masks 256 x 256 binary).  Not stated anywhere: annotation procedure, microscope,
+  pixel size. The only paper (LeukocyteMask, 2019) is not open access; its abstract was read. enricher: original-images PNGs (264, some images have several:
+  N-M(1).png, N-M(2).png) are RGB, ~99% black with one cell-sized non-zero region whose pixels differ from the JPEG; their meaning is not documented.'
+technical:
+  method: sample
+  size_source: estimated
+  layout:
+    tree: "LICENSE  README.md  .gitattributes\noriginal-images/\n  baso/  50 .jpg  59 .png\n  eosi/  49 .jpg  49 .png  (+ Thumbs.db)\n  lymp/  50 .jpg \
+      \ 53 .png\n  mono/  48 .jpg  54 .png\n  neut/  50 .jpg  49 .png\nsub-images/\n  images/  268 .jpg  (<class>_<N-M>_<k>.jpg)\n  masks/   268 .png  (same\
+      \ stems)"
+    n_files: 1050
+    listing_complete: true
+  sample:
+    urls:
+    - https://raw.githubusercontent.com/fpklipic/BCISC/10cd08c052856fe10f6507248f4ca9e76df58aec/sub-images/images/baso_1-1_0.jpg
+    - https://raw.githubusercontent.com/fpklipic/BCISC/10cd08c052856fe10f6507248f4ca9e76df58aec/sub-images/masks/baso_1-1_0.png
+    size_bytes: 16820
+    description: one 256x256 crop and its binary leukocyte mask
+  arrays:
+  - role: raw
+    path_pattern: sub-images/images/*.jpg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 256
+    - 256
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 1
+    - 180
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB crop around one leukocyte
+  - role: label
+    path_pattern: sub-images/masks/*.png
+    format: png
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    encoding: binary
+    classes:
+    - id: 255
+      name: leukocyte
+    alignment: same-grid
+    alignment_notes: same stem as the crop (sub-images/images/X.jpg <-> sub-images/masks/X.png; 268 pairs, all names match); class (baso/eosi/lymp/mono/neut)
+      is the stem prefix
+  - role: raw
+    path_pattern: original-images/*/*.jpg
+    format: jpeg
+    axes: yxs
+    shape:
+    - 1536
+    - 2048
+    - 3
+    shape_varies: null
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: full smear images; class from the folder name
+  - role: other
+    path_pattern: original-images/*/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 1536
+    - 2048
+    - 3
+    shape_varies: null
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    encoding: unknown
+    alignment: same-grid
+    alignment_notes: 'baso/1-1.png: same shape as 1-1.jpg, 98.7% zero, non-zero region bbox y 458-671, x 1210-1458 (one cell), 254 values, pixels differ
+      from the JPEG (mean abs diff 187). Some images have several PNGs (1-1(1).png, (2)). Undocumented.'
+  notes: 'Listing: blobless git clone of fpklipic/bcisc (commit 10cd08c), file names only; GitHub API blocked here, so no byte sizes. Samples: sub-images
+    baso_1-1_0.jpg (256x256x3 uint8, 1-180) + mask (0/255, 15.6% fg); original baso/1-1.jpg (1536x2048x3, 0-255) + 1-1.png (see array 4). Value ranges from
+    one sample each. Voxel size not found; checked: README, LICENSE, JPEG/PNG headers via sample, paper (not open access, abstract only). Direct files:
+    raw.githubusercontent.com/fpklipic/BCISC/<commit>/<path>; no single archive. size estimated (uncompressed): raw 268 x 256x256x3 uint8 + label 268 x
+    256x256 uint8 + raw 247 x 1536x2048x3 uint8 = 2,401,239,040 B (2.4 GB); excludes the 264 undocumented original PNGs.'
