@@ -42,8 +42,8 @@ data:
   size_bytes: 58965803
   n_items: 5666
   access: open
-  download_url: https://www.kaggle.com/datasets/tahirlee/histopoc-histopathology-dataset
-  download_method: other
+  download_url: https://www.kaggle.com/api/v1/datasets/download/tahirlee/histopoc-histopathology-dataset
+  download_method: http
 annotations:
   present: true
   types:
@@ -69,18 +69,62 @@ provenance:
   - https://www.kaggle.com/api/v1/datasets/list/tahirlee/histopoc-histopathology-dataset
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC11675500/
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.3390%2Fdiagnostics14242877%22&format=json&resultType=core&pageSize=3
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11675500/fullTextXML
   confidence: 0.6
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-15T22:03:02Z'
-notes: 'Kaggle metadata API (CC BY-SA 4.0, 58,965,803 bytes) and file listing were read. The listing API returned
-  only the first 600 files (Test/Test/Chorionic_villi 390 jpg, Decidual_tissue 210 jpg), enough to see the class-folder
-  layout; other folders were not listed. The Kaggle description repeats the paper abstract, but the page does not
-  say that the uploader is one of the authors, and the paper''s data statement says the data is available by emailing
-  the corresponding author, so provenance of the Kaggle copy is unconfirmed. Paper (CC BY 4.0, PMC): four classes,
-  4,155 train / 1,510 test patches (sum 5,665 vs stated 5,666), 224x224 patches cut from 1280x729 images, 10x camera-connected
-  microscope, patient-level 70/30 split, labels checked by two further histopathologists; stain, microscope model
-  and pixel size not stated. Image-level class labels only, no masks or boxes. date_published left null (paper December
-  2024; Kaggle last updated 2026-03-13).'
+  last_checked: '2026-12-15T23:45:00Z'
+notes: 'Kaggle metadata API (CC BY-SA 4.0, 58,965,803 bytes) and file listing were read. The Kaggle description
+  repeats the paper abstract, but the page does not say that the uploader is one of the authors, and the paper''s
+  data statement says the data is available by emailing the corresponding author, so provenance of the Kaggle copy
+  is unconfirmed. Paper (CC BY 4.0, PMC): four classes, 4,155 train / 1,510 test patches (sum 5,665 vs stated 5,666),
+  224x224 patches cut from 1280x729 images, 10x camera-connected microscope, patient-level 70/30 split, labels checked
+  by two further histopathologists; stain, microscope model and pixel size not stated. Image-level class labels
+  only, no masks or boxes. date_published left null (paper December 2024; Kaggle last updated 2026-03-13). enricher:
+  full listing (5,666 jpg); download_url = Kaggle download API (zip).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "Kaggle tahirlee/histopoc-histopathology-dataset (archive.zip 58,950,044 B)   5,666 files  58,965,803\
+      \ B\n  Train/Train/Chorionic_villi/        1,391 *.jpg  13.3 MB\n  Train/Train/Decidual_tissue/          926\
+      \ *.jpg   9.0 MB\n  Train/Train/Hemorrhage/             1,138 *.jpg  12.4 MB\n  Train/Train/Trophoblastic_tissue/\
+      \     700 *.jpg   8.5 MB\n  Test/Test/Chorionic_villi/            390 *.jpg   3.8 MB\n  Test/Test/Decidual_tissue/\
+      \            349 *.jpg   3.9 MB\n  Test/Test/Hemorrhage/                 421 *.jpg   4.1 MB\n  Test/Test/Trophoblastic_tissue/\
+      \       351 *.jpg   4.0 MB"
+    n_files: 5666
+    listing_complete: true
+  sample:
+    urls:
+    - https://www.kaggle.com/api/v1/datasets/download/tahirlee/histopoc-histopathology-dataset/Test%2FTest%2FChorionic_villi%2F1.jpg
+    size_bytes: 7664
+    description: One test patch of class Chorionic_villi (224x224 RGB JPEG); the label is the folder name
+  arrays:
+  - role: raw
+    path_pattern: '*/*/*/*.jpg'
+    format: jpeg
+    axes: yxs
+    shape:
+    - 224
+    - 224
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 21
+    - 254
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Image-level class from the parent folder (<split>/<split>/<class>/<n>.jpg); no label files.
+      RGB colour (samples differ). Classes: Chorionic_villi, Decidual_tissue, Hemorrhage, Trophoblastic_tissue.'
+  notes: 'Listing: Kaggle list API, paged to the end: 5,666 jpg, 58,965,803 B, equal to the size the Kaggle metadata
+    states (page-stated; listing done with requests, not listing.py). Sample: Test/Test/Chorionic_villi/1.jpg, 7,664
+    B, JPEG 224x224x3 uint8, range 21-254 (one sample), RGB channels differ. Normalization none: paper says only
+    patch extraction, no colour normalization. Download: the Kaggle download API (no login needed) redirects to
+    a signed GCS archive.zip (58,950,044 B, range requests) and per-file URLs .../download/<owner>/<slug>/<url-encoded
+    path>; host www.kaggle.com is not on the TensorSwitch allowlist, and the zip index could not be read through
+    the redirect. Voxel size not found; checked: JPEG header, Kaggle metadata, paper full text (10x camera-connected
+    microscope, 1280x729 source images, no pixel size).'
