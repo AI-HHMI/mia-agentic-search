@@ -17,7 +17,7 @@ imaging:
   - other
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 3
   organism: []
   sample: Laboratory-prepared ("synthetically created") microplastic samples imaged under a microscope, with negative
     controls
@@ -28,14 +28,15 @@ data:
   size_bytes: 393582011
   n_items: 782
   access: open
-  download_url: https://www.kaggle.com/datasets/mackenzhiecabute/annotated-microscopic-microplastic-samples
-  download_method: other
+  download_url: https://www.kaggle.com/api/v1/datasets/download/mackenzhiecabute/annotated-microscopic-microplastic-samples
+  download_method: http
 annotations:
   present: true
   types:
   - bounding-box
   coverage: unknown
-  format: labelImg XML file next to each JPEG; classes microplastic and not_microplastic
+  format: Pascal VOC XML from labelImg, one <stem>.xml next to each <stem>.jpg (bndbox xmin/ymin/xmax/ymax in pixels);
+    classes microplastic and not_microplastic
   source: manual
 ml:
   tasks:
@@ -57,10 +58,69 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-15T22:29:20Z'
+  last_checked: '2026-12-15T23:59:00Z'
 notes: 'Only the Kaggle page metadata and file listing were available: the description is two sentences, with no
-  paper, microscope, magnification or pixel size, so those fields are null/other. The Kaggle file listing returned
-  the first 20 files (10 jpg and 10 xml pairs); the XML format is taken from the description (labelImg) and the
-  pairing, and no XML file was opened. 782 images, 77 negative controls per the description. License Apache 2.0
-  as shown on the Kaggle page. Labels are described as made by hand in labelImg; split and class counts not given.
-  date_published left null (Kaggle last updated 2026-05-07).'
+  paper, microscope, magnification or pixel size, so those fields are null/other. 782 images, 77 negative controls
+  per the description. License Apache 2.0 as shown on the Kaggle page. Labels are described as made by hand in labelImg;
+  split and class counts not given. date_published left null (Kaggle last updated 2026-05-07). enricher: full listing
+  782 jpg + 782 xml (all paired); 2 XML read (Pascal VOC boxes); RGB images (channels 3); file names carry the objective
+  (40x / 100x).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "Kaggle mackenzhiecabute/annotated-microscopic-microplastic-samples (archive.zip 382,432,020 B)   1,564\
+      \ files  393,582,011 B\n  <sample>_<n>_<objective>[(k)].jpg   782 files  391,945,015 B  (e.g. 01_10_100x.jpg,\
+      \ 01_40_40x(1).jpg)\n  <sample>_<n>_<objective>[(k)].xml   782 files    1,636,996 B  (labelImg / Pascal VOC,\
+      \ same stem)"
+    n_files: 1564
+    listing_complete: true
+  sample:
+    urls:
+    - https://www.kaggle.com/api/v1/datasets/download/mackenzhiecabute/annotated-microscopic-microplastic-samples/01_10_100x.jpg
+    - https://www.kaggle.com/api/v1/datasets/download/mackenzhiecabute/annotated-microscopic-microplastic-samples/01_10_100x.xml
+    size_bytes: 1468035
+    description: One image (01_10_100x.jpg, 2565x2565 RGB JPEG) and its labelImg XML
+  arrays:
+  - role: raw
+    path_pattern: '*.jpg'
+    format: jpeg
+    axes: yxs
+    shape:
+    - 2565
+    - 2565
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 8
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Flat folder, one JPEG per field of view; colour (RGB samples differ). Sizes vary: 43_7_40x.jpg
+      is only 16x16 px (746 B), so some files are tiny crops.'
+  - role: label
+    path_pattern: '*.xml'
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: boxes-table
+    classes:
+    - id: microplastic
+      name: microplastic
+    - id: not_microplastic
+      name: not_microplastic
+    alignment: same-grid
+    alignment_notes: <stem>.xml pairs with <stem>.jpg (782 of 782 stems match); Pascal VOC <size> equals the image
+      size, <bndbox> in pixel coordinates.
+  notes: 'Listing: Kaggle list API paged to the end: 782 jpg + 782 xml = 393,582,011 B, equal to the size Kaggle
+    states (page-stated; listed with requests, not listing.py). Sampled 01_10_100x.jpg (1,467,405 B: 2565x2565x3
+    uint8, range 8-255, channels differ) and 43_7_40x.jpg (746 B: 16x16x3); read both XML files (1 microplastic
+    box each). Value range from one sample. Download: Kaggle download API needs no login; archive.zip 382,432,020
+    B and per-file URLs redirect to signed storage.googleapis.com URLs (range requests), but www.kaggle.com is not
+    on the TensorSwitch allowlist. Voxel size not found; checked: JPEG header, XML (no scale), Kaggle description
+    (two sentences); no paper or code repository. File names give 40x or 100x objectives, not a pixel size.'
