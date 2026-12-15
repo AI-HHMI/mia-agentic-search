@@ -1,0 +1,339 @@
+schema_version: '1.2'
+id: hf-gary23ai-emseek-materials-em-segmentation
+title: EMSeek materials electron micrograph segmentation dataset
+short_name: Materials EM atomic-defect segmentation
+description: 28,546 materials-science electron micrographs across five task folders (atom columns, atomic defects,
+  metal alloy defects, nanoparticles, single-atom catalysts placeholder) with pixel-wise PNG masks, YOLO-format
+  bounding boxes and text prompts. The paper describes 20 material systems with consensus pixel annotations.
+landing_url: https://huggingface.co/datasets/gary23ai/EMSeek
+doi: null
+repository: HuggingFace
+accession: null
+authors:
+- Guangyao Chen
+- Wenhao Yuan
+- Fengqi You
+publications:
+- title: Bridging electron microscopy and materials analysis with an autonomous agentic platform
+  doi: 10.1126/sciadv.aed0583
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13041767/fullTextXML
+date_published: null
+imaging:
+  modality:
+  - TEM
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 1
+  organism: []
+  sample: null
+  labels_stains: []
+data:
+  formats:
+  - png
+  - tiff
+  - jpeg
+  size_bytes: 4325282969
+  n_items: 14273
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - semantic-segmentation
+  - bounding-box
+  coverage: dense
+  format: PNG/TIFF masks in <task>/<material>/label/ (binary 0/255; atom_columns and WSe2 masks stored RGB; FeCrAl
+    masks 4 grey levels); YOLO txt boxes in bbox/
+  source: manual
+ml:
+  tasks:
+  - segmentation
+  - detection
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: Apache-2.0
+  url: https://huggingface.co/datasets/gary23ai/EMSeek
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-15T17:38:03Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/gary23ai/EMSeek
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13041767/fullTextXML
+  - https://huggingface.co/datasets/gary23ai/EMSeek/resolve/main/README.md
+  - https://huggingface.co/datasets/gary23ai/EMSeek/resolve/main/metal_alloy_defects/FeCrAl/object.txt
+  confidence: 0.75
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-15T18:15:00Z'
+notes: 'Not biological: materials-science EM, so organism is empty. Modality TEM: README says transmission EM; prompt.txt
+  files say ADF-STEM (atom_columns), BF-STEM (FeCrAl), BF-TEM/HRTEM (nanoparticles). License Apache-2.0 (dataset
+  README); paper CC BY-NC 4.0. No train/test split. enricher: n_items 14273 image/label/bbox triplets from full
+  HF listing (was 28546, the HF viewer row count). enricher: formats png, tiff, jpeg: all files end in .png but
+  Au@Ge and Pd@C are TIFF and Au@C, Au@SiN, CdSe@C images are JPEG (was png). enricher: modality TEM (was other);
+  size 4.33 GB from listing. single_atom_catalysts/ is an empty placeholder (README). Pixel size differs per subset
+  and is not stated; atom_columns are resampled to 256x256 (README).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "README.md\natom_columns/<material>/            DyScO3 LiCoO2 MoS2 NiO Pt Si SrTiO3 graphene\n  prompt.txt\n\
+      \  image/<n>.png   label/<n>.png   bbox/<n>.txt     12,356 triplets, 256x256\natomic_defects/WSe2/       \
+      \         107 triplets, 1024x1024, RGB masks\nmetal_alloy_defects/FeCrAl/         182 triplets, object.txt,\
+      \ prompt.txt\nnanoparticles/<material>/           Au@C 328, Au@Ge 93, Au@SiN 83, CdSe@C 11,\n            \
+      \                        Fe3O4 8, Fe3O4@SiO2 9, Pd@C 96\n  image/ label/ bbox/ prompt.txt    (Au@C/Au@SiN/CdSe@C\
+      \ images JPEG, Au@Ge/Pd@C TIFF, all named .png)\nsingle_atom_catalysts/              empty placeholder (README)\n\
+      42,840 files, 4,325,282,969 B (incl. 2 macOS ._ files)"
+    n_files: 42840
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/gary23ai/EMSeek/resolve/main/metal_alloy_defects/FeCrAl/image/1.png
+    - https://huggingface.co/datasets/gary23ai/EMSeek/resolve/main/metal_alloy_defects/FeCrAl/label/1.png
+    size_bytes: 601242
+    description: One FeCrAl BF-STEM image (1024x1024 uint8) and its mask; atom_columns pairs are smaller (14 KB)
+      but have RGB masks.
+  arrays:
+  - role: raw
+    path_pattern: atom_columns/*/image/[0-9]*.png
+    format: png
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: ADF-STEM frames resampled to 256x256 (README).
+  - role: label
+    path_pattern: atom_columns/*/label/[0-9]*.png
+    format: png
+    axes: yxs
+    shape:
+    - 256
+    - 256
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    encoding: rgb-colors
+    classes: null
+    alignment: same-grid
+    alignment_notes: label/<n>.png pairs with image/<n>.png in the same material folder (and bbox/<n>.txt); sampled
+      pair on the same grid. Masks are stored as RGB (README says binary grey); sample has values 0/255 only, channels
+      not identical.
+  - role: raw
+    path_pattern: atomic_defects/WSe2/image/[0-9]*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: atomic_defects/WSe2/label/[0-9]*.png
+    format: png
+    axes: yxs
+    shape:
+    - 1024
+    - 1024
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    encoding: rgb-colors
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'label/<n>.png pairs with image/<n>.png in the same material folder (and bbox/<n>.txt); sampled
+      pair on the same grid. README: RGB palette for several semantic categories (lattice vs defects); palette not
+      documented.'
+  - role: raw
+    path_pattern: metal_alloy_defects/FeCrAl/image/[0-9]*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 1
+    - 254
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'README: 1024x1024 to 2048x2048.'
+  - role: label
+    path_pattern: metal_alloy_defects/FeCrAl/label/[0-9]*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    encoding: unknown
+    classes: null
+    alignment: same-grid
+    alignment_notes: label/<n>.png pairs with image/<n>.png in the same material folder (and bbox/<n>.txt); sampled
+      pair on the same grid. Sample has 4 grey levels 0/85/170/255; object.txt lists 3 classes (1 open ellipse loops
+      single ring edge, 2 double ring edges, 3 black dot defects); README calls them binary, so the mapping is unconfirmed.
+  - role: raw
+    path_pattern: nanoparticles/{Au@C,Au@SiN,CdSe@C}/image/[0-9]*.png
+    format: jpeg
+    axes: yxs
+    shape:
+    - 4096
+    - 4096
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: JPEG data despite .png name; grey stored as RGB (samples identical in Au@C/1).
+  - role: raw
+    path_pattern: nanoparticles/{Fe3O4,Fe3O4@SiO2}/image/[0-9]*.png
+    format: png
+    axes: yx
+    shape:
+    - 668
+    - 1002
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: raw
+    path_pattern: nanoparticles/{Au@Ge,Pd@C}/image/[0-9]*.png
+    format: tiff
+    axes: yx
+    shape:
+    - 2048
+    - 2048
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: TIFF data despite .png name; Pd@C/1 header calibration 0.0824 nm/px.
+  - role: label
+    path_pattern: nanoparticles/{Au@C,Au@SiN,CdSe@C}/label/[0-9]*.png
+    format: png
+    axes: yx
+    shape:
+    - 4096
+    - 4096
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 255
+      name: nanoparticle
+    alignment: same-grid
+    alignment_notes: label/<n>.png pairs with image/<n>.png in the same material folder (and bbox/<n>.txt); sampled
+      pair on the same grid. Raw has an extra RGB axis (s), grey.
+  - role: label
+    path_pattern: nanoparticles/{Fe3O4,Fe3O4@SiO2}/label/[0-9]*.png
+    format: png
+    axes: yx
+    shape:
+    - 668
+    - 1002
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range: null
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 255
+      name: nanoparticle
+    alignment: same-grid
+    alignment_notes: label/<n>.png pairs with image/<n>.png in the same material folder (and bbox/<n>.txt); sampled
+      pair on the same grid. Probed only; binary per README.
+  - role: label
+    path_pattern: nanoparticles/{Au@Ge,Pd@C}/label/[0-9]*.png
+    format: tiff
+    axes: yx
+    shape:
+    - 2048
+    - 2048
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 255
+      name: nanoparticle
+    alignment: same-grid
+    alignment_notes: label/<n>.png pairs with image/<n>.png in the same material folder (and bbox/<n>.txt); sampled
+      pair on the same grid. TIFF despite .png name.
+  - role: label
+    path_pattern: '*/*/bbox/[0-9]*.txt'
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    encoding: boxes-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'YOLO txt: <class> <xc> <yc> <w> <h>, normalized 0-1 (README); one row per object.'
+  notes: 'Full HF listing (exact sizes). Probed 14 files; sampled 5 pairs (~21 MB): SrTiO3, WSe2, FeCrAl, Au@Ge,
+    Au@C, Pd@C. value_range from one sample each. All files are named .png but content differs by subset (probe
+    magic): Au@C/Au@SiN/CdSe@C images are JPEG RGB (grey), Au@Ge and Pd@C images and labels are uncompressed TIFF.
+    Normalization unknown (SrTiO3 sample fills 0-255, saturated). FeCrAl mask grey levels vs object.txt classes
+    unconfirmed. Voxel size not set: differs per material and not stated; checked: PNG/TIFF headers (only Pd@C/1
+    has 0.0824 nm/px), HF README and prompt.txt, paper full text (Europe PMC; details deferred to supplement), GitHub
+    repo iCGY96/EMSeek (blocked, 403). Download: per-file HF resolve URLs (usable, range requests); no single archive,
+    so data.download_url stays null. 2 macOS ._ files are excluded by the [0-9]* globs.'
