@@ -2,11 +2,10 @@ schema_version: '1.2'
 id: hf-emulated-inc-lintrack-zebrafish-cell-tracking
 title: Zebrafish Cell Tracking During Development (lintrack)
 short_name: Zebrafish 3D+t cell tracking (fluorescence)
-description: >-
-  3D time-lapse fluorescence microscopy of a developing zebrafish specimen, as Zarr v3 stores of shape
-  (T,Z,Y,X), typically (100,64,256,256) uint16 at 1.625 x 0.40625 x 0.40625 um per voxel. 28 labelled
-  training volumes each come with a sparse .geff ground-truth tracking graph (cell centroids and links);
-  18 test volumes from a different specimen are volumes only. Hosted on Hugging Face by Emulated-Inc.
+description: 3D time-lapse fluorescence microscopy of a developing zebrafish specimen, as Zarr v3 stores of shape (T,Z,Y,X),
+  typically (100,64,256,256) uint16 at 1.625 x 0.40625 x 0.40625 um per voxel. 28 labelled training volumes each come with
+  a sparse .geff ground-truth tracking graph (cell centroids and links); 18 test volumes from a different specimen are volumes
+  only. Hosted on Hugging Face by Emulated-Inc.
 landing_url: https://huggingface.co/datasets/Emulated-Inc/lintrack
 doi: null
 repository: HuggingFace
@@ -62,17 +61,93 @@ provenance:
   - https://huggingface.co/api/datasets/Emulated-Inc/lintrack?blobs=true
   - https://huggingface.co/datasets/Emulated-Inc/lintrack/raw/main/README.md
   - https://huggingface.co/datasets/Emulated-Inc/lintrack/raw/main/data/README.md
-  confidence: 0.7
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-16T11:30:19Z'
-notes: >-
-  Card and data README (read in full) describe a benchmark layout: data/train has 28 sample ids (t101-t128), each a
-  .zarr plus a .geff; data/test has 18 volumes (e201-e218) without labels from a specimen different from training
-  (n_items counts all 46 volumes; file listing from the HF API). Annotations are sparse (not every cell per frame);
-  each .geff stores estimated_number_of_nodes in its metadata. Sample names are opaque. The card does not state
-  the imaging system (microscope or light-sheet), the specimen's stain/reporter, the original data source, who
-  annotated or how, or a paper, so source and modality are left generic; organism comes from the card title only.
-  Voxel scale from the data README (z=1.625, y=x=0.40625 um).
+  last_checked: '2026-12-16T13:45:00Z'
+notes: 'Card and data README (read in full) describe a benchmark layout: data/train has 28 sample ids (t101-t128), each a
+  .zarr plus a .geff; data/test has 18 volumes (e201-e218) without labels from a specimen different from training (n_items
+  counts all 46 volumes; file listing from the HF API). Annotations are sparse (not every cell per frame); each .geff stores
+  estimated_number_of_nodes in its metadata. Sample names are opaque. The card does not state the imaging system (microscope
+  or light-sheet), the specimen''s stain/reporter, the original data source, who annotated or how, or a paper, so source and
+  modality are left generic; organism comes from the card title only. Voxel scale from the data README (z=1.625, y=x=0.40625
+  um). enricher: card names the CZI Biohub ''Cell Tracking During Development'' Kaggle competition (CC0) as the source; 28
+  geff graphs hold 356-1571 nodes each vs estimated 4,889-59,242 cells (sparse).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "data/\n  README.md, sample_submission.csv\n  train/t101.zarr ... t128.zarr   28 OME-Zarr v3 groups, array 0/ (100,64,256,256)\
+      \ uint16, chunks 0/c/<t>/0/0/0\n  train/t101.geff ... t128.geff   28 GEFF v1.1 graphs (Zarr v3): nodes/ids, nodes/props/{t,z,y,x}/values,\
+      \ edges/ids\n  test/e201.zarr ... e218.zarr    18 OME-Zarr v3 groups, same shape, no labels (other specimen)\ndata.manifest.tsv\
+      \ (sha256 size path), README.md, .gitattributes"
+    n_files: 5257
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/Emulated-Inc/lintrack/resolve/main/data/train/t101.zarr
+    - https://huggingface.co/datasets/Emulated-Inc/lintrack/resolve/main/data/train/t101.geff
+    size_bytes: null
+    description: 'one training sample: t101.zarr (100 timepoints x 64 x 256 x 256 uint16, blosc/zstd) and its tracking graph
+      t101.geff (654 nodes)'
+  arrays:
+  - role: raw
+    path_pattern: data/train/t*.zarr
+    format: ome-zarr
+    axes: tzyx
+    shape:
+    - 100
+    - 64
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint16
+    compression: blosc
+    value_range:
+    - 0
+    - 1564
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: array path 0/, one chunk per timepoint (1,64,256,256); OME-NGFF scale [1, 1.625, 0.40625, 0.40625] (t,
+      z, y, x; units not stored, data README says micrometres). All 28 train stores (100,64,256,256).
+  - role: label
+    path_pattern: data/train/t*.geff
+    format: zarr
+    axes: null
+    shape:
+    - 654
+    shape_varies: true
+    dtype: int64
+    compression: unknown
+    value_range: null
+    normalization: none
+    encoding: graph
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'pairing: tNNN.geff belongs to tNNN.zarr. Node props t,z,y,x are integer voxel indices into the volume
+      (geff axes metadata: same scales as the zarr; t101 node ranges t 0-99, z 1-63, y 38-182, x 2-253, inside the array).
+      edges/ids (N,2) source,target. Shape = node count (356-1571 over the 28 graphs).'
+  - role: raw
+    path_pattern: data/test/e*.zarr
+    format: ome-zarr
+    axes: tzyx
+    shape:
+    - 100
+    - 64
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint16
+    compression: blosc
+    value_range: null
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: '18 unlabelled test stores from a different specimen (e201, e210, e218 checked: same shape).'
+  notes: 'Listing: Hugging Face API, 5,257 files, 18,407,878,237 B, complete (card: data/ 5,254 files, 18,407,017,775 B).
+    Read zarr.json of all 28 train arrays and geff node arrays, 3 test arrays. Sampled t101.zarr/0 timepoints 47-52 (6x64x256x256):
+    uint16 0-1564, mean 47.7, p99 413, no zeros, 1,441 unique values (value range from one sample; normalization none inferred
+    from an unclipped 12-bit detector range). Axes tzyx from the data README ("shape (T, Z, Y, X)"), not stored in the OME-NGFF
+    attributes. GEFF labels are a point/track graph, not a voxel array: TensorSwitch does not convert them. Organism Danio
+    rerio only from the card title; imaging system and reporter not stated.'
