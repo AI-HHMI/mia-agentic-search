@@ -1,13 +1,12 @@
 schema_version: '1.2'
 id: nist-m3zp4q-hbmsc-zstacks-actin-nucleus
-title: 1000+ z-stack experiment (human bone marrow stromal cells on 10 scaffold types, actin and nucleus
-  confocal z-stacks with 3D segmentations)
+title: 1000+ z-stack experiment (human bone marrow stromal cells on 10 scaffold types, actin and nucleus confocal
+  z-stacks with 3D segmentations)
 short_name: hBMSC actin/nucleus 3D masks (confocal)
-description: Confocal z-stacks of primary human bone marrow stromal cells cultured on 10 scaffold types
-  (spun-coat PCL films, electrospun nano/microfibers, porous polystyrene, Matrigel, fibrin, collagen
-  gel, collagen fibrils), stained for actin (phalloidin) and nucleus (DAPI), with automated 3D segmentations
-  of each cell sorted into Validated and Rejected folders after manual inspection, plus meshes and
-  shape attributes.
+description: Confocal z-stacks of primary human bone marrow stromal cells cultured on 10 scaffold types (spun-coat
+  PCL films, electrospun nano/microfibers, porous polystyrene, Matrigel, fibrin, collagen gel, collagen fibrils),
+  stained for actin (phalloidin) and nucleus (DAPI), with automated 3D segmentations of each cell sorted into Validated
+  and Rejected folders after manual inspection, plus meshes and shape attributes.
 landing_url: https://data.nist.gov/od/id/49B0ACCC1A448241E0531A5706813A921825
 doi: 10.18434/M3ZP4Q
 repository: other
@@ -30,15 +29,15 @@ imaging:
   channels: 2
   organism:
   - Homo sapiens
-  sample: Primary human bone marrow stromal cells (hBMSCs, iliac crest of a 29-year-old female donor) on
-    10 scaffold types; Leica SP5 II confocal, 63x water objective NA 0.9
+  sample: Primary human bone marrow stromal cells (hBMSCs, iliac crest of a 29-year-old female donor) on 10 scaffold
+    types; Leica SP5 II confocal, 63x water objective NA 0.9
   labels_stains:
   - Alexa Fluor 546 phalloidin
   - DAPI
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 135000000000
   n_items: 1253
   access: open
   download_url: https://isg.nist.gov/deepzoomweb/zstackDownload
@@ -48,8 +47,7 @@ annotations:
   types:
   - semantic-segmentation
   coverage: dense
-  format: Segmented FITS.gz images (actin and nucleus, Validated/Rejected folders), OBJ meshes, CSV shape
-    attributes
+  format: Segmented FITS.gz images (actin and nucleus, Validated/Rejected folders), OBJ meshes, CSV shape attributes
   source: automatic
 ml:
   tasks:
@@ -73,14 +71,39 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: false
-  last_checked: '2026-12-16T15:30:00Z'
-notes: 'The download page lists Raw_tiff (one zipped folder per cell, both channels), Raw_fits_Actin/Nucleus,
-  Segmented_fits_Actin/Nucleus (sorted into Validated and Rejected after manual inspection), Mesh_obj
-  and Attributes_csv folders; the folder browser itself returned only a login page when fetched, so
-  file counts and sizes are unverified. Paper (PMC4888372): 1,253 cells (z-stacks), 128,460 z-frames,
-  about 135 GB, six thresholding-based 3D segmentation algorithms; best (A12) mean Dice 0.84 against manual
-  contours of max-intensity projections on a sample; 1,059 of 1,253 cells usable after visual verification
-  for A12. Segmentations are automatic, not manual labels. Voxel size 240 x 240 x 710 nm from the paper
-  Methods. Raw data also as FITS.gz (not in the schema format list). The NIST catalog gives a created
-  date of 2014-01-13 on the download page and a metadata modified date of 2017-02-21, so date_published
-  is left null. License is the NIST open license (custom).'
+  last_checked: '2026-12-16T16:05:00Z'
+notes: 'The download page lists Raw_tiff (one zipped folder per cell, both channels), Raw_fits_Actin/Nucleus, Segmented_fits_Actin/Nucleus
+  (sorted into Validated and Rejected after manual inspection), Mesh_obj and Attributes_csv folders; the folder
+  browser returns a login page. Paper (PMC4888372): 1,253 cells (z-stacks), 128,460 z-frames, about 135 GB; best
+  of six algorithms (A12) Dice 0.84 vs manual projection contours; 1,059 of 1,253 cells usable after visual verification
+  for A12. Segmentations are automatic, not manual labels. Voxel size 240 x 240 x 710 nm from the paper Methods.
+  enricher: size_bytes 135 GB from paper (raw TIFF z-frames only; was null). Raw data also as FITS.gz (not in the
+  schema format list). date_published null (page created 2014-01-13, metadata modified 2017-02-21). License is the
+  NIST open license (custom).'
+technical:
+  method: metadata-only
+  size_source: paper
+  layout:
+    tree: 'Per the download page (folders not listable without login):
+
+      Raw_tiff/<scaffold>/  one zip per cell (actin + nucleus TIFF z-frames, 1024x1024)
+
+      Raw_fits_Actin/, Raw_fits_Nucleus/  FITS.gz
+
+      Segmented_fits_Actin/, Segmented_fits_Nucleus/  Validated/ and Rejected/
+
+      Mesh_obj_Actin/, Mesh_obj_Nucleus/  OBJ meshes (zip, 5 downsampling levels)
+
+      Attributes_csv_Actin/, Attributes_csv_Nucleus/  shape attributes per scaffold'
+    n_files: null
+    listing_complete: false
+  sample: null
+  arrays: []
+  notes: 'Not inspectable: every isg.nist.gov/deepzoomweb/fileBrowsing/3D/... folder (Raw_tiff, Segmented_fits_*,
+    Attributes_csv_*) returns a login page when fetched, so no file names, counts, headers or samples. The NIST
+    PDR record (data.nist.gov rmm API) lists only access pages (zstackDownload, the 3D viewer), no files. Paper
+    (PMC4888372): each z-frame a ~1 MB 1024x1024 TIFF (246x246 um), 128,460 frames, 135 GB for the raw TIFFs; size_bytes
+    is that paper figure and excludes FITS, segmentations and meshes. No direct download: no file API, folder browser
+    behind login (the page suggests wget -r on the folders, which also returned the login page here); download_url
+    stays the access page. Voxel size 240x240x710 nm already in the record from the paper Methods (confirmed). Segmentation
+    masks are FITS.gz, which TensorSwitch/schema formats do not list.'
