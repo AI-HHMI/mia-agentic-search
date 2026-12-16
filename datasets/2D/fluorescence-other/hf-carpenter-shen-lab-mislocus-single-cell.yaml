@@ -1,0 +1,138 @@
+schema_version: '1.2'
+id: hf-carpenter-shen-lab-mislocus-single-cell
+title: 'MisLocus: A Single-Cell Imaging Benchmark for Protein Mislocalization'
+short_name: MisLocus variant mislocalization (fluorescence)
+description: 'Benchmark of 3,332,309 QC-passed single-cell crops (128x128 px, four channels: DNA, GFP-tagged protein, AGP,
+  Mito; uint16) of U2OS cells expressing 250 reference proteins and 1,291 missense variants, cut from six batches of the public
+  VarChAMP Cell Painting Gallery collection (cpg0020-varchamp). Includes allele annotations (ClinVar and sequence-predictor
+  scores), expert and blinded majority visual mislocalization labels for subsets of variants, a held-out-gene split, precomputed
+  features for 42 representation settings and released scores.'
+landing_url: https://huggingface.co/datasets/carpenter-shen-lab/MisLocus
+doi: null
+repository: HuggingFace
+accession: null
+authors:
+- carpenter-shen-lab
+publications: []
+date_published: null
+imaging:
+  modality:
+  - fluorescence-other
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 4
+  organism:
+  - Homo sapiens
+  sample: U2OS cells expressing GFP-tagged reference and missense-variant proteins (VarChAMP, six imaging batches, four replicate
+    plates)
+  labels_stains:
+  - DNA
+  - GFP
+  - AGP
+  - Mito
+data:
+  formats:
+  - other
+  size_bytes: 791694224433
+  n_items: 3332309
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - classification
+  coverage: partial
+  format: 'Variant-level labels in CSV/parquet: expert labels (64 variants, 9 mislocalized) and blinded majority labels (162
+    held-out-gene variants), plus allele annotations; reference-vs-variant pairing for 1,055 pairs'
+  source: mixed
+ml:
+  tasks:
+  - classification
+  splits_provided: true
+  benchmark: MisLocus
+  baseline_code_url: https://github.com/carpenter-shen-lab/mislocus-paper
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-16T11:30:19Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/carpenter-shen-lab/MisLocus
+  - https://huggingface.co/api/datasets/carpenter-shen-lab/MisLocus?blobs=true
+  - https://huggingface.co/datasets/carpenter-shen-lab/MisLocus/raw/main/README.md
+  confidence: 0.7
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-16T14:20:00Z'
+notes: 'Derived benchmark of the VarChAMP images (cpg0020-varchamp, Cell Painting Gallery, CC BY 4.0). Repo (791.7 GB per
+  HF API: single_cell_crops 271 GB of tar.gz shards, features 518 GB, plus sample/ 1.2 GB) holds raw crops with per-allele
+  metadata.parquet; crops are NumPy .npy inside tar.gz (hence formats: other). Labels are weak and partial: the visual labels
+  cover only a subset of variants (64 expert, 162 blinded) and the other variants rely on allele annotations; the main benchmark
+  target is variant-vs-reference comparison, not per-cell labels. Pixel size, objective and microscope are not stated on the
+  card. No paper is listed on the card. Fine-tuned model weights are not distributed. The Lacoste et al. (2024) Table S1 is
+  not redistributed and must be fetched with the provided script. enricher: sampled one sample/ shard; crops are per-allele
+  {agp,dna,gfp,mito}.npy (N,128,128) uint16.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "single_cell_crops/<batch>/shard-NN.tar.gz   44 shards over 6 batches, 271.3 GB (gzip tar)\n  <allele>/{agp,dna,gfp,mito}.npy\
+      \             (n_cells,128,128) uint16, one file per channel\n  <allele>/metadata.parquet                   per-cell\
+      \ metadata\nsample/<batch 13|14>/<allele>.tar.gz          16 tar.gz, 1.24 GB (same layout), sample/*.parquet\nmanifest/\
+      \   alleles, wells, cohorts, per-batch cell catalogs (.parquet), heldout_genes.json\nlabels/     blinded_majority.csv,\
+      \ paper_alleles.csv, variant_annotations.parquet, expert/ (scripts)\nfeatures/<42 settings>/<batch>.parquet        per-cell\
+      \ embeddings, ~518 GB\nintensity/, hpa/, models/<setting>/ (split JSONs, logs), results/ (scores, reports)\nscripts/make_crops.py,\
+      \ PROVENANCE.tsv, LICENSE, README.md"
+    n_files: 6665
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/carpenter-shen-lab/MisLocus/resolve/main/sample/2025_01_27_Batch_13/F9_Ile316Thr.tar.gz
+    size_bytes: 17933382
+    description: 'smallest sample shard: allele F9_Ile316Thr, 243 cells x 4 channel .npy (128x128 uint16) + metadata.parquet'
+  arrays:
+  - role: raw
+    path_pattern: single_cell_crops/*/shard-*.tar.gz
+    format: other
+    axes: null
+    shape:
+    - 243
+    - 128
+    - 128
+    shape_varies: true
+    dtype: uint16
+    compression: other
+    value_range:
+    - 83
+    - 65535
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: NumPy .npy per allele and channel (agp, dna, gfp, mito) inside gzip tar shards; the four channel files
+      of an allele share the first (cell) axis. First axis = cells of that allele (243 in the sample); the docs do not name
+      the axes. Cells pair with metadata.parquet rows.
+  - role: label
+    path_pattern: labels/blinded_majority.csv
+    format: csv
+    axes: null
+    shape: null
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: unknown
+    encoding: other
+    classes: null
+    alignment: unknown
+    alignment_notes: variant-level table (majority-of-three blinded mislocalization calls on 162 held-out-gene variants),
+      joined to crops by allele name; no per-cell labels.
+  notes: 'Listing: Hugging Face API, 6,665 files, 791,694,224,433 B, complete. Downloaded sample/2025_01_27_Batch_13/F9_Ile316Thr.tar.gz
+    (17,933,382 B) and read it in memory (np.load allow_pickle=False): agp/dna/gfp/mito.npy each (243,128,128) uint16; ranges
+    agp 83-27629, dna 89-16531, gfp 84-65535 (0.09% saturated), mito 186-53627 (one sample). metadata.parquet not read (no
+    parquet reader installed). scripts/make_crops.py read as text, not run: confirms <batch>/<allele>/{dna,gfp,agp,mito}.npy.
+    Voxel size not found; checked: card, make_crops.py, mislocus-paper cell_crops.py and README, upstream cpg0020-varchamp
+    TIFF header (1080x1080 uint16 LZW, no calibration), first 400 KB of the Phenix Index.idx.xml. Whether crops were resampled
+    is also not stated. Not convertible by TensorSwitch: .npy in tar.gz, 2D, labels are a variant-level table.'
