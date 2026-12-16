@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: hf-deepnuc-edgenuclei-unified-nuclei-segmentation
 title: EdgeNuclei, a unified supervised image dataset for nuclei segmentation
 short_name: Unified nuclei segmentation (H&E, fluorescence)
-description: A single zip of 9,147 image/label pairs for nuclei segmentation that merges 13 sub-collections
-  (CPM15, CPM17, CoNIC, CoNSeP, DynamicNuclearNet, a Fluorescence set, GlandSeg, a Histology set, Kumar, MoNuSeg2018,
-  TNBC, Thyroid, Zebrafish), each with PNG images, per-image label arrays and a seeded train/test split file.
+description: A single zip of 9,147 image/label pairs for nuclei segmentation that merges 13 sub-collections (CPM15, CPM17,
+  CoNIC, CoNSeP, DynamicNuclearNet, a Fluorescence set, GlandSeg, a Histology set, Kumar, MoNuSeg2018, TNBC, Thyroid, Zebrafish),
+  each with PNG images, per-image label arrays and a seeded train/test split file.
 landing_url: https://huggingface.co/datasets/DeepNuc/EdgeNuclei
 doi: null
 repository: HuggingFace
@@ -35,7 +35,8 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: 'Per image: label PNG and label .npy array in label/; info.json per sub-collection with image and nucleus counts; split_seed-42_test_size-0.1.json'
+  format: 'Per image: label/<name>.npy (uint16 instance-ID array, the label) and label/<name>.png (8-bit rescaled preview
+    of the IDs); info.json (image and nucleus counts) and split_seed-42_test_size-0.1.json per sub-collection'
   source: unknown
 ml:
   tasks:
@@ -58,11 +59,75 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-16T05:20:00Z'
-notes: 'Card is one line (no paper or per-source details); CC-BY-4.0 is card metadata only, and the merged sources
-  (e.g. DynamicNuclearNet is non-commercial per DeepCell; CoNIC, MoNuSeg, TNBC, Kumar, CPM, CoNSeP) carry their own
-  terms. Zip listed with peek_archive: per-folder image counts CPM15 15, CPM17 32, CoNIC 4981, CoNSeP 41,
-  DynamicNuclearNet 709, Fluorescence 524, GlandSeg 165, Histology 462, Kumar 30, MoNuSeg2018 37, TNBC 50, Thyroid
-  487, Zebrafish 1614 (sum 9147). Organism, magnification and pixel size are not stated; sources of the Fluorescence,
-  Histology, Thyroid and Zebrafish folders are unnamed, so organism and voxel size stay empty. Re-bundles datasets
-  that may exist as separate records.'
+  last_checked: '2026-12-16T05:35:00Z'
+notes: 'Card is one line (no paper or per-source details); CC-BY-4.0 is card metadata only, and the merged sources (e.g. DynamicNuclearNet
+  is non-commercial per DeepCell; CoNIC, MoNuSeg, TNBC, Kumar, CPM, CoNSeP) carry their own terms. Zip listed with peek_archive:
+  per-folder image counts CPM15 15, CPM17 32, CoNIC 4981, CoNSeP 41, DynamicNuclearNet 709, Fluorescence 524, GlandSeg 165,
+  Histology 462, Kumar 30, MoNuSeg2018 37, TNBC 50, Thyroid 487, Zebrafish 1614 (sum 9147). Organism, magnification and pixel
+  size are not stated; sources of the Fluorescence, Histology, Thyroid and Zebrafish folders are unnamed, so organism and
+  voxel size stay empty. Re-bundles datasets that may exist as separate records.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "EdgeNuclei/                                     3 files, 1,008,677,874 B\n  README.md  .gitattributes\n  nuc.zip\
+      \                                        27,485 members\n    ALL_Multi/<collection>/                      13 collections\n\
+      \      info.json, split_seed-42_test_size-0.1.json\n      data/<name>.png      images, 256x256 (RGB H&E or grey fluorescence)\n\
+      \      label/<name>.npy     uint16 instance IDs\n      label/<name>.png     8-bit preview of the IDs\n    collections\
+      \ (images): CPM15 15, CPM17 32, CoNIC 4981, CoNSeP 41,\n      DynamicNuclearNet 709, Fluorescence 524, GlandSeg 165,\
+      \ Histology 462,\n      Kumar 30, MoNuSeg2018 37, TNBC 50, Thyroid 487, Zebrafish 1614\n    (+ .ipynb_checkpoints/ leftovers\
+      \ in a few folders)"
+    n_files: 27487
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/DeepNuc/EdgeNuclei/resolve/main/nuc.zip::ALL_Multi/CoNIC/data/image_0001.png
+    - https://huggingface.co/datasets/DeepNuc/EdgeNuclei/resolve/main/nuc.zip::ALL_Multi/CoNIC/label/image_0001.npy
+    size_bytes: 285946
+    description: 'CoNIC image_0001: 256x256 RGB H&E tile and its uint16 instance-ID label (145 nuclei)'
+  arrays:
+  - role: raw
+    path_pattern: ALL_Multi/*/data/*.png
+    format: png
+    axes: null
+    shape:
+    - 256
+    - 256
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 17
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'H&E collections are RGB (yxs, 256x256x3: CoNIC, MoNuSeg2018); fluorescence collections are grey (yx,
+      256x256: DynamicNuclearNet), so axes differ per collection. value_range from one CoNIC tile.'
+  - role: label
+    path_pattern: ALL_Multi/*/label/*.npy
+    format: other
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 145
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'NumPy .npy (format other). Pairing rule: label/<name>.npy for data/<name>.png in the same collection
+      (also listed in the split json). 0 = background; CoNIC sample IDs 1-145 (146 unique values), DynamicNuclearNet sample
+      34 IDs. label/<name>.png holds the same IDs rescaled to 8 bit (same unique count, values 111-255), a preview, not the
+      label.'
+  notes: 'Listed the HF repo with --expand-zips: 3 files, 1,008,677,874 B (nuc.zip 1,008,675,482 B, 27,485 members), complete.
+    Probed CoNIC and MoNuSeg images (256x256x3 uint8), DynamicNuclearNet image (256x256 uint8 grey), CoNIC label PNG (256x256
+    uint8); probe.py does not read .npy. Sampled 6 members (197 KB, own script: np.load(allow_pickle=False) via peek_archive.read_member):
+    npy labels uint16 instance IDs (CoNIC 145, DNN 34), PNG labels are rescaled copies. CoNIC info.json: 4981 images, 569,861
+    nuclei; split 4483/498. Download: nuc.zip and both sample members pass --download-check (huggingface.co allowed). Voxel
+    size not found; checked: PNG headers, HF card (one line), info.json; sources are mixed and undocumented. Organism not
+    stated (file names hint TCGA tissue and HeLa-S3 cells, a Zebrafish folder), left empty.'
