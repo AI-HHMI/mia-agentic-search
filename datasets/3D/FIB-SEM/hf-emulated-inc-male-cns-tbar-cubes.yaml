@@ -2,11 +2,10 @@ schema_version: '1.2'
 id: hf-emulated-inc-male-cns-tbar-cubes
 title: Male CNS synapse ground truth cubes (brain, with unannotated nerve cord)
 short_name: Fly male CNS T-bar cubes (FIB-SEM)
-description: >-
-  FIB-SEM training cubes cut from the Janelia male Drosophila central nervous system (male CNS) connectome v1.0
-  (em-clahe-jpeg volume, 8 nm isotropic, uint8 .npy, axes z,y,x). One cube per annotated box of the brain, with a
-  CSV listing every presynaptic T-bar an annotator marked in each cube (voxel indices), plus unannotated
-  ventral-nerve-cord cubes. Repackaged on Hugging Face by Emulated-Inc.
+description: FIB-SEM training cubes cut from the Janelia male Drosophila central nervous system (male CNS) connectome v1.0
+  (em-clahe-jpeg volume, 8 nm isotropic, uint8 .npy, axes z,y,x). One cube per annotated box of the brain, with a CSV listing
+  every presynaptic T-bar an annotator marked in each cube (voxel indices), plus unannotated ventral-nerve-cord cubes. Repackaged
+  on Hugging Face by Emulated-Inc.
 landing_url: https://huggingface.co/datasets/Emulated-Inc/sci-fly-synapse-detection-new-region
 doi: null
 repository: HuggingFace
@@ -31,8 +30,8 @@ imaging:
 data:
   formats:
   - other
-  size_bytes: 4847237120
-  n_items: null
+  size_bytes: 4847240829
+  n_items: 148
   access: open
   download_url: https://huggingface.co/datasets/Emulated-Inc/sci-fly-synapse-detection-new-region/resolve/main/train.tar
   download_method: http
@@ -42,7 +41,7 @@ annotations:
   - synapse
   - points
   coverage: dense
-  format: 'CSV of presynaptic T-bar coordinates (columns cube, z, y, x as voxel indices into each cube array)'
+  format: CSV of presynaptic T-bar coordinates (columns cube, z, y, x as voxel indices into each cube array)
   source: manual
 ml:
   tasks:
@@ -60,17 +59,91 @@ provenance:
   - https://huggingface.co/datasets/Emulated-Inc/sci-fly-synapse-detection-new-region
   - https://huggingface.co/api/datasets/Emulated-Inc/sci-fly-synapse-detection-new-region?blobs=true
   - https://huggingface.co/datasets/Emulated-Inc/sci-fly-synapse-detection-new-region/raw/main/README.md
-  confidence: 0.75
+  confidence: 0.8
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-16T11:30:19Z'
-notes: >-
-  Differs from the catalogued janelia-male-cns-v1 record: that one is the whole connectome (N5/precomputed, far
-  too large to download); this is a small training-ready subset (single 4.85 GB train.tar of .npy cubes with a
-  T-bar CSV) cut from its synapse ground truth, with box positions anonymised. Number of cubes and annotated
-  T-bar count are not stated on the card; the tar is not listable remotely, so the contents come from the
-  README only. Array files are NumPy .npy (hence formats: other). Card says the data are CC BY 4.0 per the
-  Male CNS download page; no paper is listed on the card. Only presynaptic T-bars are annotated (no
-  postsynaptic partners). Ventral nerve cord cubes are unannotated and could serve self-supervised use.
+  annotations_verified: true
+  last_checked: '2026-12-16T13:20:00Z'
+notes: 'Differs from the catalogued janelia-male-cns-v1 record: that one is the whole connectome; this is a small training-ready
+  subset (one 4.85 GB train.tar of .npy cubes with a T-bar CSV) cut from its synapse ground truth, box positions anonymised.
+  Array files are NumPy .npy (hence formats: other). Card says CC BY 4.0 per the Male CNS download page; no paper on the card.
+  Only presynaptic T-bars are annotated (no postsynaptic partners). Ventral nerve cord cubes are unannotated. enricher: tar
+  walked by range requests: 118 brain cubes + tbars.csv (2,857 T-bars in 109 cubes; 9 cubes list none) + 30 unlabelled VNC
+  cubes; n_items 148 (was null), size from complete listing, annotations_verified true (was false).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "train.tar (4,847,237,120 B, uncompressed tar, 150 members)\n  data/train/<8-hex>.npy     118 brain cubes, uint8\
+      \ zyx (mostly 300^3 or 400^3)\n  data/train/tbars.csv       57,050 B: cube,z,y,x  (2,857 rows, 109 cubes)\n  data/unlabelled/<8-hex>.npy\
+      \  30 ventral nerve cord cubes, uint8 zyx\nREADME.md (1,205 B)\n.gitattributes (2,504 B)"
+    n_files: 3
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/Emulated-Inc/sci-fly-synapse-detection-new-region/resolve/main/train.tar
+    size_bytes: 4847237120
+    description: 'the whole train.tar (only direct file; tar members cannot be addressed as <url>::<member>, which needs a
+      zip). Smallest unit inside: data/train/0106e31a.npy (27,000,128 B, 300^3 uint8) + its 21 rows in data/train/tbars.csv'
+  arrays:
+  - role: raw
+    path_pattern: train.tar/data/train/*.npy
+    format: other
+    axes: zyx
+    shape:
+    - 300
+    - 300
+    - 300
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: contrast-stretched
+    alignment: not-applicable
+    alignment_notes: 'NumPy .npy (C order) cubes of the male CNS em-clahe-jpeg volume (CLAHE contrast-enhanced per the card),
+      8 nm isotropic. Shapes: 123 of 148 cubes 300^3, 23 are 400^3, 3 trimmed on one face (300x169x198, 266x300x300, 300x300x223).'
+  - role: label
+    path_pattern: train.tar/data/train/tbars.csv
+    format: csv
+    axes: null
+    shape:
+    - 2857
+    - 4
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: unknown
+    encoding: points-table
+    classes:
+    - id: null
+      name: presynaptic T-bar
+    alignment: same-grid
+    alignment_notes: 'columns cube,z,y,x: cube = .npy file stem, z/y/x = voxel indices into that cube (in sample cube 0106e31a
+      all 21 points lie inside 300^3). One CSV for all cubes.'
+  - role: raw
+    path_pattern: train.tar/data/unlabelled/*.npy
+    format: other
+    axes: zyx
+    shape:
+    - 300
+    - 300
+    - 300
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range: null
+    normalization: contrast-stretched
+    alignment: not-applicable
+    alignment_notes: 30 unannotated ventral nerve cord cubes, same format; for self-supervised use.
+  notes: 'Listing: Hugging Face API, 3 files, 4,847,240,829 B, complete. train.tar is an uncompressed tar and not listable
+    by the tools, so I walked its 150 member headers with range requests (154,624 B read): 119 entries in data/train (118
+    .npy + tbars.csv), 30 in data/unlabelled. npy headers: all |u1, C order. Sampled data/train/0106e31a.npy (27,000,128 B,
+    read as a byte range of the tar, allow_pickle=False): 300^3 uint8, 0-255, mean 126.8, std 73.0, 1.1% at 0 and 0.9% at
+    255 (value range from one sample). normalization contrast-stretched because the card names the em-clahe-jpeg (CLAHE) volume.
+    tbars.csv fetched whole (57,050 B): 2,857 T-bars over 109 of the 118 cubes. Not convertible by TensorSwitch as-is: it
+    has no .npy reader and cannot extract tar members (only zip::member), so the whole 4.85 GB tar is the smallest direct
+    download.'
