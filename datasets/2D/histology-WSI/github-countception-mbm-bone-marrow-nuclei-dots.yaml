@@ -1,0 +1,139 @@
+schema_version: '1.2'
+id: github-countception-mbm-bone-marrow-nuclei-dots
+title: Modified Bone Marrow (MBM) H&E nuclei dot annotations from the Count-ception repository
+short_name: Bone marrow H&E nuclei dot counts (MBM)
+description: 44 H&E bone marrow image crops (600x600 px, cropped from 11 original 1200x1200 images derived from the BM dataset
+  of Kainz et al. 2015) from healthy individuals, each with a matching PNG of dot annotations marking cell nuclei (average
+  about 126 cells per crop). Released in the Count-ception repository for cell counting.
+landing_url: https://github.com/ieee8023/countception
+doi: null
+repository: GitHub
+accession: null
+authors:
+- Joseph Paul Cohen
+- Genevieve Boucher
+- Craig A. Glastonbury
+- Henry Z. Lo
+- Yoshua Bengio
+publications:
+- title: 'Count-ception: Counting by Fully Convolutional Redundant Counting'
+  doi: 10.48550/arXiv.1703.08710
+  url: https://arxiv.org/abs/1703.08710
+date_published: null
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: Bone marrow tissue sections from healthy individuals, H&E-like stain (nuclei blue, other structures pink and red)
+  labels_stains:
+  - H&E
+data:
+  formats:
+  - png
+  size_bytes: 27458681
+  n_items: 44
+  access: open
+  download_url: https://raw.githubusercontent.com/ieee8023/countception/master/MBM_data.zip
+  download_method: http
+annotations:
+  present: true
+  types:
+  - points
+  - counts
+  coverage: dense
+  format: 'One 1-bit PNG dot mask per image (600x600, one True pixel per nucleus): MBM_data/BM_GRAZ_HE_<id>_<n>_dots_<k>.png
+    beside BM_GRAZ_HE_<id>_<n>_<k>.png'
+  source: manual
+ml:
+  tasks:
+  - detection
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/ieee8023/countception
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-16T03:14:47Z'
+  evidence_urls:
+  - https://github.com/ieee8023/countception
+  - https://raw.githubusercontent.com/ieee8023/countception/master/MBM_data.zip
+  - https://arxiv.org/abs/1703.08710
+  - https://arxiv.org/html/1703.08710v2
+  - https://raw.githubusercontent.com/ieee8023/countception/master/README.md
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: true
+  last_checked: '2026-12-16T05:15:00Z'
+notes: 'Zip listed with peek_archive: 88 PNGs (44 images + 44 dot-annotation files), 27.5 MB. No license on the repository
+  page or in the paper (only "data will be made available online"). Pixel size and magnification are not stated on the repo
+  page or in the paper (arXiv HTML read). Based on the BM dataset of Kainz et al. 2015 (not fetched), with the ground truth
+  updated after visual inspection with domain experts to add missed nuclei, per the Count-ception paper. The same repository
+  also ships a 200-ROI adipocyte (GTEx) set, not covered here. enricher: roggirg/count-ception_mbm (linked from the README)
+  is an MIT-licensed PyTorch reimplementation; its license covers that code, not the data.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "MBM_data.zip                          27.5 MB, 88 files\n  MBM_data/\n    BM_GRAZ_HE_<id>_<n>_<k>.png       44\
+      \ RGB crops, 600x600 uint8 (11 originals x 4 crops, k = 000-003)\n    BM_GRAZ_HE_<id>_<n>_dots_<k>.png  44 dot masks,\
+      \ 600x600 1-bit"
+    n_files: 88
+    listing_complete: true
+  sample:
+    urls:
+    - https://raw.githubusercontent.com/ieee8023/countception/master/MBM_data.zip::MBM_data/BM_GRAZ_HE_0001_01_000.png
+    - https://raw.githubusercontent.com/ieee8023/countception/master/MBM_data.zip::MBM_data/BM_GRAZ_HE_0001_01_dots_000.png
+    size_bytes: 649985
+    description: crop BM_GRAZ_HE_0001_01_000 (600x600 RGB) and its dot mask (167 nuclei)
+  arrays:
+  - role: raw
+    path_pattern: MBM_data/BM_GRAZ_HE_*_[0-9][0-9][0-9].png
+    format: png
+    axes: yxs
+    shape:
+    - 600
+    - 600
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 10
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB H&E crop (photometric RGB, channels differ). value_range from one sample.
+  - role: label
+    path_pattern: MBM_data/BM_GRAZ_HE_*_dots_*.png
+    format: png
+    axes: yx
+    shape:
+    - 600
+    - 600
+    shape_varies: false
+    dtype: bool
+    compression: deflate
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    classes:
+    - id: 1
+      name: nucleus (dot)
+    alignment: same-grid
+    alignment_notes: 'pairing rule: BM_GRAZ_HE_<id>_<n>_dots_<k>.png labels BM_GRAZ_HE_<id>_<n>_<k>.png; same 600x600 grid;
+      one True pixel per nucleus centre (167 and 180 dots in two samples).'
+  notes: 'Listed MBM_data.zip (listing.py, range requests): 88 PNG, 27,458,681 B, complete. Probed one image (600x600x3 uint8
+    RGB) and one dot mask (600x600 bool). Sampled image 0001_01_000 + its mask and one more mask (650 KB; own script with
+    peek_archive.read_member, because sample.py crashes on bool PNGs in np.percentile): image [10,255] mean 168.5, masks 167
+    / 180 dots. download_url and both sample members pass probe --download-check (raw.githubusercontent.com allowed, ranges
+    OK). Voxel size not found; checked: PNG headers (no calibration in probe output), repo README, Count-ception paper (harvest), roggirg README;
+    the upstream Kainz et al. 2015 paper was not found in Europe PMC.'
