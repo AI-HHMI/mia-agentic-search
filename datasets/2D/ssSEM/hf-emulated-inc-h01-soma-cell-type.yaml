@@ -2,11 +2,10 @@ schema_version: '1.2'
 id: hf-emulated-inc-h01-soma-cell-type
 title: H01 cell bodies, three orthogonal EM planes per cell
 short_name: H01 human cortex soma cell types (EM)
-description: >-
-  Cell-body crops from the H01 human temporal cortex volume (multibeam serial-section SEM, 32 x 32 x 33 nm).
-  For each cell, three 512x512 8-bit PNG planes (xy, xz, yz) through the cell-body centroid, labelled with one of five
-  cell types (excitatory, interneuron, astrocyte, oligodendrocyte, microglia_opc) from the H01 authors' census tags
-  on the c3 segmentation. Repackaged on Hugging Face by Emulated-Inc as 12 train tar shards.
+description: Cell-body crops from the H01 human temporal cortex volume (multibeam serial-section SEM, 32 x 32 x 33 nm). For
+  each cell, three 512x512 8-bit PNG planes (xy, xz, yz) through the cell-body centroid, labelled with one of five cell types
+  (excitatory, interneuron, astrocyte, oligodendrocyte, microglia_opc) from the H01 authors' census tags on the c3 segmentation.
+  Repackaged on Hugging Face by Emulated-Inc as 12 train tar shards.
 landing_url: https://huggingface.co/datasets/Emulated-Inc/sci-h01-soma-cell-type
 doi: null
 repository: HuggingFace
@@ -34,8 +33,8 @@ imaging:
 data:
   formats:
   - png
-  size_bytes: 23727390720
-  n_items: null
+  size_bytes: 23727394498
+  n_items: 34716
   access: open
   download_url: null
   download_method: http
@@ -64,17 +63,57 @@ provenance:
   - https://huggingface.co/datasets/Emulated-Inc/sci-h01-soma-cell-type/raw/main/README.md
   - https://api.biorxiv.org/details/biorxiv/10.1101/2021.05.29.446289
   - https://www.biorxiv.org/content/biorxiv/early/2021/11/25/2021.05.29.446289.source.xml
-  confidence: 0.7
+  - https://huggingface.co/api/datasets/Emulated-Inc/sci-h01-soma-cell-type/commits/main
+  confidence: 0.5
 verification:
   url_ok: true
   license_found: true
   annotations_verified: false
-  last_checked: '2026-12-16T11:30:19Z'
-notes: >-
-  Derived dataset: cuts from the H01 release (whole-volume record h01-human-temporal-cortex-msem is in the catalog;
-  this one is a small ready-to-train cell-type classification set). Card gives 12 train-NN.tar shards (23.7 GB),
-  each with train/<cell_id>_{xy,xz,yz}.png; the number of cells and per-class counts are not stated, and how the
-  label is stored (not stated; the shards are not listable remotely) was not verified, so annotations_verified is false. Labels come from the
-  authors' census tags (the paper says all cell bodies were identified manually, census 49,080 neurons and glia);
-  the card does not say the crops cover every cell. Voxel size is the source scale stated on the card. Source
-  data CC BY 4.0 per the card. Pixel values outside the volume are 0.
+  last_checked: '2026-12-16T13:30:00Z'
+notes: 'Derived from the H01 release (whole volume is catalogued as h01-human-temporal-cortex-msem). 12 train-NN.tar shards
+  (23.7 GB) of train/<cell_id>_{xy,xz,yz}.png. Card: labels from the authors'' census tags on c3, five classes; source CC
+  BY 4.0. enricher: LABELS NOT FOUND IN THE FILES. The shards hold only PNGs, sorted by cell id from c000269 (head of train-00)
+  to cfffd50 (tail of train-11); the heads and tails of train-00/05/11 show no label file or per-sample class member, the
+  PNGs carry no text chunks, and the card does not say where the class is stored. Usability for classification is unconfirmed,
+  so confidence dropped to 0.5 (was 0.7). n_items 34,716 cells from the HF commit title (was null); size from the complete
+  listing.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "train-00.tar ... train-10.tar  ~2.006 GB each, uncompressed tar\ntrain-11.tar                   1,656,555,520 B\n\
+      \  train/<7-hex cell id>_xy.png   512x512 uint8 grey\n  train/<7-hex cell id>_xz.png\n  train/<7-hex cell id>_yz.png\
+      \   (~180-235 KB each; members sorted by cell id across shards)\nREADME.md (1,274 B)\n.gitattributes (2,504 B)"
+    n_files: 14
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/Emulated-Inc/sci-h01-soma-cell-type/resolve/main/train-11.tar
+    size_bytes: 1656555520
+    description: 'smallest shard (only direct files are whole tars; members cannot be addressed as <url>::<member>). Smallest
+      unit inside: one cell = 3 PNGs (~0.7 MB)'
+  arrays:
+  - role: raw
+    path_pattern: train-*.tar/train/*_{xy,xz,yz}.png
+    format: png
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint8
+    compression: other
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: three orthogonal planes per cell through the cell-body centroid, paired by the cell id prefix; xy pixels
+      are 32x32 nm, xz/yz planes 32x33 nm. Pixels outside the imaged volume are 0 (card).
+  notes: 'Listing: Hugging Face API, 14 files, 23,727,394,498 B, complete. The tars are uncompressed and not listable by the
+    tools; I read member headers by range requests (last 2 MB of train-11, last 1 MB of train-00, first header of train-00/05/11).
+    Sampled train-11 member train/cfffaf0_xy.png (234,155 B, byte range): 512x512 uint8, 0-255, mean 126.3, 0.1% zeros; only
+    IHDR/IDAT/IEND chunks, no text metadata (value range from one sample; compression = PNG deflate). No label array: no class
+    file or per-sample label member was found in the shards, and the card does not say how the five-class label is stored,
+    so no label array is described. Not convertible by TensorSwitch as-is: it cannot extract tar members, and there is no
+    label array.'
