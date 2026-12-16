@@ -1,12 +1,11 @@
 schema_version: '1.2'
 id: nist-t4-1503229-rpe-qbam-zo1-manual-segmentation
-title: Live iPSC-derived retinal pigment epithelium (RPE) quantitative bright-field absorbance and ZO-1
-  fluorescence images with manual cell segmentation
+title: Live iPSC-derived retinal pigment epithelium (RPE) quantitative bright-field absorbance and ZO-1 fluorescence
+  images with manual cell segmentation
 short_name: iPSC-RPE absorbance/ZO-1 images, manual masks
-description: Quantitative bright-field absorbance microscopy (QBAM) images and registered ZO-1 fluorescence
-  images of live iPSC-derived RPE monolayers, with manual segmentations of cell borders for 1,032 images,
-  plus larger healthy, AMD and OCA donor image collections and neural-network training and test data
-  for RPE cell segmentation.
+description: Quantitative bright-field absorbance microscopy (QBAM) images and registered ZO-1 fluorescence images
+  of live iPSC-derived RPE monolayers, with manual segmentations of cell borders for 1,032 images, plus larger healthy,
+  AMD and OCA donor image collections and neural-network training and test data for RPE cell segmentation.
 landing_url: https://isg.nist.gov/deepzoomweb/data/RPEimplants
 doi: 10.18434/T4/1503229
 repository: other
@@ -26,14 +25,15 @@ imaging:
   channels: null
   organism:
   - Homo sapiens
-  sample: Live iPSC-derived RPE monolayers from healthy donors and AMD and OCA patients (absorbance with
-    broadband or narrowband color filters; ZO-1 fluorescence for cell borders)
+  sample: Live iPSC-derived RPE monolayers from healthy donors and AMD and OCA patients (absorbance with broadband
+    or narrowband color filters; ZO-1 fluorescence for cell borders)
   labels_stains:
   - ZO-1
 data:
   formats:
-  - other
-  size_bytes: null
+  - ome-tiff
+  - tiff
+  size_bytes: 566971562868
   n_items: 1032
   access: open
   download_url: null
@@ -43,8 +43,8 @@ annotations:
   types:
   - semantic-segmentation
   coverage: dense
-  format: Manually segmented cell-border images in segmentation_mask.zip (13.5 MB); the networks DNN-S
-    were trained on hand-labelled borders registered to ZO-1 fluorescence
+  format: Binary cell-border masks (uint8 0/255 OME-TIFF, 256x256), segmentation_mask.zip, same file names as the
+    ZO-1 tiles; NN_Data on Google Drive holds further train/test partitions
   source: manual
 ml:
   tasks:
@@ -66,13 +66,85 @@ provenance:
 verification:
   url_ok: true
   license_found: false
-  annotations_verified: false
-  last_checked: '2026-12-16T16:45:00Z'
-notes: 'Files not listed: absorbance-dataset.zip (61.7 MB), fluorescentZ01.zip (106.4 MB) and segmentation_mask.zip
-  (13.5 MB; sizes from HTTP headers) do not support range requests, and the Google Drive folders (Healthy1
-  232 GB, Healthy2 291 GB, AMD 3.97 GB, OCA 35.7 GB, NN_Data 4.12 GB with train/test partitions) are
-  not inspectable, so formats are other and 2D is inferred from the page and paper. The page says manual
-  segmentation for 1032 images; the paper says DNN-S was trained on hand-labelled borders registered
-  to ZO-1. No license on the page (NIST footer only). Pixel size and microscope not stated (paper Supplemental
-  Methods not read). A second paper is listed on the page (Padi et al. 2019, doi 10.1016/j.imu.2019.100270).
-  download_url null: data spans three zips and Drive folders. Needs enricher inspection.'
+  annotations_verified: true
+  last_checked: '2026-12-16T17:05:00Z'
+notes: 'Three zips on isg.nist.gov (no range requests) were downloaded and inspected by the enricher: absorbance-dataset.zip,
+  fluorescentZ01.zip and segmentation_mask.zip hold 1,032 256x256 tiles each. Google Drive folders (Healthy1 232
+  GB, Healthy2 291 GB, AMD 3.97 GB, OCA 35.7 GB, NN_Data 4.12 GB with train/test partitions) are not inspectable.
+  The page says manual segmentation for 1032 images; the paper says DNN-S was trained on hand-labelled borders registered
+  to ZO-1. No license on the page (NIST footer only). Pixel size not stated (main texts of PMC6994191 and Padi et
+  al. 2020 PMC7450761 read; OME PhysicalSize 352.78 um is a 72-dpi default). enricher: formats ome-tiff/tiff from
+  headers (was other); size_bytes = 3 zips exact + Drive sizes as stated on the page (was null); masks seen.'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "isg.nist.gov/deepzoomweb/dissemination/rpecells/\n  absorbance-dataset.zip (61,712,283 B)  images/<date>-<well>_Blue_stitched-0_n<k>_r<row>_c<col>.ome.tif\
+      \  1,032\n  fluorescentZ01.zip (106,386,311 B)     images/<date>-<well>_Med_c1_ORG_n<k>_r<row>_c<col>.ome.tif\
+      \    1,032\n  segmentation_mask.zip (13,464,274 B)   images/ (same names as fluorescentZ01)              \
+      \          1,032\nGoogle Drive (not listable): Healthy1_Data 232 GB, Healthy2_Data 291 GB, AMD_Data 3.97 GB,\
+      \ OCA_Data 35.7 GB, NN_Data 4.12 GB"
+    n_files: null
+    listing_complete: false
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: absorbance-dataset.zip::images/*_stitched-*.ome.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: QBAM absorbance tile (Blue filter), named .ome.tif but carries no OME-XML. Absorbance = -log10
+      of the flat-field corrected intensity (Padi et al.); the uint8 scaling is not documented.
+  - role: raw
+    path_pattern: fluorescentZ01.zip::images/*.ome.tif
+    format: ome-tiff
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint16
+    compression: lzw
+    value_range:
+    - 0
+    - 949
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: ZO-1 fluorescence tile. OME PhysicalSizeX/Y 352.78 um = 1/72 inch, a default, not used.
+  - role: label
+    path_pattern: segmentation_mask.zip::images/*.ome.tif
+    format: ome-tiff
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint8
+    compression: lzw
+    value_range:
+    - 0
+    - 255
+    encoding: binary
+    alignment: same-grid
+    alignment_notes: 'Pairing: identical file name to the fluorescentZ01 tile (same grid). Absorbance tiles share
+      the n<k> index but have r/c offsets a few px different (e.g. n100_r2196_c1007 vs n100_r2201_c1001); the page
+      says the ZO-1 images were registered to QBAM, the exact offset is not documented. Sample: 0 = cell borders/background,
+      255 = 68% of pixels.'
+  notes: 'Zips have no HTTP range support (Range requests answered 200 with the full file), so listing.py and zip
+    members cannot be used; the three zips (181.6 MB) were downloaded to a temp dir, listed and read with tifffile
+    (one tile per zip; shapes checked on every 50th file), then deleted. value_range from one tile each. size_bytes:
+    181,562,868 B of zips (exact) + 566.79 GB of Drive folders as stated on the page. Voxel size not found; checked:
+    OME-XML (72-dpi default), absorbance TIFF (no calibration), RPEimplants page, Schaub et al. 2020 (PMC6994191)
+    main text, Padi et al. 2020 (PMC7450761); supplemental methods not read. No direct download TensorSwitch can
+    use: the zips are direct but isg.nist.gov is not allowlisted and lacks ranges (no zip members, so no sample
+    unit); Drive folders are not direct. download_url null (3 zips + Drive, no single archive).'
