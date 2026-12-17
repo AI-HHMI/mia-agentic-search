@@ -3,8 +3,8 @@ id: calhippo-human-hippocampus-cell-segmentation
 title: 'CALHippo: Cell Segmentation for Neuronal Density Inference in the Human Hippocampus'
 short_name: CALHippo hippocampal cells (BigBrain histology)
 description: 24 high-resolution (1 um/px) BigBrain silver-stained coronal sections of the right human hippocampus (CA1-CA4)
-  with expert-validated cell instance contours and three classes (excitatory neuron, inhibitory interneuron, glia),
-  plus a mesoscale class-resolved cell point cloud.
+  with expert-validated cell instance contours and three classes (excitatory neuron, inhibitory interneuron, glia), plus a
+  mesoscale class-resolved cell point cloud.
 landing_url: https://ditto.ing.unimore.it/calhippo/
 doi: null
 repository: LabWebsite
@@ -38,7 +38,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 6000000000
   n_items: 24
   access: registration
   download_url: null
@@ -48,9 +48,9 @@ annotations:
   types:
   - instance-segmentation
   - classification
-  - bounding-box
-  coverage: dense
-  format: GeoJSON cell contours with class (per section), bounding boxes JSON, CA-region contour GeoJSON; point_cloud.csv for the mesoscale map
+  coverage: partial
+  format: GeoJSON cell contours with class (per section crop), CA-region contour GeoJSON, crop bounding box JSON (crop location
+    in the full WSI); point_cloud.csv for the mesoscale map
   source: mixed
 ml:
   tasks:
@@ -68,14 +68,104 @@ provenance:
   evidence_urls:
   - https://ditto.ing.unimore.it/calhippo/
   - https://www.federicobolelli.it/pub_files/Paper-0727.pdf
+  - https://github.com/AImageLab-zip/CALHippo-Framework/blob/main/documents/data_setup.md
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: false
-  last_checked: '2026-12-17T06:10:00Z'
-notes: 'Download needs an account (access: registration); the archive could not be listed, so formats and annotation files come from the
-  file-name patterns on the landing page (*_HR_crop.tif, *_contours_hr.geojson, *_classification_results.geojson,
+  last_checked: '2026-12-17T07:10:00Z'
+notes: 'Download needs an account (access: registration); the archive could not be listed, so formats and annotation files
+  come from the file-name patterns on the landing page (*_HR_crop.tif, *_contours_hr.geojson, *_classification_results.geojson,
   *_bbox_hr.json, point_cloud.csv). Labels come from a human-in-the-loop pipeline (foundation-model segmentation plus expert
   correction), hence source mixed. The paper holds out two expert-annotated WSIs as a test set; no split file is documented.
-  Voxel size is the stated 1 um/px of the HR BigBrain rescans. No DOI or publication date found for the MICCAI 2026 paper.'
+  No DOI or publication date found for the MICCAI 2026 paper. enricher: size ~6 GB (CALHippo_Dataset_v1.0.zip) from the GitHub
+  data_setup doc (was null). Coverage partial: cells annotated only inside the CA1-CA4 crops of 24 sections; landing page
+  calls *_classification_results.geojson "predicted cell contours and classes" (ensemble output after expert-corrected fine-tuning).
+  bounding-box type dropped: *_bbox_hr.json is a crop box, not object boxes.'
+technical:
+  method: metadata-only
+  size_source: page-stated
+  layout:
+    tree: "CALHippo_Dataset_v1.0.zip\n└── CALHippo_Dataset_v1.0/\n    ├── HR_annotations/\n    │   ├── README_hr_annotations.txt\n\
+      \    │   ├── HR_images/\n    │   │   ├── RCA1/ RCA2/ RCA3/ RCA4/\n    │   │   │   ├── 3096_HR_crop.tif\n    │   │  \
+      \ │   ├── 3096_bbox_hr.json\n    │   │   │   ├── 3096_contours_hr.geojson\n    │   │   │   └── ...\n    │   └── HR_annotations/\n\
+      \    │       ├── RCA1/ RCA2/ RCA3/ RCA4/\n    │       │   ├── 3096_classification_results.geojson\n    │       │   └──\
+      \ ...\n    ├── LICENSE.md\n    └── point_cloud/\n        ├── README_point_cloud.txt\n        └── point_cloud.csv"
+    n_files: null
+    listing_complete: false
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: CALHippo_Dataset_v1.0/HR_annotations/HR_images/RCA?/*_HR_crop.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: CALHippo_Dataset_v1.0/HR_annotations/HR_annotations/RCA?/*_classification_results.geojson
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    normalization: unknown
+    encoding: polygons
+    classes:
+    - id: null
+      name: excitatory neuron
+    - id: null
+      name: inhibitory interneuron
+    - id: null
+      name: glial cell
+    alignment: same-grid
+    alignment_notes: 'Pairing: same section ID and CA folder (HR_images/RCAk/<id>_HR_crop.tif <-> HR_annotations/RCAk/<id>_classification_results.geojson).
+      Landing page: contours in crop coordinates; <id>_bbox_hr.json gives the crop box in full-WSI coordinates. Class IDs
+      inside the GeoJSON not documented.'
+  - role: label
+    path_pattern: CALHippo_Dataset_v1.0/HR_annotations/HR_images/RCA?/*_contours_hr.geojson
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    normalization: unknown
+    encoding: polygons
+    classes:
+    - id: null
+      name: CA region contour
+    alignment: same-grid
+    alignment_notes: CA1-CA4 region contour in crop coordinates (landing page).
+  - role: other
+    path_pattern: CALHippo_Dataset_v1.0/point_cloud/point_cloud.csv
+    format: csv
+    axes: null
+    shape: null
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    normalization: unknown
+    encoding: points-table
+    classes:
+    - id: 0
+      name: excitatory neuron
+    - id: 1
+      name: inhibitory interneuron
+    - id: 2
+      name: glial cell
+    alignment: transform-provided
+    alignment_notes: Columns world_x, world_y, world_z, class, count, ca_area (1-4 = CA1-CA4) in BigBrain world coordinates;
+      mesoscale aggregate, not per-image labels.
+  notes: 'Metadata-only: download requires a Ditto account (sign-in), so no file could be listed, probed or sampled. Tree
+    from the landing page tree_dir_calhippo.png image (per-section files elided as "..."), so n_files is unknown. Size ~6
+    GB is the zip size stated in the CALHippo-Framework documents/data_setup.md (page-stated, approximate). Shapes, dtype,
+    compression and TIFF axes unknown until a logged-in download. Voxel size 1 um/px stated on landing page and paper (1000
+    nm x/y; 2D so z null). No direct download: landing page offers only a login-gated download; no Zenodo/HF mirror of the
+    data (HF hosts only models); GitHub README points to the Ditto page.'
