@@ -2,7 +2,9 @@ schema_version: '1.2'
 id: zenodo-10715190-carinthia-wafer-sem-defects
 title: Carinthia dataset
 short_name: Wafer SEM defect classes (SEM)
-description: 4,591 JPEG scanning electron microscope images of defects found on one production layer of unstructured semiconductor wafers, labelled with one of six defect classes (class distribution is highly imbalanced; classes 2 and 5 hold only 8 and 4 images; class 6 images show no defect because of SEM misalignment).
+description: 4,591 JPEG scanning electron microscope images of defects found on one production layer of unstructured semiconductor
+  wafers, labelled with one of six defect classes (class distribution is highly imbalanced; classes 2 and 5 hold only 8 and
+  4 images; class 6 images show no defect because of SEM misalignment).
 landing_url: https://zenodo.org/records/10715190
 doi: 10.5281/zenodo.10715190
 repository: Zenodo
@@ -23,24 +25,25 @@ imaging:
   - other
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 1
   organism: []
   sample: Defects on one production layer of unstructured semiconductor wafers
   labels_stains: []
 data:
   formats:
   - jpeg
-  size_bytes: 133840870
+  size_bytes: 136444812
   n_items: 4591
   access: open
-  download_url: https://zenodo.org/api/records/10715190/files/data.zip/content
+  download_url: https://zenodo.org/records/10715190/files/data.zip
   download_method: http
 annotations:
   present: true
   types:
   - classification
   coverage: dense
-  format: 'CSV data/carinthia.csv (columns image_path;file_name;label; label = defect class 1-6)'
+  format: CSV data/carinthia.csv (semicolon-separated; columns image_path;file_name;label; label = defect class 1-6, one row
+    per image)
   source: unknown
 ml:
   tasks:
@@ -63,5 +66,77 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-18T21:42:29Z'
-notes: 'data.zip listing (peek_archive): 4591 JPEG under data/images plus data/carinthia.csv with per-image class label 1-6. Class names are not given, only numbers. No paper is linked on the record or described page; none read. Pixel size, SEM model and magnification not stated on the record or dataset description page (checked API record, description HTML, zip listing). No train/test split provided. Labels are image-level only. Modality is conventional (single-image) scanning electron microscopy, which the schema modality enum lacks, hence other. Semiconductor wafer material, not biological.'
+  last_checked: '2026-12-18T22:15:00Z'
+notes: 'data.zip listing (peek_archive): 4591 JPEG under data/images plus data/carinthia.csv with per-image class label 1-6.
+  Class names are not given, only numbers. No paper is linked on the record or described page; none read. Pixel size, SEM
+  model and magnification not stated on the record or dataset description page (checked API record, description HTML, zip
+  listing). No train/test split provided. Labels are image-level only. Modality is conventional (single-image) scanning electron
+  microscopy, which the schema modality enum lacks, hence other. Semiconductor wafer material, not biological. enricher: size
+  is the complete listing of both Zenodo files (data.zip + carinthia_dataset.html); channels 1 (greyscale JPEG, sampled).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "data.zip (133.8 MB, 4592 members, 146.6 MB uncompressed)\n  data/carinthia.csv            1 file    0.4 MB  (image_path;file_name;label)\n\
+      \  data/images/                  4591 files 146.2 MB .jpg (32-hex-char uuid names)\ncarinthia_dataset.html         \
+      \ 1 file    2.6 MB  (dataset description page)\n"
+    n_files: 4593
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/10715190/files/data.zip::data/images/2661734b21874fdf9e35a4319a9e7462.jpg
+    - https://zenodo.org/records/10715190/files/data.zip::data/carinthia.csv
+    size_bytes: 441765
+    description: One 480x480 greyscale SEM JPEG (class 6) and the label CSV covering all images
+  arrays:
+  - role: raw
+    path_pattern: data.zip::data/images/*.jpg
+    format: jpeg
+    axes: yx
+    shape:
+    - 480
+    - 480
+    shape_varies: null
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 2
+    - 120
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: data.zip::data/carinthia.csv
+    format: csv
+    axes: null
+    shape:
+    - 4591
+    - 3
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    value_range: null
+    encoding: other
+    classes:
+    - id: 1
+      name: defect class 1
+    - id: 2
+      name: defect class 2
+    - id: 3
+      name: defect class 3
+    - id: 4
+      name: defect class 4
+    - id: 5
+      name: defect class 5
+    - id: 6
+      name: defect class 6 (no defect visible; SEM misaligned)
+    alignment: not-applicable
+    alignment_notes: 'Image-level class table, not a pixel array: each row names one image (image_path relative to the zip
+      root, e.g. data/images/<uuid>.jpg) and its defect class 1-6. Class names are numbers only; the description page says
+      class 6 shows no defect (SEM misalignment).'
+  notes: 'Listing: tools/listing.py over data.zip (expanded) and carinthia_dataset.html, complete with exact sizes. Probed
+    2 JPEG members: 480x480 uint8 greyscale (yx). Sampled one image: value range [2, 120] from one sample, mode L; normalization
+    unknown. Description page: 4,591 rows/3 columns in carinthia.csv; defects usually centred; 3-px (classes 1-5) or 2-px
+    (class 6) black border on the right. Partial CSV read (first 2,302 rows of 200 KB peek): class 3 dominates. Pixel size
+    not found; checked: JPEG headers (no calibration), Zenodo API record, carinthia_dataset.html, zip listing, Europe PMC
+    title search (no paper). Not microscopy of biological material: semiconductor wafer SEM.'
