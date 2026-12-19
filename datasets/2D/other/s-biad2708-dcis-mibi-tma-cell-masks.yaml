@@ -10,7 +10,11 @@ landing_url: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD2708
 doi: 10.6019/S-BIAD2708
 repository: BioImageArchive
 accession: S-BIAD2708
-authors: []
+authors:
+- Inna Averbukh
+- Hadeesha Piyadasa
+- Sean Bendall
+- Michael Angelo
 publications: []
 date_published: '2026-01-19'
 imaging:
@@ -40,8 +44,8 @@ annotations:
   - instance-segmentation
   - semantic-segmentation
   coverage: dense
-  format: 'DCIS/segmentation/deepcell_output/<fov>_nuclear.tiff and <fov>_whole_cell.tiff (cell labels); DCIS/mask_dir/<fov>/myoep_labeled.tiff
-    and ducts_labeled.tiff; source_image attribute links each to DCIS/image_data/<fov>'
+  format: DCIS/segmentation/deepcell_output/<fov>_nuclear.tiff and <fov>_whole_cell.tiff (cell labels); DCIS/mask_dir/<fov>/myoep_labeled.tiff
+    and ducts_labeled.tiff; source_image attribute links each to DCIS/image_data/<fov>
   source: automatic
 ml:
   tasks:
@@ -65,11 +69,130 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-19T15:45:00Z'
-notes: 'Both BioStudies file lists read in full: 162 FOV entries in DCIS/image_data (one directory per FOV, 44.4 GB, type Raw)
-  and 648 mask TIFFs (162 each of nuclear, whole_cell, myoep_labeled, ducts_labeled, 1.9 GB). The raw FOV directories could
-  not be listed (HTTP 403 on the folder), so the raw image format and channel count are unknown; formats shows only the
-  mask TIFFs. Pixel size 390.6 nm is computed from the stated FOV size (800 um over 2048 px; 400 um over 1024 px for smaller
-  FOVs), so some FOVs are 1024 px. Masks come from Mesmer (DeepCell) and SAM, not manual annotation. The BioStudies record
-  lists no publication and no author list; a Europe PMC title search for the study title found no matching paper, so authors
-  and paper are left empty. Sibling multiplexed-imaging records exist (e.g. s-biad873-combplex), different data.'
+  last_checked: '2026-12-19T16:25:00Z'
+notes: 'Both BioStudies file lists read in full: 162 FOV entries in DCIS/image_data (one directory per FOV, 44.4 GB, type
+  Raw) and 648 mask TIFFs (162 each of nuclear, whole_cell, myoep_labeled, ducts_labeled, 1.9 GB). Pixel size 390.6 nm is
+  computed from the stated FOV size (800 um over 2048 px; 400 um over 1024 px for smaller FOVs), so some FOVs are 1024 px.
+  Masks come from Mesmer (DeepCell) and SAM, not manual annotation. The BioStudies record lists no publication and no publication;
+  a Europe PMC title search for the study title found no matching paper, so paper is left empty. Sibling multiplexed-imaging
+  records exist (e.g. s-biad873-combplex), different data. enricher: raw FOVs are per-FOV zips of 48 float32 channel TIFFs;
+  authors from the BioStudies record.'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "DCIS/\n  image_data_file_list.json, segmentation_annotation_file_list.json (+ .tsv)\n  image_data/            \
+      \     162 zips  44.4 GB uncompressed  <fov>.zip, e.g. TA501_R3C3.zip\n    <fov>.zip/                 48 TIFFs per FOV\
+      \ at zip root: one per channel\n                               (Nuclear, Membrane, CD45, KRT18, SMA, ..., chan_39, chan_48,\
+      \ chan_70, Noodle, Fe)\n  segmentation/deepcell_output/ 324 files  <fov>_nuclear.tiff, <fov>_whole_cell.tiff\n  mask_dir/<fov>/\
+      \               324 files  myoep_labeled.tiff, ducts_labeled.tiff\n"
+    n_files: 810
+    listing_complete: false
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/708/S-BIAD2708/Files/DCIS/image_data/TA501_R3C3.zip::Nuclear.tiff
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/708/S-BIAD2708/Files/DCIS/segmentation/deepcell_output/TA501_R3C3_nuclear.tiff
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/708/S-BIAD2708/Files/DCIS/segmentation/deepcell_output/TA501_R3C3_whole_cell.tiff
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/708/S-BIAD2708/Files/DCIS/mask_dir/TA501_R3C3/myoep_labeled.tiff
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/708/S-BIAD2708/Files/DCIS/mask_dir/TA501_R3C3/ducts_labeled.tiff
+    size_bytes: 4393178
+    description: 'Smallest FOV TA501_R3C3 (1024x1024): its Nuclear.tiff channel (zip member) and its four masks; the whole
+      FOV zip is 31.2 MB'
+  arrays:
+  - role: raw
+    path_pattern: image_data/*.zip/*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: float32
+    compression: unknown
+    value_range:
+    - 0.0
+    - 0.638
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: One single-channel 2D TIFF per marker (48 per FOV, inside <fov>.zip). FOVs are 2048x2048 (800 um) or
+      1024x1024 (400 um) per the BioStudies acquisition text. Nuclear.tiff / Membrane.tiff are presumably the Mesmer input
+      channels (not documented).
+  - role: label
+    path_pattern: segmentation/deepcell_output/*_nuclear.tiff
+    format: tiff
+    axes: null
+    shape:
+    - 1
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: int32
+    compression: deflate
+    value_range: null
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Mesmer nuclear instance IDs. Pairing: <fov>_nuclear.tiff <-> image_data/<fov>.zip (source_image attribute).
+      Leading singleton axis (tifffile Q) not named by the file or docs; trailing YX match the raw.'
+  - role: label
+    path_pattern: segmentation/deepcell_output/*_whole_cell.tiff
+    format: tiff
+    axes: null
+    shape:
+    - 1
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: int32
+    compression: deflate
+    value_range:
+    - 0
+    - 693
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: Mesmer whole-cell instance IDs (693 cells in the sampled FOV). Same pairing and leading singleton axis
+      as the nuclear masks.
+  - role: label
+    path_pattern: mask_dir/*/myoep_labeled.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: int16
+    compression: none
+    value_range:
+    - 0
+    - 1
+    encoding: unknown
+    classes: null
+    alignment: same-grid
+    alignment_notes: Myoepithelial region mask (SAM). Folder name = FOV. Sampled FOV holds only {0,1}; "labeled" in the name
+      may mean region IDs where a FOV has several regions, so encoding is left unknown.
+  - role: label
+    path_pattern: mask_dir/*/ducts_labeled.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 1
+    encoding: unknown
+    classes: null
+    alignment: same-grid
+    alignment_notes: Duct region mask (SAM); sampled FOV {0,1} only (35% duct). Same caveat as myoep_labeled.
+  notes: 'Raw FOV "directories" in image_data_file_list.json are served as one zip per FOV (HTTP index of DCIS/image_data/);
+    TA501_R3C3.zip lists 48 TIFFs (31.2 MB compressed, 43.6 MB uncompressed = the file-list size). size_bytes is the sum of
+    both BioStudies file lists (uncompressed FOV sizes + masks); the zips download smaller. Only one FOV zip was listed, so
+    listing_complete is false. Samples from FOV TA501_R3C3: Nuclear.tiff float32 0-0.638, Membrane.tiff 0-0.086 (float data,
+    maybe processed counts; not documented, normalization unknown); whole-cell mask int32 694 values; myoep int16 and ducts
+    uint8 both {0,1}. Value ranges from one FOV. Voxel size: BioStudies acquisition text "800 x 800 um (2048 x 2048 pixels)"
+    / "400 x 400 um (1024 x 1024 pixels)" (= 390.625 nm). download_url stays the DCIS/ folder: no single archive. Modality
+    stays other: MIBI-TOF is mass-spectrometry imaging, none of the em/lm/xray families.'
