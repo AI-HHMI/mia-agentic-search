@@ -1,0 +1,107 @@
+schema_version: '1.2'
+id: zenodo-10850712-leishmania-smears-bbox
+title: Database and Images of Cutaneous Leishmaniasis Direct Smears - Leishmania spp. parasite bounding boxes
+short_name: Leishmania parasite detection in Giemsa smears
+description: 500 brightfield microscopy images (2592 x 1944 px, PNG) of Giemsa-stained direct smears from cutaneous leishmaniasis patients, organized by exam slide (L1-L50, two samples per slide, five fields each). Two experts labeled 7,905 Leishmania spp. parasites with bounding boxes (LabelImg), stored as per-image JSON files mirroring the image folder structure.
+landing_url: https://zenodo.org/records/10850712
+doi: 10.5281/zenodo.10850712
+repository: Zenodo
+accession: '10850712'
+authors:
+- Michael Contreras
+- Daniel Suarez
+publications:
+- title: Enhanced Detection of Leishmania Parasites in Microscopic Images Using Machine Learning Models
+  doi: 10.3390/s24248180
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11679136/
+date_published: '2024-03-21'
+imaging:
+  modality:
+  - brightfield
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  - Leishmania
+  sample: Giemsa-stained direct smears from cutaneous leishmaniasis lesions, Olympus CX43 with EP50 camera, 100x oil objective (PlanC N 100x/1.25)
+  labels_stains:
+  - Giemsa
+data:
+  formats:
+  - png
+  size_bytes: 2903788496
+  n_items: 500
+  access: open
+  download_url: https://zenodo.org/api/records/10850712/files/Base_Datos_Imagenes.rar/content
+  download_method: http
+annotations:
+  present: true
+  types:
+  - bounding-box
+  coverage: dense
+  format: per-image JSON files (box width, height, center x/y, label; LabelImg), Base_Datos_Imagenes/Etiquetado_LC_T mirroring the image folder
+  source: manual
+ml:
+  tasks:
+  - detection
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/legalcode
+provenance:
+  discovered_by: harvest-repositories
+  discovered_at: '2026-12-19T00:00:00Z'
+  evidence_urls:
+  - https://zenodo.org/api/records/10850712
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11679136/
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.3390%2Fs24248180%22&format=json&resultType=core&pageSize=3
+  - https://www.mdpi.com/1424-8220/24/24/8180/htm
+  confidence: 0.85
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-19T02:02:34Z'
+notes: 'Only one class (Leishmania spp. parasite) is described. Organisms: Homo sapiens (host smear) and Leishmania (parasite, species not specified) appear together in every image; there is no per-folder split. Paper full text read on the MDPI page. enricher: archive member list read from the RAR5 headers by range requests: 500 PNG + 500 JSON, 1:1 by stem (annotations_verified now true). enricher: channels 3 (RGB PNG, from a sample; was null). enricher: pixel size still not stated (Zenodo, paper Methods/figures: only a 10 um scale bar; PNG pHYs is the 96-dpi default).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "Base_Datos_Imagenes.rar            2.9 GB  RAR5, 1 file (PNGs stored, JSONs RAR-compressed)\n└── Base_Datos_Imagenes/\n    ├── EPVIEW_LC_S/                 500 .png   2.90 GB (4.2–6.4 MB each)\n    │   └── L1 … L50/                50 slides, 10 images each\n    │       └── M1/, M2/             2 samples per slide\n    │           └── L<n>_M<m>_C1..C5.png   5 fields per sample\n    └── Etiquetado_LC_T/             500 .json  1.1 MB (162 B – 9.3 KB each)\n        └── L1 … L50/M1, M2/L<n>_M<m>_C1..C5.json"
+    n_files: 1000
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: Base_Datos_Imagenes/EPVIEW_LC_S/*/*/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 1944
+    - 2592
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB colour (8-bit truecolor PNG, channels differ), 2592 x 1944 px per the Zenodo description and paper Table 4.
+  - role: label
+    path_pattern: Base_Datos_Imagenes/Etiquetado_LC_T/*/*/*.json
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: boxes-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairing: same relative path and stem, EPVIEW_LC_S/L<n>/M<m>/X.png <-> Etiquetado_LC_T/L<n>/M<m>/X.json (500/500 matched in the archive listing). Boxes (width, height, centre x/y) are in image pixel coordinates per the Zenodo description; JSON contents not read (RAR-compressed members).'
+  notes: 'Listing: tools/listing.py on the Zenodo record gives 1 file, 2,903,788,496 B (file-listing, complete). Members of the RAR5 archive were listed by walking its block headers with range requests (scratch script, ~33 MB of headers read): 1000 files in 303 folders, 50 slides x 2 samples x 5 fields; PNGs stored uncompressed (method 0), JSONs compressed (method 3). Sample: L1/M1/L1_M1_C1.png (5,917,690 B) fetched by byte range: 1944x2592x3 uint8, range [0, 255] (one sample; p1 0, p99 253, mean 224). PNG pHYs 3780 px/m = 96 dpi default, not a calibration. JSON annotations could not be read: no RAR decoder is available to the enricher, so field names, the label value and the box convention are unverified. No sample unit: TensorSwitch zip::member specs do not apply to RAR, and the only direct file is the 2.9 GB archive (download_url, usable, ranges ok). Voxel size not found; checked: PNG header (pHYs default), Zenodo API record/description, paper full text (MDPI: Methods, Table 4, figure legends, Data availability), no code repository linked, no docs inside the archive (listing shows none).'
