@@ -4,8 +4,9 @@ title: Confocal immunofluorescence images of mouse fetal ovary sections (DDX4, E
   masks (BioImage Archive S-BIAD2080)
 short_name: Mouse fetal ovary oogenic cell masks (confocal)
 description: 141 maximum-intensity-projection confocal images (ND2) of E14.5 mouse fetal ovary sections from wild-type, Stra8
-  knockout, Meioc knockout and double-knockout embryos, stained for DDX4, EdU and CCNA2 or REC8. 131 images come with a
-  segmentation-mask HDF5 file of the oogenic cells, produced by a trained NIS-Elements NIS.ai module.
+  knockout, Meioc knockout and double-knockout embryos, stained for DDX4, EdU and CCNA2 or REC8. Object masks of the oogenic
+  cells, produced by a trained NIS-Elements NIS.ai module, are stored as binary layers inside the ND2 files; 131 images also
+  have an HDF5 per-object result table.
 landing_url: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD2080
 doi: 10.6019/S-BIAD2080
 repository: BioImageArchive
@@ -52,7 +53,9 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: '<image>.h5 per ND2 image (segmentation mask); the source_image attribute names the paired ND2 file'
+  format: Object masks are NIS-Elements binary layers embedded in each ND2 (uint16 object-ID images, e.g. "GFPobj_w.GFP",
+    "GFP+ RFP+", "GFP+ RFP+ Cy5+"; 10-19 layers per sampled file). The <image>.h5 files are NIS.ai per-object result tables
+    (ObjectId, mean intensity, filename), not masks.
   source: automatic
 ml:
   tasks:
@@ -77,11 +80,87 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-19T16:05:00Z'
+  last_checked: '2026-12-19T16:40:00Z'
 notes: 'Both BioStudies file lists read in full: 141 ND2 images (4.39 GB) and 131 segmentation-mask HDF5 files (4 MB in all);
   10 ND2 images have no mask. Genotypes of the 131 masked images: WT 89, Stra8 KO 20, double KO 13, Meioc KO 9; 66 CCNA2 and
   61 REC8 images plus 4 without either. Paper Methods (Europe PMC full text): DDX4 and EdU slides on a Nikon Sora W1 spinning
-  disk, 20x water objective, 10-20 z planes at 0.6 um; SYCP3/EdU slides on a Nikon A1+ confocal, 40x. Masks come from a
-  NIS.ai "Segment objects AI" module trained on cytoplasmic DDX4, not manual labels; mask HDF5 internal layout not inspected.
-  Pixel size is not stated on the BioStudies record or in the Methods, so voxel size is null; mixed objectives, so the 40x
-  SYCP3 images presumably differ in scale. Trained module and pipeline are on GitHub (not fetched).'
+  disk, 20x water objective, 10-20 z planes at 0.6 um; SYCP3/EdU slides on a Nikon A1+ confocal, 40x. Masks come from a NIS.ai
+  "Segment objects AI" module trained on cytoplasmic DDX4, not manual labels;  Trained module and pipeline are on GitHub (not
+  fetched). enricher: masks are binary layers inside the ND2s; the .h5 files are result tables. ND2 headers: 323.6 nm (MM362*)
+  and 323.0 nm (NP41) per pixel, so voxel size stays null.'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "./                                 Germ_cells_Ccna2_Rec8_files_for_BioimageArchive_{annotation,source_image}.json/.tsv\n\
+      Meioc_oocytes_images/   272 files  4.40 GB\n  MM362*_<sample>_<Ccna2|Rec8>_<section>-MaxIP_crop.nd2   122 ND2 (6.7-26\
+      \ MB, cropped MaxIPs)\n  NP*-<section>-<Ccna2|Rec8>-MaxIP.nd2                     19 ND2 (~43 MB, 2304x2304)\n  <same\
+      \ stem>.h5                                          131 HDF5 result tables (24-93 KB)\n"
+    n_files: 272
+    listing_complete: true
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/080/S-BIAD2080/Files/Meioc_oocytes_images/MM362c_MM317-16-6_Ccna2_sect3_006-MaxIP_crop.nd2
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/080/S-BIAD2080/Files/Meioc_oocytes_images/MM362c_MM317-16-6_Ccna2_sect3_006-MaxIP_crop.h5
+    size_bytes: 6705280
+    description: Smallest ND2 (4 x 876 x 891, with embedded binary mask layers) and its NIS.ai result table
+  arrays:
+  - role: raw
+    path_pattern: Meioc_oocytes_images/*.nd2
+    format: nd2
+    axes: cyx
+    shape:
+    - 4
+    - 876
+    - 891
+    shape_varies: true
+    dtype: uint16
+    compression: unknown
+    value_range:
+    - 94
+    - 10985
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 4 channels DAPI, GFP (DDX4), RFP (CCNA2 or REC8), Cy5 (EdU) per ND2 metadata and file-list attributes.
+      MM362* files are crops (~870 x 890-990 px sampled); NP* files 2304 x 2304.
+  - role: label
+    path_pattern: Meioc_oocytes_images/MM362*.nd2
+    format: nd2
+    axes: yx
+    shape:
+    - 876
+    - 891
+    shape_varies: true
+    dtype: uint16
+    compression: unknown
+    value_range:
+    - 0
+    - 150
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Masks are binary layers inside the same ND2 as the raw image (same Y x X). Layer names give the object
+      class rule: GFPobj_w.GFP = DDX4+ germ-cell objects (150 IDs in the sample), GFP+ RFP+ / GFP+ RFP- / GFP+ RFP+ Cy5+ =
+      marker-positive subsets. Each layer holds 0 = background and N object IDs. The NP41 file checked has no binary layers.'
+  - role: other
+    path_pattern: Meioc_oocytes_images/*.h5
+    format: hdf5
+    axes: null
+    shape:
+    - 310
+    shape_varies: true
+    dtype: float64
+    compression: gzip
+    value_range: null
+    encoding: other
+    classes: null
+    alignment: not-applicable
+    alignment_notes: 'NIS.ai result tables (<analysis name>/<id>/Records/Column000N_*: Entity, ObjectId, mean object intensity,
+      TimeLapseIndex, Filename), 1-310 rows; no coordinates, so not a mask.'
+  notes: 'Listing from the BioStudies file lists (141 ND2 + 131 HDF5, exact sizes, 4,397,661,069 bytes). Probed 3 HDF5 headers:
+    all are per-object measurement tables, not masks. Sampled 3 ND2 with the nd2 library (scratch script, 56.8 MB in all):
+    MM362c (4x876x891 uint16, 10 binary layers), MM362b (4x869x992, 19 layers), NP41-1-1-SECT4 (4x2304x2304, no layers; one
+    of the 10 images without an .h5). Value range from the MM362c sample only (raw detector counts, MaxIP; normalization none
+    inferred). Which layer is the paper''s training target (likely GFPobj_w.GFP, cytoplasmic DDX4) is not stated. Voxel size:
+    ND2 calibration 0.3236 um/px (MM362*, APO LWD 20x WI lambda S) vs 0.3230 um/px (NP41, 20x PLAN APO lambda D); two values,
+    so voxel_size_nm stays null per the rules. ND2 compression not reported by the library.'
