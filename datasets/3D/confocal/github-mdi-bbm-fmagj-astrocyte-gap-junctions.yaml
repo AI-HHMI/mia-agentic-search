@@ -2,10 +2,10 @@ schema_version: '1.2'
 id: github-mdi-bbm-fmagj-astrocyte-gap-junctions
 title: 'FMAGJ: Fluorescence Microscopic Astrocyte Gap Junction Images Dataset'
 short_name: Astrocyte Cx43 gap junctions (confocal)
-description: 20 confocal z-stacks (22-104 optical slices each) of astrocytes immunolabelled for connexin 43 (Cx43), GFAP
-  and nuclei (Sytox green), 10 from human glioblastoma tissue and 10 from healthy rat brain. Cx43 puncta (gap junctions)
-  are annotated with bounding boxes (COCO-style JSON), per-punctum tracks across the z-stack and manually brushed
-  binary masks. Images were acquired on an Abberior Facility Line in confocal mode (Olympus UPlanXApo 60x).
+description: 20 confocal z-stacks (22-104 optical slices each) of astrocytes immunolabelled for connexin 43 (Cx43), GFAP and
+  nuclei (Sytox green), 10 from human glioblastoma tissue and 10 from healthy rat brain. Cx43 puncta (gap junctions) are annotated
+  with bounding boxes (COCO-style JSON), per-punctum tracks across the z-stack and manually brushed binary masks. Images were
+  acquired on an Abberior Facility Line in confocal mode (Olympus UPlanXApo 60x).
 landing_url: https://github.com/mdi-bbm/FMAGJ
 doi: null
 repository: GitHub
@@ -44,8 +44,8 @@ imaging:
   - Sytox green (nuclei)
 data:
   formats:
-  - other
-  size_bytes: null
+  - png
+  size_bytes: 3276107936
   n_items: 20
   access: open
   download_url: null
@@ -57,7 +57,8 @@ annotations:
   - semantic-segmentation
   - tracking
   coverage: dense
-  format: COCO-style JSON (annotation.json, track_info.json) and binary mask PNGs
+  format: Binary masks as RGBA PNG (mask in the alpha channel, 0/255), one per slice; COCO Video JSON (annotations_<id>.json,
+    bounding boxes per slice with instance_id) and track_info_<id>.json (per-punctum z-tracks)
   source: manual
 ml:
   tasks:
@@ -68,23 +69,141 @@ ml:
   baseline_code_url: null
 license:
   spdx: Apache-2.0
-  url: https://github.com/mdi-bbm/FMAGJ
+  url: https://raw.githubusercontent.com/mdi-bbm/FMAGJ/HEAD/LICENSE
 provenance:
   discovered_by: harvest-literature
   discovered_at: '2026-12-19T12:43:57Z'
   evidence_urls:
   - https://github.com/mdi-bbm/FMAGJ
   - https://www.biorxiv.org/content/10.64898/2025.12.25.695956v1.full
-  confidence: 0.6
+  - https://raw.githubusercontent.com/mdi-bbm/FMAGJ/HEAD/README.md
+  - https://www.biorxiv.org/content/10.64898/2025.12.25.695956v1.full-text
+  - https://raw.githubusercontent.com/mdi-bbm/FMAGJ/HEAD/LICENSE
+  confidence: 0.7
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-19T12:43:57Z'
-notes: 'Hosted in a GitHub repository (sidebar shows Apache-2.0; LICENSE file text not read). Voxel/pixel size and
-  objective NA are not stated on the repository page or in the preprint text that could be read (the PDF could not be
-  fetched); the page only gives 60x magnification. The preprint reports PNG images and PNG masks while the repository
-  page describes raw images as WEBP (split_assets.py converts to PNG), so formats is other. The preprint says 1,058
-  samples/images in two places with unclear meaning; n_items counts the 20 z-stacks. The repository describes an 80%
-  train / 20% benchmark split.  Files are fetched from the GitHub repository (git clone); Git LFS use is unconfirmed.
-  Download size not stated.'
+  annotations_verified: true
+  last_checked: '2026-12-19T13:05:00Z'
+notes: 'GitHub repo; LICENSE file is Apache License 2.0. Files are Git LFS objects (media.githubusercontent.com). organisms:
+  Homo sapiens = data/human_glioblastoma/, Rattus norvegicus = data/rat_healthy/. enricher: formats png (JSON annotations
+  in annotations.format) from the git tree and paper (was other; the README''s WEBP/Raw/Detection layout is outdated). enricher:
+  size 3,276,107,936 B from the complete git tree with LFS pointer sizes (was null). enricher: annotations_verified true (masks
+  and COCO JSON sampled). Masks were brushed manually by one PhD expert; boxes and tracks were derived from the masks with
+  OpenCV contours and IoU/centre-distance linking (paper). Voxel size not stated anywhere checked (see technical.notes). The
+  paper''s 1,058 samples = 1,058 slices; n_items = 20 z-stacks (22-126 slices each). Repository splits 80% train / 20% benchmark
+  via scripts/split_assets.py.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: './                                    13 files    3.0 MB  README, LICENSE, setup.py, img1/img2.png
+
+      benchmark/                           84 files  102.7 KB  evaluation code
+
+      scripts/                              6 files   39.8 KB  split/convert/train/inference scripts
+
+      statistics/                           5 files  266.6 KB  .csv 4, .xlsx 1 (per-frame and per-track stats)
+
+      data/human_glioblastoma/<stack>/     (x10 dirs)  Homo sapiens
+
+      data/rat_healthy/<stack>/            (x10 dirs)  Rattus norvegicus
+
+      data/*/<stack>/images/   1058 files  3.08 GB  .png  Z<NN>_<stack>_confocal_<...>.png (one per z slice)
+
+      data/*/<stack>/masks/    1058 files 96.2 MB  .png  Z<NN>_<stack>_confocal_<...>_mask.png
+
+      data/*/<stack>/coco_video_detection/  40 files 92.7 MB  .json  annotations_<stack>.json, track_info_<stack>.json
+
+      slices per stack: 22-126 (dd6d1651 has 126, zero-padded Z000)'
+    n_files: 2260
+    listing_complete: true
+  sample:
+    urls:
+    - https://media.githubusercontent.com/media/mdi-bbm/FMAGJ/main/data/rat_healthy/925f2aa0/images/Z10_925f2aa0_confocal_brain_cortex_healthy_rat.png
+    - https://media.githubusercontent.com/media/mdi-bbm/FMAGJ/main/data/rat_healthy/925f2aa0/masks/Z10_925f2aa0_confocal_brain_cortex_healthy_rat_mask.png
+    - https://media.githubusercontent.com/media/mdi-bbm/FMAGJ/main/data/rat_healthy/925f2aa0/coco_video_detection/annotations_925f2aa0.json
+    size_bytes: 726128
+    description: 'Rat stack 925f2aa0 (smallest, 22 slices): slice Z10 raw PNG, its mask PNG and the stack''s COCO box JSON'
+  arrays:
+  - role: raw
+    path_pattern: data/*/*/images/Z*.png
+    format: png
+    axes: yxs
+    shape:
+    - 1258
+    - 1224
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 239
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: One 2D RGB PNG per z slice; a stack is the images/ folder of one data/<group>/<stack>/ dir, ordered by
+      the Z<NN> index. RGB is a 3-stain colour composite (Cx43 STAR ORANGE, GFAP STAR RED, Sytox green per paper); channel-to-sample
+      mapping not documented. Slice size varies per stack (1258x1224 in 925f2aa0, 939x732 in 49247f1c per statistics CSV).
+  - role: label
+    path_pattern: data/*/*/masks/Z*_mask.png
+    format: png
+    axes: yxs
+    shape:
+    - 1258
+    - 1224
+    - 4
+    shape_varies: true
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    encoding: binary
+    classes:
+    - id: 255
+      name: gap_junction
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: images/Z<NN>_<stack>_<...>.png pairs with masks/Z<NN>_<stack>_<...>_mask.png (same y,x).
+      RGBA: the alpha sample is the binary mask (0/255, 8,643 px in the sample); the RGB samples hold a colour rendering,
+      not labels. Class gap_junction (label_properties in README, Connexin43 in paper).'
+  - role: label
+    path_pattern: data/*/*/coco_video_detection/annotations_*.json
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: boxes-table
+    classes:
+    - id: 1
+      name: gap_junction
+    alignment: same-grid
+    alignment_notes: 'COCO Video: images[] lists the slices with frame_id; frame_id 1 = the highest Z (Z21 in 925f2aa0), i.e.
+      frames run top-down, reverse of the Z<NN> file index. bbox [x,y,w,h] in slice pixels; instance_id links boxes across
+      slices. 858 boxes in 925f2aa0.'
+  - role: label
+    path_pattern: data/*/*/coco_video_detection/track_info_*.json
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: tracks-table
+    classes:
+    - id: 1
+      name: gap_junction
+    alignment: same-grid
+    alignment_notes: 'tracks{instance_id: frames, first_frame, last_frame, duration} in COCO frame_id units (438 tracks in
+      925f2aa0).'
+  notes: 'Listing: shallow git clone of github.com/mdi-bbm/FMAGJ without LFS content (git tree + LFS pointer sizes): 2,260
+    files, 3,276,107,936 bytes, complete and exact (tools/listing.py cannot list GitHub repos). All .png/.json/.csv are Git
+    LFS objects; direct links are https://media.githubusercontent.com/media/mdi-bbm/FMAGJ/main/<path> (range requests OK;
+    host not on TensorSwitch allowlist). No single archive (github.com/.../archive zips hold LFS pointers only), so data.download_url
+    stays null. Sample (one slice pair of 925f2aa0; value ranges from that one sample): raw RGB uint8 0-239, p99 19; mask
+    RGBA, alpha {0,255}. PNG headers carry no calibration. Voxel size not found; checked: PNG headers, README, metadata (README
+    describes Metadata_Static/metadata_static.json with only "60x", not present in the repo), statistics CSVs, scripts/benchmark
+    code, bioRxiv full text (Methods: Abberior Facility Line confocal, 40 um sections; no pixel size or z step).'
