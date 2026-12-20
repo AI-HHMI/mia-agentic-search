@@ -2,7 +2,9 @@ schema_version: '1.2'
 id: github-kukionfr-vampire-mef-lmna-segmented
 title: VAMPIRE example data - MEF wildtype and LMNA-/- cells with CellProfiler segmentations
 short_name: MEF wildtype vs LMNA-/- cell segmentation (fluor.)
-description: Supplementary example data for the VAMPIRE cell-morphology protocol (GitHub release v1.0). 60 single-channel fluorescence images of mouse embryonic fibroblasts (30 wildtype, 30 Lamin A/C knockout, 1024x1280 px) with matching segmented-object TIFFs produced by the authors' CellProfiler pipeline, plus per-image datasheets, boundary coordinates and example outputs.
+description: Supplementary example data for the VAMPIRE cell-morphology protocol (GitHub release v1.0). 60 single-channel
+  fluorescence images of mouse embryonic fibroblasts (30 wildtype, 30 Lamin A/C knockout, 1024x1280 px) with matching segmented-object
+  TIFFs produced by the authors' CellProfiler pipeline, plus per-image datasheets, boundary coordinates and example outputs.
 landing_url: https://github.com/kukionfr/VAMPIRE_open
 doi: null
 repository: GitHub
@@ -26,12 +28,13 @@ imaging:
   channels: 1
   organism:
   - Mus musculus
-  sample: Mouse embryonic fibroblasts (wildtype and Lamin A/C knockout), single fluorescence channel (phalloidin per the torch-em loader docstring)
+  sample: Mouse embryonic fibroblasts (wildtype and Lamin A/C knockout), single fluorescence channel (phalloidin per the torch-em
+    loader docstring)
   labels_stains: []
 data:
   formats:
   - tiff
-  size_bytes: 77900000
+  size_bytes: 74258072
   n_items: 60
   access: open
   download_url: https://github.com/kukionfr/VAMPIRE_open/releases/download/v1.0/Supplementary.Data.zip
@@ -40,7 +43,7 @@ annotations:
   present: true
   types:
   - instance-segmentation
-  coverage: unknown
+  coverage: partial
   format: TIFF segmentation images (Example segmented images/*/xyNNNc1.tiff), CellProfiler and VAMPIRE CSV datasheets
   source: automatic
 ml:
@@ -65,5 +68,74 @@ verification:
   url_ok: true
   license_found: false
   annotations_verified: true
-  last_checked: '2026-12-20T13:14:10Z'
-notes: 'Zip listing (peek_archive): 60 raw TIFFs and 60 segmented TIFFs in two folders (MEF_LMNA--, MEF_wildtype, 30 each) plus CSV, pickle and a CellProfiler pipeline. Masks come from a CellProfiler pipeline, not manual annotation; the torch-em loader notes about a third (wildtype) to half (knockout) of cells are left unlabeled, so coverage is unknown/partial. The repository is GPL-3.0 (code); no separate data licence is stated, so spdx is unknown. Pixel size, microscope and stain not stated on the repo page; Nature Protocols paper is not open access (abstract read only). Raw-image dimensions (1024x1280) come from the torch-em loader docstring.'
+  last_checked: '2026-12-20T14:50:00Z'
+notes: 'Zip listing: 60 raw TIFFs and 60 segmented TIFFs in two folders (MEF_LMNA--, MEF_wildtype, 30 each) plus CSV, pickle
+  and a CellProfiler pipeline. Masks come from a CellProfiler pipeline, not manual annotation. The repository is GPL-3.0 (code);
+  no data licence is stated, so spdx is unknown. Pixel size, microscope and stain are not on the repo page; the Nature Protocols
+  paper is not open access (abstract only). enricher: size 74,258,072 B from zip listing (was 77.9 MB stated). enricher: coverage
+  partial (was unknown): border-touching and size-filtered cells carry no mask (torch-em loader: ~1/3 of wildtype, ~1/2 of
+  knockout cells unlabelled).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "Supplementary.Data.zip (74,258,072 B, 134 members)\n  CellProfiler segmentation pipeline.cppipe, Segmented image\
+      \ sets to {build,apply} model.csv\n  Example images/MEF_LMNA--/      30 x xyNNNc1.tif   (raw)\n  Example images/MEF_wildtype/\
+      \    30 x xyNNNc1.tif   (raw)\n  Example segmented images/MEF_LMNA--/    30 x xyNNNc1.tiff (masks) + 2 csv + 1 pickle\n\
+      \  Example segmented images/MEF_wildtype/  30 x xyNNNc1.tiff (masks) + 2 csv + 1 pickle\n  Example output/  VAMPIRE\
+      \ model pickle + figures (png)"
+    n_files: 1
+    listing_complete: true
+  sample:
+    urls:
+    - https://github.com/kukionfr/VAMPIRE_open/releases/download/v1.0/Supplementary.Data.zip::Example images/MEF_wildtype/xy001c1.tif
+    - https://github.com/kukionfr/VAMPIRE_open/releases/download/v1.0/Supplementary.Data.zip::Example segmented images/MEF_wildtype/xy001c1.tiff
+    size_bytes: 5288854
+    description: One wildtype raw image and its CellProfiler mask
+  arrays:
+  - role: raw
+    path_pattern: Example images/*/xy[0-9][0-9][0-9]c1.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1024
+    - 1280
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 153
+    - 1029
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Single-page grey TIFF, one channel (c1).
+  - role: label
+    path_pattern: Example segmented images/*/xy[0-9][0-9][0-9]c1.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 1024
+    - 1280
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 65535
+    normalization: rescaled
+    encoding: instance-ids
+    classes:
+    - id: 0
+      name: background
+    - id: null
+      name: cell (one value per object)
+    alignment: same-grid
+    alignment_notes: 'Pairing: same folder name and stem, Example images/<cond>/xyNNNc1.tif <-> Example segmented images/<cond>/xyNNNc1.tiff.
+      Masks are CellProfiler ConvertObjectsToImage output in Grayscale (pipeline .cppipe), i.e. object number k of n stored
+      as round(k/n*65535) (sample: 0,16384,32768,49151,65535); rank-order values to recover 1..n.'
+  notes: 'Listing: release zip central directory, 134 members, exact. Probes: raw xy001c1.tif plain single-page [1024,1280]
+    uint16 uncompressed; mask xy001c1.tiff shaped [1024,1280] uint16 uncompressed. Samples: wildtype xy001c1 raw range 153-1029
+    (one sample, 12-bit range); masks have 10 (wildtype xy001) and 5 (LMNA xy001) distinct values, evenly spaced to 65535.
+    Voxel size not found; checked: TIFF headers (no calibration), repo README, zip CSVs/pipeline listing, torch-em loader,
+    Europe PMC (paper not OA, abstract only). Download: release zip usable (ranges ok); zip members usable as sample specs.
+    Remaining: data licence (repo code is GPL-3.0).'
