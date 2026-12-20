@@ -1,0 +1,147 @@
+schema_version: '1.2'
+id: hf-uniparser-uniem-materials-em-instance-masks
+title: 'UniEM (Uni-EM AIGC-SEM): electron micrographs with LabelMe instance annotations and EM-Common benchmark'
+short_name: UniEM materials SEM/TEM instance masks
+description: 243,238 training image-annotation pairs across 98 scenes plus a 614-pair benchmark subset (the releasable
+  part of EM-Common) of materials-science electron micrographs, mostly SEM with some TEM, each a PNG with a LabelMe
+  JSON of instance polygons. The training split also includes synthetic pairs from the authors' generation pipelines.
+landing_url: https://huggingface.co/datasets/UniParser/UniEM
+doi: null
+repository: HuggingFace
+accession: null
+authors:
+- Yiming Li
+- Nan Wang
+- Siyuan Zhang
+- Jiatian Chen
+- Huihan Wang
+- Chuanxun Fu
+- Zhiyi Xia
+- Guolin Ke
+- Yanhui Hong
+publications:
+- title: 'UniEM: A unified framework for scalable quantitative analysis of electron microscopy images'
+  doi: 10.48550/arXiv.2612.12645
+  url: https://arxiv.org/abs/2612.12645
+date_published: '2026-12-08'
+imaging:
+  modality:
+  - other
+  - TEM
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 1
+  organism: []
+  sample: Materials micrographs (battery cathode and anode particles, molecular sieves, nanodiamonds, nanowires,
+    alloys, pores, pollen grains, diatom frustules and others) from 98 training scenes
+  labels_stains: []
+data:
+  formats:
+  - png
+  size_bytes: 109595895816
+  n_items: 243852
+  access: open
+  download_url: https://huggingface.co/datasets/UniParser/UniEM
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  coverage: unknown
+  format: LabelMe JSON text (shape polygons) in the annotation_json column of parquet shards, next to the PNG bytes
+  source: mixed
+ml:
+  tasks:
+  - segmentation
+  splits_provided: true
+  benchmark: EM-Common (releasable subset, 614 pairs)
+  baseline_code_url: https://github.com/dptech-corp/UniEM
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-15T21:51:16Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/UniParser/UniEM
+  - https://huggingface.co/datasets/UniParser/UniEM/raw/main/README.md
+  - https://huggingface.co/datasets/UniParser/UniEM/raw/main/manifest.csv
+  - https://huggingface.co/api/datasets/UniParser/UniEM
+  - https://raw.githubusercontent.com/dptech-corp/UniEM/main/README.md
+  - https://arxiv.org/abs/2612.12645
+  - https://arxiv.org/pdf/2612.12645
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: true
+  last_checked: '2026-12-15T23:20:00Z'
+notes: 'HF repo is not gated; the card has no license field and the card, GitHub README and paper state no license,
+  only ''check the dataset card for usage terms'': license unknown. 319 parquet shards (manifest.csv: 243,852 samples,
+  109.6 GB): data/<scene>/ for 98 train scenes (243,238 pairs) plus benchmark/ (614 pairs, nine source collections).
+  The train split mixes real and synthetic pairs (README: ''including synthetic data produced by the generation
+  pipelines''; scene names such as aigc_* suggest generated data); which scenes are synthetic was not stated. Paper:
+  about 10,000 real annotated images, 600 of the 1,300 EM-Common images releasable. Pixel size not stated. Different
+  release from UniParser/EM3M (arXiv 2508.16239), which has open PRs. No SEM modality in the schema, so modality
+  is other. enricher: LabelMe polygons seen in 2 benchmark rows; size from full HF listing; GitHub code is Apache-2.0,
+  data license not stated.'
+technical:
+  method: header
+  size_source: file-listing
+  layout:
+    tree: "HF dataset UniParser/UniEM (main)   322 files  109.6 GB\n  README.md, manifest.csv, .gitattributes\n\
+      \  benchmark/                       3 *.parquet  507.9 MB  (614 rows)\n  data/<scene>/part-NNNN-of-NNNN.parquet\
+      \   316 shards, 98 scenes, 243,238 rows\n    data/agglomerated_ellipsoids/   1 file   110.5 MB\n    data/aigc_ebsd/\
+      \                 2 files  517.6 MB\n    data/app_particles/            98 files   39.4 GB\n    data/cathode_single_crystal_particles/\
+      \  46 files  19.6 GB\n    ... (94 more scene folders)\n  Parquet columns: scene, sample_id, image (PNG bytes\
+      \ + path), annotation_json (LabelMe text)"
+    n_files: 322
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/UniParser/UniEM/resolve/main/benchmark/part-0002-of-0003.parquet
+    size_bytes: 28518677
+    description: 'Smallest benchmark parquet shard: rows of PNG image bytes with their LabelMe JSON in the same
+      row'
+  arrays:
+  - role: raw
+    path_pattern: '{data/*,benchmark}/*.parquet'
+    format: other
+    axes: yxs
+    shape:
+    - 511
+    - 702
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: png
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'PNG bytes stored in the image column of Parquet shards (one row per image). PNG headers: 8-bit
+      RGB (colour type 2); sizes vary (511x702, 652x1093, 718x863 in benchmark, 512x512 in agglomerated_ellipsoids).
+      Whether the RGB samples are identical (grey stored as RGB) was not checked.'
+  - role: label
+    path_pattern: '{data/*,benchmark}/*.parquet'
+    format: json
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    encoding: polygons
+    classes:
+    - id: Object
+      name: Object (only label seen in 2 benchmark rows)
+    alignment: same-grid
+    alignment_notes: 'annotation_json column of the same row as the image: LabelMe 4.5.0 JSON, shape_type polygon
+      in pixel coordinates; imageHeight/imageWidth match the image (768x768 in the 2 rows read).'
+  notes: 'Listing: HF API, 322 files, 109,595,895,816 B exact (complete). Parquet is not readable by probe.py/sample.py;
+    read PNG IHDR headers from the first 2 MB of 2 shards (benchmark/part-0002, data/agglomerated_ellipsoids/part-0000;
+    image bytes are snappy-compressed inside the column, so pixel values were not decoded: no value range). Labels
+    read from the HF dataset viewer rows API (benchmark rows 0-1, scene pubdt_lpbf: 25 and 22 polygons, label Object).
+    TensorSwitch cannot convert Parquet-embedded PNGs as recorded; format other. No single archive: data.download_url
+    stays the repo page; direct shard URLs are .../resolve/main/<path> (usable, range requests). Voxel size not
+    found; checked: PNG headers (pHYs not readable), dataset card, HF API, GitHub README; paper not read in this
+    run. Data license unknown: card, HF API and GitHub README state none; the GitHub LICENSE (Apache-2.0) covers
+    the code repository.'
