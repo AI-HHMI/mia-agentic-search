@@ -1,13 +1,15 @@
 schema_version: '1.2'
 id: hf-hoefflin-glioma-he-cell-types
-title: Hoefflin glioma - H&E crops of IDH-mutant glioma sections with cell-region instance masks and cell-type labels
+title: Hoefflin glioma - H&E crops of IDH-mutant glioma sections with cell-region instance masks and cell-type
+  labels
 short_name: IDH-mutant glioma H&E cell instances and types
-description: 22,252 H&E RGB crops (512 x 512 px, 0.5 um/px) from 30 slides of 25 patients with IDH-mutant glioma, each with a
-  cell-region instance mask (2,448,212 distinct source cells, uint32 TIFF) and a cell-type mask with 17 labelled classes
-  (six malignant glioma states, astrocytes, oligodendrocytes, neurons, vascular cells, macrophages, T and B cells, neutrophils,
-  plus low and excluded labels). Masks and types come from the paired CODEX multiplex imaging of the original study (H&E aligned
-  to DAPI by the source creators), so they are machine generated. The original patient split is kept (18,400 train / 3,852 test
-  crops); 48 training crops were visually reviewed and marked usable.
+description: 22,252 H&E RGB crops (512 x 512 px, 0.5 um/px) from 30 slides of 25 patients with IDH-mutant
+  glioma, each with a cell-region instance mask (2,448,212 distinct source cells, uint32 TIFF) and a cell-type
+  mask with 17 labelled classes (six malignant glioma states, astrocytes, oligodendrocytes, neurons, vascular
+  cells, macrophages, T and B cells, neutrophils, plus low and excluded labels). Masks and types come
+  from the paired CODEX multiplex imaging of the original study (H&E aligned to DAPI by the source creators),
+  so they are machine generated. The original patient split is kept (18,400 train / 3,852 test crops);
+  48 training crops were visually reviewed and marked usable.
 landing_url: https://huggingface.co/datasets/csmp-hub/hoefflin-glioma
 doi: null
 repository: HuggingFace
@@ -39,10 +41,10 @@ imaging:
 data:
   formats:
   - other
-  size_bytes: 9219870463
+  size_bytes: 9222214212
   n_items: 22252
   access: open
-  download_url: null
+  download_url: https://huggingface.co/datasets/csmp-hub/hoefflin-glioma/tree/main
   download_method: http
 annotations:
   present: true
@@ -72,14 +74,152 @@ provenance:
   - https://huggingface.co/datasets/csmp-hub/hoefflin-glioma/raw/main/README.md
   - https://huggingface.co/datasets/csmp-hub/hoefflin-glioma/raw/main/manifest.json
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PPR1220053/fullTextXML
+  - https://huggingface.co/datasets/csmp-hub/hoefflin-glioma/resolve/main/classes.json
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-20T21:20:00Z'
-notes: 'Derived from one cohort of the SPORA collection (separate record spora-spatial-proteomics-atlas covers the whole atlas);
-  this is the H&E crop version with instance and cell-type masks on Hugging Face. Masks are machine generated source cell regions
-  (nuclear segmentation expanded by 2 um, per the card) and may miss cells; 24.8% of cells carry the low or excluded labels. The
-  preprint is CC BY-NC-ND, the dataset card states CC BY 4.0. Files are Parquet with image bytes inside, hence formats other.
-  Size is the Hugging Face storage figure.'
+  last_checked: '2026-12-20T21:52:14Z'
+notes: 'Derived from one cohort of the SPORA collection (separate record spora-spatial-proteomics-atlas
+  covers the whole atlas); this is the H&E crop version with instance and cell-type masks on Hugging Face.
+  Masks are machine generated source cell regions (nuclear segmentation expanded by 2 um, per the card)
+  and may miss cells; 24.8% of cells carry the low or excluded labels. The preprint is CC BY-NC-ND, the
+  dataset card states CC BY 4.0. Files are Parquet with image bytes inside, hence formats other. Size
+  is the Hugging Face storage figure. enricher: size 9222214212 B from HF file listing (was storage figure
+  9219870463).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                              18 files, 9.2 GB (Hugging Face dataset repo, main)\n  train.parquet\
+      \                   7.60 GB  18,400 crops (image, type PNG; inst uint32 TIFF per row)\n  test.parquet\
+      \                    1.59 GB  3,852 crops\n  training-index.parquet          80 KB    training crops\
+      \ without skip flags\n  reviewed-training-index.parquet 5.2 KB   48 reviewed crops\n  crop-quality.parquet\
+      \            97 KB    quality flags per crop\n  crop-instances.parquet          19.8 MB  instances\
+      \ per crop\n  cell-annotations.parquet        5.4 MB   source cell table\n  source-slides.parquet\
+      \           12 KB    slide and patient metadata\n  instance-counts.csv             4.0 MB   per-crop\
+      \ class counts\n  classes.json, class-support.json  cell-type codes (0 background, 1-17, 255 Unknown)\n\
+      \  manifest.json, README.md, LICENSE, reference.bib, examples.png, class-distribution.png, .gitattributes"
+    n_files: 18
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/csmp-hub/hoefflin-glioma/resolve/main/test.parquet
+    size_bytes: 1590329178
+    description: 'test.parquet (smaller of the two files with raw + both masks): 3,852 rows, each one
+      512x512 crop with image and type PNG bytes and inst TIFF bytes. The dataset has no per-crop files.'
+  arrays:
+  - role: raw
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Column image of train/test.parquet: RGB PNG bytes, one 512x512 crop per row; s =
+      RGB samples. 22,252 crops (18,400 train, 3,852 test) on a 512 px grid from 30 slides, edge crops
+      overlap; crops without annotated cells omitted.'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint32
+    compression: deflate
+    value_range:
+    - 0
+    - 3906
+    encoding: instance-ids
+    classes: null
+    n_ids_observed: 132
+    alignment: same-grid
+    alignment_notes: 'Column inst, same row as its image: uint32 TIFF (deflate) with original cell-region
+      IDs (0 background; IDs exceed 65,535, hence uint32); core_id + ID identifies a cell across crops.
+      Regions are nuclear segmentation expanded by 2 um (README).'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 17
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: Astro
+    - id: 2
+      name: Bcell
+    - id: 3
+      name: Mac
+    - id: 4
+      name: Neuron
+    - id: 5
+      name: Neutro
+    - id: 6
+      name: Oligo
+    - id: 7
+      name: TcellCD4
+    - id: 8
+      name: TcellCD8
+    - id: 9
+      name: Vasc
+    - id: 10
+      name: cAC1
+    - id: 11
+      name: cAC2
+    - id: 12
+      name: cMES
+    - id: 13
+      name: cMESHyp
+    - id: 14
+      name: cOPC
+    - id: 15
+      name: cUndiff
+    - id: 16
+      name: excluded
+    - id: 17
+      name: low
+    - id: 255
+      name: Unknown
+    n_ids_observed: null
+    alignment: same-grid
+    alignment_notes: 'Column type, same row as image and inst: cell-type code per pixel from classes.json
+      source_class_encoding (0 background, 255 reserved unknown). Codes 16 excluded and 17 low are source
+      quality labels, not cell types (24.8% of cells).'
+  notes: 'Files are Parquet (zstd column chunks) holding PNG/TIFF bytes per row; no parquet reader was
+    available, so the first 4.19 MB of test.parquet (plus a 2.1 MB recheck) was range-read and the zstd raw blocks unwrapped by
+    hand to decode 26 crops'' arrays (18 RGB images, 2 inst TIFFs, 7 type PNGs). Shapes/dtypes match README
+    (uint32 TIFF instances). value_range is from these few crops only (RGB 0-255, some edge crops contain
+    black 0 pixels; inst max 3906, up to 132 IDs per crop; type codes 0-17). normalization none: README
+    says H&E images retain their original RGB values (aligned to DAPI by the source creators). Masks are
+    machine generated (CODEX cell regions); 48 training crops human-reviewed usable, rest unreviewed.
+    Voxel size 0.5 um/px from README and manifest.json (mpp). No single archive: download_url is the repo
+    tree; direct files are resolve/main/train.parquet and test.parquet (both usable, range requests).
+    Not convertible by TensorSwitch: 2D, and Parquet-embedded images are not a format it reads.'
