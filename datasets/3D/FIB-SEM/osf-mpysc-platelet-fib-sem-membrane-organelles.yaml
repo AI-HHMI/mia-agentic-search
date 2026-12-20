@@ -2,7 +2,9 @@ schema_version: '1.2'
 id: osf-mpysc-platelet-fib-sem-membrane-organelles
 title: Deep-Learning-Cell-Seg - raw data and training labels (mouse platelet FIB-SEM)
 short_name: Mouse platelet FIB-SEM membrane/organelle labels
-description: Raw FIB-SEM volume data and manual training labels for U-Net ensemble segmentation of densely packed mouse platelets, their membranes and organelles. The OSF project holds a labelled training stack (57 slices of 1200x1200 px, 8-bit palette label image), the matching raw stack, and a large raw FIB-SEM region of interest for practice and testing.
+description: Raw FIB-SEM volume data and manual training labels for U-Net ensemble segmentation of densely packed mouse platelets,
+  their membranes and organelles. The OSF project holds a labelled training stack (57 slices of 1200x1200 px, 8-bit palette
+  label image), the matching raw stack, and a large raw FIB-SEM region of interest for practice and testing.
 landing_url: https://osf.io/mpysc/
 doi: null
 repository: other
@@ -24,12 +26,13 @@ imaging:
   channels: 1
   organism:
   - Mus musculus
-  sample: Platelets from FeCl3-induced carotid artery occlusive thrombi of wild-type C57BL/6 mice, plus resting platelets from healthy mice
+  sample: Platelets from FeCl3-induced carotid artery occlusive thrombi of wild-type C57BL/6 mice, plus resting platelets
+    from healthy mice
   labels_stains: []
 data:
   formats:
   - tiff
-  size_bytes: 1046688644
+  size_bytes: 1046688042
   n_items: 3
   access: open
   download_url: null
@@ -39,7 +42,8 @@ annotations:
   types:
   - semantic-segmentation
   coverage: dense
-  format: multi-page palette TIFF (LabeledPlatelets.tif, 57 slices)
+  format: multi-page palette TIFF (LabeledPlatelets.tif, 57 z-slices, LZW), binary 0/1 platelet-membrane mask on the RawPlatelets.tif
+    grid
   source: manual
 ml:
   tasks:
@@ -58,10 +62,97 @@ provenance:
   - https://api.osf.io/v2/nodes/mpysc/files/osfstorage/
   - https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.1979678/full
   - https://github.com/fultonsaj/Deep-Learning-Cell-Seg
+  - https://raw.githubusercontent.com/samuel-fulton/Cell-Seg/main/README.md
   confidence: 0.55
 verification:
   url_ok: true
   license_found: false
   annotations_verified: true
-  last_checked: '2026-12-20T13:14:10Z'
-notes: 'OSF API lists three files (CellSegPracticeData_ROI1.tif ~1.0 GB, RawPlatelets.tif 44.8 MB, LabeledPlatelets.tif 1.6 MB); OSF node has no licence set and the paper/README state none. Voxel size 5x5x7 nm is the paper value for the FIB-SEM data; not read from file headers. Label class-to-value mapping not stated (paper names membrane, mitochondria, a-granules, dense granules). Labeled stack header: 57 pages 1200x1200 uint8 palette; raw header 1200x1200 uint8 (page count truncated). Paper full text not open; read via Frontiers page (first 100k chars). Authors not captured. GitHub README repo name differs (fultonsaj vs samuel-fulton) between sources.'
+  last_checked: '2026-12-20T14:35:00Z'
+notes: 'OSF API lists three files (CellSegPracticeData_ROI1.tif 1,000,195,906 B, RawPlatelets.tif 44,844,176 B, LabeledPlatelets.tif
+  1,647,960 B); OSF node has no licence set and the paper/README state none. Voxel size 5x5x7 nm from paper Results ("hand-labeled
+  platelet membranes, with voxel dimensions of 5 nm x 5 nm x 7 nm"); file headers carry no calibration. enricher: labels are
+  binary 0/1 (sampled), one class: platelet membranes per paper (organelle labels are not in the OSF files); annotation format
+  corrected. enricher: size 1,046,688,042 B = sum of OSF API file sizes (was 1,046,688,644). Coverage: only RawPlatelets.tif
+  (57 slices, 1200x1200) is labelled; CellSegPracticeData_ROI1.tif (1000^3) is unlabelled test data. GitHub repo appears under
+  fultonsaj and samuel-fulton (same README).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "osfstorage/ (OSF node mpysc)\n  CellSegPracticeData_ROI1.tif   1,000,195,906 B  raw FIB-SEM ROI, unlabelled\n \
+      \ RawPlatelets.tif                  44,844,176 B  raw training stack\n  LabeledPlatelets.tif               1,647,960\
+      \ B  manual labels for RawPlatelets.tif"
+    n_files: 3
+    listing_complete: true
+  sample:
+    urls:
+    - https://osf.io/download/uaq7x/
+    - https://osf.io/download/2bc45/
+    size_bytes: 46492136
+    description: 'RawPlatelets.tif + LabeledPlatelets.tif: the labelled training stack (57 x 1200 x 1200) and its mask'
+  arrays:
+  - role: raw
+    path_pattern: RawPlatelets.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 57
+    - 1200
+    - 1200
+    shape_varies: false
+    dtype: uint8
+    compression: lzw
+    value_range:
+    - 21
+    - 189
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Plain multi-page TIFF; pages are z-slices (paper: labelled volume of 57 slices at 5x5x7 nm).'
+  - role: raw
+    path_pattern: CellSegPracticeData_ROI1.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 1000
+    - 1000
+    - 1000
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: ImageJ stack (slices=1000, axes zyx from the ImageJ header); unlabelled practice/test ROI.
+  - role: label
+    path_pattern: LabeledPlatelets.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 57
+    - 1200
+    - 1200
+    shape_varies: false
+    dtype: uint8
+    compression: lzw
+    value_range:
+    - 0
+    - 1
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: platelet membrane
+    alignment: same-grid
+    alignment_notes: Pairs with RawPlatelets.tif (identical shape 57x1200x1200, same BoundingBox ImageDescription). Palette
+      TIFF; values are indices 0/1 (78% background). Class name from the paper ("hand-labeled platelet membranes"), not from
+      the file.
+  notes: 'Listing: OSF API (3 files, exact sizes; listing.py does not read OSF). Probes: ROI1 ImageJ zyx [1000,1000,1000]
+    uint8 uncompressed, no calibration; RawPlatelets plain TIFF uint8 LZW; LabeledPlatelets palette TIFF 57 pages uint8 LZW.
+    Sample: RawPlatelets.tif + LabeledPlatelets.tif (46.5 MB): raw range 21-189, label values {0: 12,821,553, 1: 3,594,447}
+    (one sample). Voxel size 5x5x7 nm from the paper, headers uncalibrated. Download: all three OSF /download/ links pass
+    --download-check (redirect to Oracle object storage, ranges ok). No single archive of the whole node, so data.download_url
+    stays null; files are the three OSF links above. Readiness: the TensorSwitch planner matches sample files by URL basename,
+    and OSF /download/<guid>/ links carry no file name, so no sample matches an array; no named direct URL exists in the OSF
+    API.'
