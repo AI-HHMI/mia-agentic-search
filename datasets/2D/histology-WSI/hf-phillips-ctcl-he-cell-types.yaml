@@ -1,13 +1,15 @@
 schema_version: '1.2'
 id: hf-phillips-ctcl-he-cell-types
-title: Phillips CTCL - H&E crops of cutaneous T-cell lymphoma skin biopsies with cell-region instance masks and cell-type labels
+title: Phillips CTCL - H&E crops of cutaneous T-cell lymphoma skin biopsies with cell-region instance
+  masks and cell-type labels
 short_name: Skin lymphoma H&E cell instances and types
-description: 7,452 H&E RGB crops (512 x 512 px, about 0.377 um/px, 128 px stride) from 69 tissue-microarray regions of 14
-  patients with cutaneous T-cell lymphoma (pre- and post-pembrolizumab), each with a cell-region instance mask (107,331
-  distinct cells) and a cell-type mask with 23 classes (T-cell groups, B cells, macrophage subsets, Langerhans cells, stroma,
-  epithelium, malignant T cells and others). Masks and types come from the paired CODEX multiplex imaging of the original
-  Phillips et al. 2021 study (DRAQ5 nuclear-driven cell regions, X-shift clustering), so they are machine generated. The
-  original patient split is kept (5,940 train / 1,512 test crops).
+description: 7,452 H&E RGB crops (512 x 512 px, about 0.377 um/px, 128 px stride) from 69 tissue-microarray
+  regions of 14 patients with cutaneous T-cell lymphoma (pre- and post-pembrolizumab), each with a cell-region
+  instance mask (107,331 distinct cells) and a cell-type mask with 23 classes (T-cell groups, B cells,
+  macrophage subsets, Langerhans cells, stroma, epithelium, malignant T cells and others). Masks and types
+  come from the paired CODEX multiplex imaging of the original Phillips et al. 2021 study (DRAQ5 nuclear-driven
+  cell regions, X-shift clustering), so they are machine generated. The original patient split is kept
+  (5,940 train / 1,512 test crops).
 landing_url: https://huggingface.co/datasets/csmp-hub/phillips-ctcl
 doi: null
 repository: HuggingFace
@@ -32,16 +34,17 @@ imaging:
   channels: 3
   organism:
   - Homo sapiens
-  sample: Human cutaneous T-cell lymphoma skin biopsies in a tissue microarray (69 regions, 14 patients), H&E stained
+  sample: Human cutaneous T-cell lymphoma skin biopsies in a tissue microarray (69 regions, 14 patients),
+    H&E stained
   labels_stains:
   - H&E
 data:
   formats:
   - other
-  size_bytes: 3470362548
+  size_bytes: 3469018653
   n_items: 7452
   access: open
-  download_url: null
+  download_url: https://huggingface.co/datasets/csmp-hub/phillips-ctcl/tree/main
   download_method: http
 annotations:
   present: true
@@ -71,14 +74,161 @@ provenance:
   - https://huggingface.co/datasets/csmp-hub/phillips-ctcl/raw/main/README.md
   - https://huggingface.co/datasets/csmp-hub/phillips-ctcl/raw/main/manifest.json
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8602403/fullTextXML
+  - https://huggingface.co/datasets/csmp-hub/phillips-ctcl/resolve/main/classes.json
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-20T21:10:00Z'
-notes: 'Derived from one cohort of the SPORA collection (separate record spora-spatial-proteomics-atlas covers the whole atlas
-  as OME-Zarr); this is the H&E crop version with instance and cell-type masks on Hugging Face. Masks are machine generated
-  (CODEX Toolkit cell regions from DRAQ5; types from X-shift clustering) and may miss cells or be shifted. Crops overlap
-  (128 px stride). Files are Parquet with PNG bytes inside, hence formats other. Size is the Hugging Face storage figure;
-  H&E scanner details were not found in the paper.'
+  last_checked: '2026-12-20T21:48:58Z'
+notes: 'Derived from one cohort of the SPORA collection (separate record spora-spatial-proteomics-atlas
+  covers the whole atlas as OME-Zarr); this is the H&E crop version with instance and cell-type masks
+  on Hugging Face. Masks are machine generated (CODEX Toolkit cell regions from DRAQ5; types from X-shift
+  clustering) and may miss cells or be shifted. Crops overlap (128 px stride). Files are Parquet with
+  PNG bytes inside, hence formats other. Size is the Hugging Face storage figure; H&E scanner details
+  were not found in the paper. enricher: size 3469018653 B from HF file listing (was storage figure 3470362548).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                              17 files, 3.5 GB (Hugging Face dataset repo, main)\n  train.parquet\
+      \                   2.72 GB  5,940 crops (image, inst, type PNG bytes per row)\n  test.parquet \
+      \                   736 MB   1,512 crops\n  training-index.parquet          19 KB    training crop\
+      \ IDs\n  reviewed-training-index.parquet 2.6 KB   24 reviewed crops\n  crop-quality.parquet    \
+      \        25 KB    quality flags per crop\n  crop-instances.parquet          2.9 MB   instances per\
+      \ crop\n  cell-annotations.parquet        777 KB   source per-cell labels\n  instance-counts.csv\
+      \             1.4 MB   per-crop class counts\n  classes.json, class-support.json  cell-type codes\
+      \ (0 background, 1-23, 255 Unknown)\n  manifest.json, README.md, LICENSE, reference.bib, examples.png,\
+      \ class-distribution.png, .gitattributes"
+    n_files: 17
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/csmp-hub/phillips-ctcl/resolve/main/test.parquet
+    size_bytes: 736090996
+    description: 'test.parquet (smaller of the two files with raw + both masks): 1,512 rows, each one
+      512x512 crop with its image, inst and type PNG bytes. The dataset has no per-crop files.'
+  arrays:
+  - role: raw
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    dtype: uint8
+    compression: png
+    value_range:
+    - 23
+    - 249
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Column image of train/test.parquet: RGB PNG bytes (colour type 2), one 512x512 crop
+      per row; s = RGB samples. 7,452 crops (5,940 train, 1,512 test), 108 overlapping crops per 1,440x1,920
+      core (128 px stride).'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint16
+    compression: png
+    value_range:
+    - 0
+    - 1427
+    encoding: instance-ids
+    classes: null
+    n_ids_observed: 288
+    alignment: same-grid
+    alignment_notes: 'Column inst, same row as its image: cell-region instance IDs (0 background), original
+      source IDs; core_id + ID identifies a cell across overlapping crops.'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 23
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: B cells
+    - id: 2
+      name: CD4+ T cells
+    - id: 3
+      name: CD8+ T cells
+    - id: 4
+      name: CLA+ leukocytes
+    - id: 5
+      name: DCs, CD11c+
+    - id: 6
+      name: IDO+ stromal cells
+    - id: 7
+      name: Langerhans cells
+    - id: 8
+      name: PD1+CD4+ T cells
+    - id: 9
+      name: PD1+CD8+ T cells
+    - id: 10
+      name: Tregs
+    - id: 11
+      name: epithelium
+    - id: 12
+      name: lymphatics
+    - id: 13
+      name: macrophages (M1=M2)
+    - id: 14
+      name: macrophages (M1>M2)
+    - id: 15
+      name: macrophages (M2>M1)
+    - id: 16
+      name: mast cells
+    - id: 17
+      name: nerves
+    - id: 18
+      name: neutrophils
+    - id: 19
+      name: plasma cells
+    - id: 20
+      name: stroma
+    - id: 21
+      name: tumor cells
+    - id: 22
+      name: tumor cells, intraepithelial
+    - id: 23
+      name: vasculature
+    - id: 255
+      name: Unknown
+    n_ids_observed: null
+    alignment: same-grid
+    alignment_notes: 'Column type, same row as image and inst: cell-type code per pixel from classes.json
+      (0 background, 255 Unknown).'
+  notes: 'Files are Parquet (zstd column chunks) holding PNG bytes per row; no parquet reader was available,
+    so the first 4.19 MB of test.parquet was range-read and the zstd raw blocks unwrapped by hand to decode
+    19 PNGs (first crops of the test split: 8 RGB images, 4 inst, 7 type masks). Shapes/dtypes match README
+    and manifest.json. value_range is from these few crops only (RGB 23-249; inst max 1427, up to 288
+    IDs per crop; type codes 0-23). normalization none: README says images keep their original RGB values.
+    Masks are machine generated (CODEX cell regions, X-shift types); 24 training crops human-reviewed
+    usable, rest unreviewed; skip_training flags none. Voxel size 0.37744 um/px from README and manifest.json
+    (mpp). No single archive: download_url is the repo tree; direct files are resolve/main/train.parquet
+    and test.parquet (both usable, range requests). Not convertible by TensorSwitch: 2D, and Parquet-embedded
+    PNGs are not a format it reads.'
