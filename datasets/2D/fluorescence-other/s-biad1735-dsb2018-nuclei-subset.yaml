@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: s-biad1735-dsb2018-nuclei-subset
 title: Subset of Data Science Bowl 2018 used in Biaflows
 short_name: DSB2018 nuclei segmentation subset (fluorescence)
-description: A subset of 65 images with 65 manually annotated nucleus label masks drawn from the 2018 Data Science Bowl
-  nucleus segmentation dataset, assembled in the BIAFLOWS format for the nf-core compute_label_image_similarity module.
-  Images are 2D light microscopy of stained nuclei, mostly DAPI/Hoechst fluorescence plus some H&E tissue.
+description: A subset of 65 images with 65 manually annotated nucleus label masks drawn from the 2018 Data Science Bowl nucleus
+  segmentation dataset, assembled in the BIAFLOWS format for the nf-core compute_label_image_similarity module. Images are
+  2D light microscopy of stained nuclei, mostly DAPI/Hoechst fluorescence plus some H&E tissue.
 landing_url: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD1735
 doi: 10.6019/S-BIAD1735
 repository: BioImageArchive
@@ -31,8 +31,9 @@ imaging:
   - brightfield
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
-  organism: []
+  channels: 1
+  organism:
+  - Homo sapiens
   sample: Cultured-cell nuclei (DAPI/Hoechst) and H&E-stained tissue from many experiments and instruments
   labels_stains:
   - DAPI
@@ -44,7 +45,7 @@ data:
   size_bytes: 56011725
   n_items: 65
   access: open
-  download_url: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/735/S-BIAD1735
+  download_url: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/735/S-BIAD1735/Files/
   download_method: http
 annotations:
   present: true
@@ -69,14 +70,80 @@ provenance:
   - https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD1735
   - https://www.ebi.ac.uk/biostudies/api/v1/files/S-BIAD1735?length=200&start=0
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6919559/fullTextXML
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/735/S-BIAD1735/Files/annotations.tsv
   confidence: 0.8
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-21T20:48:14Z'
-notes: 'Subset of the DSB2018 data (original: 841 images, 37,333 nuclei, BBBC038, CC0 per paper; this BioImage Archive deposit
-  states CC BY 4.0). The record states the full DSB2018 annotated-nuclei counts, not the subset''s own counts. 65 images plus
-  65 label TIFFs (56 MB) per the BioStudies file listing. Pixel/voxel size, organism and image bit depth are not stated on the
-  study page, file listing or the paper Methods (per-experiment resolutions vary; 15 resolutions in the full set). Peek of TIFF
-  headers not done. Not checked against other DSB2018 records beyond dedup (no shared DOI/accession).'
+  last_checked: '2026-12-21T22:00:00Z'
+notes: 'Subset of DSB2018 (BBBC038; full set 841 images, 37,333 nuclei, CC0 per paper); this BioImage Archive deposit states
+  CC BY 4.0. 65 images + 65 label TIFFs (56,011,725 B, BioStudies file list). Voxel size not stated (DSB2018 mixes 15 resolutions).
+  enricher: organism Homo sapiens from the deposit''s Biosample (was empty); the full DSB2018 includes other animal models
+  per the paper. enricher: channels 1 (images are grey stored as RGB in 4 sampled files) (was null). enricher: download_url
+  set to the Files/ folder (was the study root); no single archive. Pairing: biaflow/labels/<stem>_lbl.tif <-> biaflow/images/<stem>.tif
+  (annotations.tsv).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "Files/\n  annotations.json, annotations.tsv, files_list.json, files_list.tsv   (~46 KB, file metadata)\n  biaflow/images/\
+      \   65 files  33.5 MB  <sha256>.tif  (uint8 RGB, grey stored as RGB)\n  biaflow/labels/   65 files  22.4 MB  <sha256>_lbl.tif\
+      \  (uint16 instance ids)"
+    n_files: 134
+    listing_complete: true
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/735/S-BIAD1735/Files/biaflow/images/0114f484a16c152baa2d82fdd43740880a762c93f436c8988ac461c5c9dbe7d5.tif
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/735/S-BIAD1735/Files/biaflow/labels/0114f484a16c152baa2d82fdd43740880a762c93f436c8988ac461c5c9dbe7d5_lbl.tif
+    size_bytes: 328237
+    description: One 256x256 image and its instance label mask (the smallest pair)
+  arrays:
+  - role: raw
+    path_pattern: biaflow/images/*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 256
+    - 256
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 1
+    - 79
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Single-page RGB TIFFs (photometric 2, 3 samples per pixel), shape varies per image (seen 256x256, 390x239,
+      519x253, 520x696). In all 4 sampled files the 3 samples are identical: one grey channel stored as RGB, so axes yxs with
+      s = RGB samples.'
+  - role: label
+    path_pattern: biaflow/labels/*_lbl.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 7
+    normalization: unknown
+    encoding: instance-ids
+    classes:
+    - id: null
+      name: nucleus
+    alignment: same-grid
+    alignment_notes: 'Pairing: biaflow/labels/<stem>_lbl.tif annotates biaflow/images/<stem>.tif (annotations.tsv source_image
+      column). Label yx shape equals the image yx shape in all 4 sampled pairs. Values 0 = background, 1..N consecutive nucleus
+      ids (e.g. 0-63 with 64 distinct values in a 519x253 mask).'
+  notes: 'Listing: BioStudies files API, 130 data files with exact sizes, total 56,011,725 B (images + labels); the HTTP index
+    adds 4 metadata files (annotations/files_list .json/.tsv, ~46 KB) with rounded sizes, so size_source is page-stated, not
+    file-listing (listing.py read only the rounded HTTP index; FTP refused). Probed 2 images + 2 labels; sampled 4 raw/label
+    pairs (~3.3 MB). value_range is from one sample (256x256); other images reach 237-242. Voxel size not found; checked:
+    TIFF headers (no calibration), BioStudies study API (multiple instruments/settings), files_list/annotations TSVs, DSB2018
+    paper full text (15 image resolutions, none per image). No single archive: files are direct per-file https links under
+    Files/biaflow/ (range requests work).'
