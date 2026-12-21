@@ -42,11 +42,11 @@ data:
   formats:
   - tiff
   - czi
-  size_bytes: null
+  size_bytes: 59850786880
   n_items: 16
   access: open
   download_url: null
-  download_method: other
+  download_method: http
 annotations:
   present: true
   types:
@@ -74,10 +74,108 @@ provenance:
   - https://omero.mesocentre.uca.fr/api/v0/m/datasets/5413/images/
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC13817624
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13817624/fullTextXML
+  - https://omero.mesocentre.uca.fr/api/v0/m/projects/2903/datasets/
+  - https://omero.mesocentre.uca.fr/api/v0/m/datasets/5415/images/
+  - https://omero.mesocentre.uca.fr/api/v0/m/datasets/5416/images/
+  - https://omero.mesocentre.uca.fr/api/v0/m/datasets/5461/images/
+  - https://omero.mesocentre.uca.fr/api/v0/m/datasets/5414/images/
   confidence: 0.75
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-21T17:35:00Z'
-notes: 'OMERO project 2903 (Universite Clermont Auvergne): Training_Raw 5412 and Training_Ground-truth_Mask 5411 (14 stacks each), Eval_Raw 5415 and Eval_Ground-Truth_Mask 5413 (2 each), High Resolution 5416 (14 czi), Predictions 5461 (unlabelled E4.5). Paper table says CC-BY, free; version not stated, CC-BY-4.0 assumed. Voxel size from OMERO metadata of the 512x512 low-res stacks (z 0.992-0.997 um; paper: 0.21x0.21x1 um); high-res czi are 0.076x0.076x0.19 um. Masks come semi-automatically from Lamin-GFP (Fiji local minima), corrected with MorphoLibJ, downscaled to DAPI. Total size not stated and no single archive link; files are downloaded per image from OMERO.'
+  last_checked: '2026-12-21T17:52:00Z'
+notes: 'OMERO project 2903 (Universite Clermont Auvergne): Training_Raw 5412 and Training_Ground-truth_Mask 5411 (14 stacks each), Eval_Raw 5415 and Eval_Ground-Truth_Mask 5413 (2 each), High Resolution 5416 (14 czi), Predictions 5461 (unlabelled E4.5). Paper table says CC-BY, free; version not stated, CC-BY-4.0 assumed. Voxel size from OMERO metadata of the 512x512 low-res stacks (z 0.992-0.997 um; paper: 0.21x0.21x1 um); high-res czi are 0.076x0.076x0.19 um. Masks come semi-automatically from Lamin-GFP (Fiji local minima), corrected with MorphoLibJ, downscaled to DAPI. enricher: size estimated from OMERO image dimensions (was null); per-image download URLs found.'
+technical:
+  method: sample
+  size_source: estimated
+  layout:
+    tree: "project-2903/ (OMERO project; folders = OMERO datasets)\n  Training_Raw/                 14 x 20240529_DAPI-LaminGFP-NN.tif  (ImageJ TIFF, 512x512 x 80-110 z, uint8, DAPI)\n  Training_Ground-truth_Mask/   14 x 20240529_DAPI-LaminGFP-NN.tif  (same names and shapes, classes 0/1/2)\n  Eval_Raw/                      2 x 20240528_DAPI-LaminGFP-{10,31}.tif  (512x512 x 103 / 92 z; uint8 / uint16)\n  Eval_Ground-Truth_Mask/        2 x 20240528_DAPI-LaminGFP-{10,31}.tif\n  Eval_Prediction_Mask/          2 x 20240528_DAPI-LaminGFP-{10,31}.tif  (Biom3D predictions)\n  High Resolution/              14 x 20240529_DAPI-LaminGFP-NN.czi  (2 ch DAPI + Lamin-GFP, 1380x1380 x 435-579 z, uint16)\n  Predictions/                  16 x image-NN.tif  (unlabelled E4.5, 3 ch, 1024x1024 x 58-94 z, uint8)"
+    n_files: 64
+    listing_complete: true
+  sample:
+    urls:
+    - https://omero.mesocentre.uca.fr/webgateway/archived_files/download/322560/
+    - https://omero.mesocentre.uca.fr/webgateway/archived_files/download/322574/
+    size_bytes: 48857779
+    description: 'Training stack 20240529_DAPI-LaminGFP-02.tif: raw DAPI (Training_Raw, OMERO image 322560) + 3-class mask (Training_Ground-truth_Mask, image 322574), 91x512x512 uint8 each'
+  arrays:
+  - role: raw
+    path_pattern: Training_Raw/*.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 91
+    - 512
+    - 512
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'DAPI low-resolution stacks (training input). ImageJ TIFF header: 0.20716 um/px lateral, no z spacing stored.'
+  - role: label
+    path_pattern: Training_Ground-truth_Mask/*.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 91
+    - 512
+    - 512
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 2
+    normalization: none
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: nucleus
+    - id: 2
+      name: interface between touching nuclei
+    alignment: same-grid
+    alignment_notes: 'Pairing: same file name as Training_Raw/. Sampled pair has identical shape (91x512x512). Mask header calibration 0.20537 um/px, z 0.9918 um vs raw 0.20716 um/px (masks were made on high-res Lamin-GFP stacks and downscaled to the DAPI grid). Nuclei are separated by class 2, not instance IDs.'
+  - role: raw
+    path_pattern: Eval_Raw/*.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 103
+    - 512
+    - 512
+    shape_varies: true
+    dtype: uint8
+    compression: unknown
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 2 evaluation stacks; OMERO lists -10 as uint8 and -31 as uint16.
+  - role: label
+    path_pattern: Eval_Ground-Truth_Mask/*.tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 103
+    - 512
+    - 512
+    shape_varies: true
+    dtype: uint8
+    compression: unknown
+    value_range: null
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: nucleus
+    alignment: same-grid
+    alignment_notes: 'Pairing: same file name as Eval_Raw/, same OMERO shapes. Paper: section C masks plus a threshold that removes class 2. OMERO pixel stats give max 255 for -10, so foreground may be 255 rather than 1 (not sampled).'
+  notes: 'Listing from the OMERO JSON API (api/v0/m/datasets/<id>/images, 7 datasets, 64 images; no file sizes, so not a confirmed size). Size estimated (uncompressed) from OMERO''s per-image dimensions summed over all 64 images: 59,850,786,880 B (59.9 GB), of which 54,976,219,200 B are the 14 High Resolution CZIs (stored compressed: image 322591 downloads as 1,570,155,712 B vs 3.63 GB uncompressed). Raw + label arrays alone (tools/estimate_size.py): raw 14 x 91x512x512 uint8 + label 14 x 91x512x512 uint8 + raw 2 x 103x512x512 uint8 + label 2 x 103x512x512 uint8 = 775,946,240 B; shapes vary, so approximate. Not described as arrays (miao has only raw/labels): High Resolution/*.czi (2 ch, czyx 2x435-579x1380x1380 uint16, 0.0762x0.0762x0.19 um, masks were drawn on these), Eval_Prediction_Mask/ (Biom3D predictions), Predictions/ (16 unlabelled E4.5 3-ch 1024x1024 stacks). value_range from one sampled pair (image 322560 / 322574). Downloads: per image via webgateway/archived_files/download/<image id>/ (GET works without login, HEAD redirects to login; no range requests); no single archive. Host omero.mesocentre.uca.fr is not on TensorSwitch''s allowlist, and sample URLs carry image IDs, not file names, so they can''t match path_pattern.'
