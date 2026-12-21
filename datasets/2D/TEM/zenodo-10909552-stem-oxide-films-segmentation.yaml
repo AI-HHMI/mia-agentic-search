@@ -2,23 +2,29 @@ schema_version: '1.2'
 id: zenodo-10909552-stem-oxide-films-segmentation
 title: Images and Labels for Segmentation Studies in Microscopy
 short_name: Oxide thin-film STEM segmentation (STEM)
-description: 82 STEM (ADF/HAADF) images of oxide thin-film heterostructures (e.g. LaMnO3/SrTiO3, LSTO, LaFeO3) as JPG, with per-image folders of PNG label masks (258 PNGs).
+description: 82 STEM (ADF/HAADF) images of oxide thin-film heterostructures (e.g. LaMnO3/SrTiO3, La:SrTiO3, LaFeO3, SrTiO3/Ge)
+  as greyscale JPG, with one folder of per-material binary PNG masks per image (258 PNGs), made in Label Studio with a SAM
+  backend.
 landing_url: https://zenodo.org/records/10909552
 doi: 10.5281/zenodo.10909552
 repository: Zenodo
 accession: '10909552'
 authors:
 - Steven Spurgeon
-publications: []
+publications:
+- title: 'SAM-I-Am: Semantic Boosting for Zero-shot Atomic-Scale Electron Micrograph Segmentation'
+  doi: 10.48550/arXiv.2404.06638
+  url: https://arxiv.org/abs/2404.06638
 date_published: '2024-04-02'
 imaging:
   modality:
   - TEM
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 1
   organism: []
-  sample: Oxide thin films on SrTiO3 substrates (materials science, not biological); file names indicate LaMnO3, LSTO, LaFeO3 and STO samples
+  sample: Oxide thin films on SrTiO3 substrates (materials science, not biological); file names indicate LaMnO3, LSTO, LaFeO3
+    and STO samples
   labels_stains: []
 data:
   formats:
@@ -34,7 +40,7 @@ annotations:
   types:
   - semantic-segmentation
   coverage: unknown
-  format: One folder of PNG masks per image under dataset2/labels/
+  format: One binary PNG mask per material per image in stem-data/dataset{1,2}/labels/<image stem>/ (Label Studio brush exports)
   source: unknown
 ml:
   tasks:
@@ -51,10 +57,92 @@ provenance:
   evidence_urls:
   - https://zenodo.org/records/10909552
   - https://zenodo.org/records/10909552/files/stem_data.tar.gz
-  confidence: 0.6
+  - https://zenodo.org/api/records/10909552
+  - https://arxiv.org/html/2404.06638v1
+  confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-21T19:30:00Z'
-notes: 'Materials-science STEM, scanning TEM (ADF/HAADF) modelled as TEM. The Zenodo page has no description, paper or pixel size; sources checked: the record page and the archive listing (tar.gz of 23 MB streamed to list members, then deleted). The archive has stem-data/dataset2/images (82 jpg) and dataset2/labels/<image>/ folders with 258 png; stem-data/dataset1 is empty. Label member names look like Label Studio brush exports with per-material masks (e.g. PtC-merged.png, STO-merged.png, tag-GE); class definitions and annotation procedure are not documented, and no paper is linked. Mask-per-image folder structure inferred from the member list only; masks were not opened.'
+  last_checked: '2026-12-21T21:05:00Z'
+notes: 'Materials-science STEM (ADF/HAADF), modelled as TEM; not biological, so organism is empty. Archive: stem-data/dataset1
+  (32 images, 107 masks) and dataset2 (50 images, 151 masks). enricher: dataset1 is not empty (harvest note was wrong); masks
+  opened and paired. Paper (arXiv 2404.06638) cites this record: 82 STEM images, mostly 1024x1024, some 2048x2048, 2-4 materials
+  each, labels by two domain experts in Label Studio with a SAM ML backend for AI-assisted annotation; the share of manual
+  vs SAM-drawn masks is not stated, so annotations.source stays unknown. Materials (mask classes): La:SrTiO3, SrTiO3, Ge,
+  Nb:SrTiO3, WO3, LaFeO3, LaMnO3, La0.8Sr0.2FeO3, Pt/C. Pixel size stated nowhere (page, API, paper, JPEG headers).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                                         1 file   23.1 MB  (Zenodo API)\nstem_data.tar.gz                   \
+      \        23.1 MB  (downloaded, read with tarfile)\n  stem-data/dataset1/images/*.jpg          32 files\n  stem-data/dataset1/labels/<image\
+      \ stem>/*.png  107 files (32 folders)\n  stem-data/dataset2/images/*.jpg          50 files\n  stem-data/dataset2/labels/<image\
+      \ stem>/*.png  151 files (50 folders)"
+    n_files: 1
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: stem_data.tar.gz::stem-data/dataset*/images/*.jpg
+    format: jpeg
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint8
+    compression: jpeg
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Greyscale (PIL mode L) JPEGs; 62 are 1024x1024, 18 are 2048x2048, 2 are 512x512. No EXIF or scale metadata.
+  - role: label
+    path_pattern: stem_data.tar.gz::stem-data/dataset*/labels/*/*.png
+    format: png
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    shape_varies: true
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes:
+    - id: null
+      name: La:SrTiO3
+    - id: null
+      name: SrTiO3
+    - id: null
+      name: Ge
+    - id: null
+      name: Nb:SrTiO3
+    - id: null
+      name: WO3
+    - id: null
+      name: LaFeO3
+    - id: null
+      name: LaMnO3
+    - id: null
+      name: La0.8Sr0.2FeO3
+    - id: null
+      name: Pt/C
+    alignment: same-grid
+    alignment_notes: 'Pairing: images/<stem>.jpg <-> labels/<stem>/*.png in the same datasetN folder; one mask per material,
+      material named in the file name (e.g. LaMnO3-merged.png, task-5-annotation-12-by-2-tag-SrTiO3-0.png); 2-4 masks per
+      image (52 images with 3, 21 with 4, 9 with 2). All 258 masks match their image''s shape. 186 masks are strictly {0,255};
+      72 have intermediate values (e.g. 160 distinct values), likely anti-aliased brush edges. Class names from the paper;
+      names in files vary (STO, SrTiO3, La-STO, LSFO1, background).'
+  notes: 'Downloaded the whole 23,051,946 B tar.gz (logged) and read every member with Python tarfile + PIL (no code from
+    the dataset run): 340 files, 23,775,719 B uncompressed, 82 JPG + 258 PNG. value_range is over all 82 images / all masks.
+    Size: Zenodo API lists one file with exact size (listing.py file-listing). No sample.urls: the data are only offered as
+    one tar.gz, and TensorSwitch can pull members only from zip archives; the whole archive (23 MB, direct, range requests
+    OK) is data.download_url. Voxel size not found; checked: JPEG headers (JFIF density only, no EXIF), Zenodo API (no description),
+    paper arXiv 2404.06638 (no pixel size), no code repo linked. Images come from different STEM sessions and magnifications,
+    so one shared pixel size is unlikely anyway.'
