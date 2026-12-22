@@ -1,0 +1,125 @@
+schema_version: '1.2'
+id: nist-live-nih3t3-phase-contrast-manual-masks
+title: 'NIST reference manual segmentations: live NIH 3T3 phase contrast time-lapse'
+short_name: NIH 3T3 phase contrast time-lapse masks
+description: Time-lapse phase contrast images of live NIH 3T3 fibroblasts (238 frames, one frame every 15 minutes)
+  with a manual segmentation mask for every frame. Reference data from NIST for evaluating cell segmentation in
+  phase contrast images.
+landing_url: https://isg.nist.gov/deepzoomweb/data/dissemination
+doi: null
+repository: other
+accession: null
+authors: []
+publications: []
+date_published: null
+imaging:
+  modality:
+  - phase-contrast
+  dimensionality: 2D+t
+  voxel_size_nm: null
+  channels: 1
+  organism:
+  - Mus musculus
+  sample: Live NIH 3T3 fibroblasts imaged every 15 min for over 62 h at 37 C and 5% CO2 on a Zeiss 200M inverted
+    microscope, 10X 0.3 NA objective, CoolSNAP HQ CCD with 2x2 binning
+  labels_stains: []
+data:
+  formats:
+  - tiff
+  size_bytes: 93451493
+  n_items: 238
+  access: open
+  download_url: https://isg.nist.gov/deepzoomweb/dissemination/3t3/Live_NIH_3T3.zip
+  download_method: http
+annotations:
+  present: true
+  types:
+  - semantic-segmentation
+  coverage: dense
+  format: TIFF masks named segmented_mask_NNN.tif, one per frame
+  source: manual
+ml:
+  tasks:
+  - segmentation
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-16T14:15:52Z'
+  evidence_urls:
+  - https://isg.nist.gov/deepzoomweb/data/dissemination
+  - https://isg.nist.gov/deepzoomweb/dissemination/3t3/Live_NIH_3T3.zip
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: true
+  last_checked: '2026-12-16T16:30:00Z'
+notes: 'Zip listing (peek_archive): 476 files, 93.5 MB compressed, 238 raw phase images (Live_NIH_3T3_Raw_PC_Images/phase_image_NNN.tif)
+  and 238 masks (Live_NIH_3T3_Manual_Segmentation/segmented_mask_NNN.tif). The page states 520x696 pixel frames,
+  12 marked stage locations and three time-lapse sets with three replicates each plus GFP fluorescence; this zip
+  holds one phase contrast series (238 frames). The page gives no license or terms, no DOI, no pixel size, and does
+  not say who drew the masks or whether they are binary or per-cell, so spdx is unknown. enricher: masks hold consecutive
+  integer IDs (0-12 in one sample, small regions), likely per-cell, not stated; size_bytes exact from zip listing
+  (was 93.5 MB). No paper is cited on the page; none was found for this series, so no publication is listed.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "Live_NIH_3T3.zip (93,451,493 B, 476 members)\n  Live_NIH_3T3_Raw_PC_Images/        238 files  phase_image_NNN.tif\
+      \     (172.6 MB uncompressed)\n  Live_NIH_3T3_Manual_Segmentation/  238 files  segmented_mask_NNN.tif  (11.6\
+      \ MB)"
+    n_files: 1
+    listing_complete: true
+  sample:
+    urls:
+    - https://isg.nist.gov/deepzoomweb/dissemination/3t3/Live_NIH_3T3.zip::Live_NIH_3T3_Raw_PC_Images/phase_image_001.tif
+    - https://isg.nist.gov/deepzoomweb/dissemination/3t3/Live_NIH_3T3.zip::Live_NIH_3T3_Manual_Segmentation/segmented_mask_001.tif
+    size_bytes: 753202
+    description: 'Frame 001: phase image and its manual mask (zip members).'
+  arrays:
+  - role: raw
+    path_pattern: Live_NIH_3T3.zip::Live_NIH_3T3_Raw_PC_Images/phase_image_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 520
+    - 696
+    shape_varies: false
+    dtype: uint16
+    compression: packbits
+    value_range:
+    - 0
+    - 65535
+    normalization: contrast-stretched
+    alignment: not-applicable
+    alignment_notes: One single-page plain TIFF per time point (238 frames, NNN = frame index, 15 min apart per
+      the page).
+  - role: label
+    path_pattern: Live_NIH_3T3.zip::Live_NIH_3T3_Manual_Segmentation/segmented_mask_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 520
+    - 696
+    shape_varies: false
+    dtype: uint16
+    compression: packbits
+    value_range:
+    - 0
+    - 12
+    encoding: unknown
+    alignment: same-grid
+    alignment_notes: 'Pairing: phase_image_NNN.tif <-> segmented_mask_NNN.tif (same frame number). Same shape. Sample
+      mask: values 0-12 consecutive, each nonzero value 290-880 px (98% background), consistent with per-cell IDs
+      but not documented.'
+  notes: 'Listed with listing.py (zip complete, 476 members, 93,451,493 B). Probed frame 001 raw + mask; sampled
+    the pair (372 KB + 3 KB read); value_range from one sample. Raw uses 0 and 65535 with only 376 distinct values,
+    i.e. saturated at both ends: contrast-stretched per the rule (not documented). Voxel size not found; checked:
+    TIFF headers (no calibration), dissemination page (10x 0.3 NA, 0.63x lens, CoolSNAP HQ 2x2 binning but no pixel
+    size; not computed from specs), Chalfoun et al. 2015 EGT paper (not open access). Zip is direct with range requests
+    but isg.nist.gov is not on the TensorSwitch fetch allowlist.'
