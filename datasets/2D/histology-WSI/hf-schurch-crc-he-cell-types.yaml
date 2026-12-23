@@ -1,0 +1,234 @@
+schema_version: '1.2'
+id: hf-schurch-crc-he-cell-types
+title: Schürch CRC - H&E crops of colorectal cancer tissue with cell-region instance masks and cell-type labels
+short_name: Colorectal cancer H&E cell instances and types
+description: 4,900 H&E RGB crops (512 x 512 px, about 0.377 um/px) cut from 140 colorectal cancer tissue-microarray cores of 35 patients,
+  each with a cell-region instance mask (257,702 distinct source cells) and a cell-type mask (about 30 classes such as tumor cells,
+  macrophages, T-cell subsets, B cells, stroma). Masks and types come from the paired CODEX multiplex imaging of the original Schürch
+  et al. 2020 study (DRAQ5 nuclear-driven cell regions, X-shift clustering), so they are machine generated. The original patient train/test
+  split is kept (3,780 train / 1,120 test crops). A 60-crop manual review flags 131 crops as unsuitable for training (skip_training).
+landing_url: https://huggingface.co/datasets/csmp-hub/schurch-crc
+doi: null
+repository: HuggingFace
+accession: null
+authors:
+- Christian M. Schürch
+- Salil S. Bhate
+- Garry P. Nolan
+publications:
+- title: Coordinated Cellular Neighborhoods Orchestrate Antitumoral Immunity at the Colorectal Cancer Invasive Front
+  doi: 10.1016/j.cell.2020.10.021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7479520/
+date_published: '2026-11-01'
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 377.44
+    y: 377.44
+    z: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: Human colorectal cancer tissue-microarray cores (140 cores, 35 patients), H&E stained
+  labels_stains:
+  - H&E
+data:
+  formats:
+  - other
+  size_bytes: 2371218582
+  n_items: 4900
+  access: open
+  download_url: https://huggingface.co/datasets/csmp-hub/schurch-crc/tree/main
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  - semantic-segmentation
+  - classification
+  coverage: dense
+  format: PNG bytes (uint16 instance mask, uint8 cell-type mask) stored in Parquet columns
+  source: automatic
+ml:
+  tasks:
+  - segmentation
+  - classification
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-4.0
+  url: https://huggingface.co/datasets/csmp-hub/schurch-crc/blob/main/README.md
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-20T20:16:39Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/csmp-hub/schurch-crc
+  - https://huggingface.co/api/datasets/csmp-hub/schurch-crc
+  - https://huggingface.co/datasets/csmp-hub/schurch-crc/raw/main/README.md
+  - https://huggingface.co/datasets/csmp-hub/schurch-crc/raw/main/manifest.json
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7479520/
+  - https://huggingface.co/datasets/csmp-hub/schurch-crc/resolve/main/classes.json
+  confidence: 0.7
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-20T20:58:00Z'
+notes: 'Derived from one cohort of the SPORA collection (separate record spora-spatial-proteomics-atlas covers the whole atlas as OME-Zarr);
+  this is the H&E crop version with instance and cell-type masks on Hugging Face. Masks are machine generated (CODEX Toolkit cell regions
+  from DRAQ5; types from X-shift clustering) and may miss cells or be shifted; 47 of 60 reviewed training crops usable, all test crops
+  unreviewed. Crops overlap (256 px stride). Files are Parquet with PNG bytes inside, hence formats other. enricher: size 2371218582
+  B from HF file listing (was page-stated 2.37e9).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                          14 files, 2.4 GB (Hugging Face dataset repo, main)\n  train.parquet             1.82 GB  3,780\
+      \ crops (image, inst, type PNG bytes per row)\n  test.parquet              544 MB   1,120 crops\n  training-index.parquet    14\
+      \ KB    IDs of 3,649 crops without skip_training\n  crop-instances.parquet    3.1 MB   instances per crop\n  cell-annotations.parquet\
+      \  175 KB   source per-cell labels\n  instance-counts.csv       1.0 MB   per-crop class counts\n  classes.json              cell-type\
+      \ codes (0 background, 1-29, 255 Unknown)\n  manifest.json, README.md, LICENSE, reference.bib, examples.png, class-distribution.png,\
+      \ .gitattributes"
+    n_files: 14
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/csmp-hub/schurch-crc/resolve/main/test.parquet
+    size_bytes: 544175117
+    description: 'test.parquet (smallest file with raw + both masks): 1,120 rows, each one 512x512 crop with its image, inst and type
+      PNG bytes. The dataset has no per-crop files.'
+  arrays:
+  - role: raw
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 208
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Column image of train/test.parquet: RGB PNG bytes (colour type 2), one 512x512 crop per row; s = RGB samples.
+      4,900 crops (3,780 train, 1,120 test).'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint16
+    compression: png
+    value_range:
+    - 0
+    - 2674
+    encoding: instance-ids
+    classes: null
+    n_ids_observed: 326
+    alignment: same-grid
+    alignment_notes: 'Column inst, same row as its image: cell-region instance IDs (0 background), unique per core (core_id + ID identifies
+      a cell). README warns of small image-to-mask shifts.'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: None
+    - id: 1
+      name: granulocytes
+    - id: 2
+      name: vasculature
+    - id: 3
+      name: CD4+ T cells CD45RO+
+    - id: 4
+      name: tumor cells
+    - id: 5
+      name: stroma
+    - id: 6
+      name: CD68+CD163+ macrophages
+    - id: 7
+      name: adipocytes
+    - id: 8
+      name: plasma cells
+    - id: 9
+      name: CD8+ T cells
+    - id: 10
+      name: dirt
+    - id: 11
+      name: Tregs
+    - id: 12
+      name: CD4+ T cells
+    - id: 13
+      name: CD11c+ DCs
+    - id: 14
+      name: B cells
+    - id: 15
+      name: CD11b+CD68+ macrophages
+    - id: 16
+      name: smooth muscle
+    - id: 17
+      name: undefined
+    - id: 18
+      name: tumor cells / immune cells
+    - id: 19
+      name: immune cells / vasculature
+    - id: 20
+      name: immune cells
+    - id: 21
+      name: NK cells
+    - id: 22
+      name: nerves
+    - id: 23
+      name: CD68+ macrophages GzmB+
+    - id: 24
+      name: CD68+ macrophages
+    - id: 25
+      name: lymphatics
+    - id: 26
+      name: CD11b+ monocytes
+    - id: 27
+      name: CD4+ T cells GATA3+
+    - id: 28
+      name: CD163+ macrophages
+    - id: 29
+      name: CD3+ T cells
+    - id: 255
+      name: Unknown
+    n_ids_observed: null
+    alignment: same-grid
+    alignment_notes: 'Column type, same row as image and inst: cell-type code per pixel from classes.json (0 background, 255 Unknown),
+      built by joining instance IDs to the source cell table.'
+  notes: 'Files are Parquet (zstd column chunks) holding PNG bytes per row; no parquet reader was available, so 4.26 MB of test.parquet
+    (range 0-4 MB) was read and the zstd raw blocks unwrapped by hand to decode 17 PNGs (crops 1-3 of the test split). Shapes/dtypes
+    match README and manifest.json. value_range is from these few crops only (RGB 0-208; inst max 2674 with 326 IDs in one crop; type
+    codes up to 24 plus 255). normalization none: README says images retain native RGB values. Masks are machine generated (CODEX cell
+    regions, X-shift types); skip_training flags 131 crops; ignored_regions per crop. Voxel size 0.37744 um/px from README and manifest.json
+    (mpp). No single archive: download_url is the repo tree; direct files are resolve/main/train.parquet and test.parquet (both usable).
+    Not convertible by TensorSwitch: 2D, and Parquet-embedded PNGs are not a format it reads.'
