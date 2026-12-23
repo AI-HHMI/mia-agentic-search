@@ -2,7 +2,10 @@ schema_version: '1.2'
 id: hf-yanchaoz-emneuron-segneuron-em
 title: EMNeuron - multi-species volume EM database for generalist neuron instance segmentation (SegNeuron)
 short_name: EMNeuron neuron instance segmentation (EM)
-description: Multi-resolution, multi-modality, multi-species volume EM database built for training the SegNeuron generalist neuron segmentation model. Integrates 16 volume EM datasets (4 in-house, 12 public; ATUM-SEM, SBF-SEM, FIB-SEM, ssTEM), over 22 billion voxels of which over 3 billion carry dense neuron instance annotations, plus unlabeled regions. Distributed as labeled.rar and valid.rar on Hugging Face.
+description: Multi-resolution, multi-modality, multi-species volume EM database built for training the SegNeuron
+  generalist neuron segmentation model. Integrates 16 volume EM datasets (4 in-house, 12 public; ATUM-SEM, SBF-SEM,
+  FIB-SEM, ssTEM), over 22 billion voxels of which over 3 billion carry dense neuron instance annotations, plus
+  unlabeled regions. Distributed as labeled.rar and valid.rar on Hugging Face.
 landing_url: https://huggingface.co/datasets/yanchaoz/EMNeuron
 doi: null
 repository: HuggingFace
@@ -18,28 +21,27 @@ imaging:
   - FIB-SEM
   - ssTEM
   dimensionality: 3D
-  voxel_size_nm:
-    x: 8
-    y: 8
-    z: 30
+  voxel_size_nm: null
   channels: null
   organism: []
-  sample: Neural tissue volumes from 16 source datasets (e.g. zebra finch, zebrafish, hemibrain, FIB-25, FAFB, H01, Kasthuri, MitoEM, Harris, in-house vEM1-4)
+  sample: Neural tissue volumes from 16 source datasets (e.g. zebra finch, zebrafish, hemibrain, FIB-25, FAFB, H01,
+    Kasthuri, MitoEM, Harris, in-house vEM1-4)
   labels_stains: []
 data:
   formats:
-  - other
-  size_bytes: 2939140308
-  n_items: 2
-  access: registration
+  - tiff
+  size_bytes: 2939142789
+  n_items: null
+  access: open
   download_url: null
   download_method: http
 annotations:
   present: true
   types:
   - instance-segmentation
-  coverage: partial
-  format: Neuron instance labels; archive contents (labeled.rar, valid.rar) not inspected
+  coverage: dense
+  format: Per-volume multi-page TIFF pairs <n>.tif (raw) + <n>_MaskIns.tif (instance labels) in labeled/<source>/;
+    valid/ has raw.tif + label.tif (+ label_0.tif) per volume; all inside two RAR5 archives
   source: mixed
 ml:
   tasks:
@@ -49,7 +51,7 @@ ml:
   baseline_code_url: https://github.com/yanchaoz/SegNeuron
 license:
   spdx: MIT
-  url: null
+  url: https://huggingface.co/datasets/yanchaoz/EMNeuron
 provenance:
   discovered_by: harvest-websearch
   discovered_at: '2026-12-23T13:15:15Z'
@@ -58,10 +60,96 @@ provenance:
   - https://huggingface.co/api/datasets/yanchaoz/EMNeuron
   - https://papers.miccai.org/miccai-2024/paper/0518_paper.pdf
   - https://papers.miccai.org/miccai-2024/677-Paper0518.html
-  confidence: 0.5
+  - https://huggingface.co/datasets/yanchaoz/EMNeuron/raw/main/README.md
+  - https://raw.githubusercontent.com/yanchaoz/SegNeuron/main/README.md
+  - https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar
+  - https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/valid.rar
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-23T13:15:15Z'
-notes: 'Gated Hugging Face page (agree to share contact info), so access is registration. labeled.rar (2.3 GB) and valid.rar (0.6 GB) could not be listed: formats recorded as other, annotations taken from the SegNeuron paper (Zhang et al., MICCAI 2024, doi 10.1007/978-3-031-72111-3_55, read from the MICCAI PDF; not in publications because its DOI page could not be fetched). Paper Table 1: 16 source datasets (SBF-SEM, ATUM-SEM, FIB-SEM, ssTEM), x/y 6-9 nm, z 8-50 nm; voxel_size here (8,8,30) is only representative. Organism not stated per dataset in the text read. Many sub-datasets (FAFB, H01, FIB-25, Kasthuri, hemibrain) are redistributions of public data, so overlap with other records is likely. License MIT from the HF page; source data may carry own terms.'
+  annotations_verified: true
+  last_checked: '2026-12-23T14:45:00Z'
+notes: 'Paper: SegNeuron, MICCAI 2024 (doi 10.1007/978-3-031-72111-3_55, MICCAI PDF). License MIT from the HF dataset
+  card; source datasets may carry own terms. enricher: HF API says gated: false and both .rar files download directly,
+  so access is open (was registration). Voxel size set to null (was 8,8,30, only representative): subsets differ,
+  paper Table 1 (x,y,z nm): ZFinch/J0126 9,9,20; vEM1 8,8,50; vEM2 8,8,30; vEM3 8,8,40; H01 8,8,30; Kasthuri 6,6,30;
+  Hemibrain 8,8,8; FIB25 8,8,8; FAFB 8,8,40; Harris 6,6,50; vEM4 8,8,20; paper says x,y were adjusted to 6-9 nm.
+  Organism left empty: several species (Fig. 2: human, rodents, arthropods, fish, birds), README names rats for
+  vEM1 (MiRA-adwt) and larval zebrafish for vEM2 (MiRA-fish); not stated per folder for the rest. Several subsets
+  (CREMI, FIB-25, hemibrain, Kasthuri, AxonEM) repackage public data.'
+technical:
+  method: metadata-only
+  size_source: file-listing
+  layout:
+    tree: "labeled.rar  (2,345,568,740 B; RAR5, 127 files)\n  labeled/<source>/<n>.tif + <n>_MaskIns.tif   (raw\
+      \ + instance labels)\n    AxonEM[H]-atum/ 9 pairs   AxonEM[M]-sstem/ 9   CREMI-sstem/ 3   Fib-25-fib/ 2  \
+      \ Hemi-brain-fib/ 6\n    J0126-sbem/ 33   Kasthuri-atum/ 2   Mira-adwt/ 3   Mira-fish/ 4   Mira-scn/ 5\nvalid.rar\
+      \  (593,571,609 B; RAR5, 31 files)\n  valid/InDistribution/{FAFB-1,FAFB-2,FIB25-1,FIB25-2,Kstr}/raw.tif, label.tif\
+      \ (+ label_0.tif)\n  valid/InDistribution/InDistribution/{FAFB-1,FAFB-2,FIB25-1,FIB25-2,Kstr}/raw.tif, label.tif\
+      \   (nested copy)\n  valid/OutofDistribution/{Harris,Ionsem,Microns[B]}/raw.tif, label.tif (Harris also label_0.tif)\n\
+      README.md, .gitattributes"
+    n_files: 160
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: labeled/*/[0-9]*.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'One multi-page TIFF volume per file (3.4-268 MB uncompressed per RAR header). Not probed:
+      RAR members cannot be read by range.'
+  - role: label
+    path_pattern: labeled/*/*_MaskIns.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    encoding: instance-ids
+    classes: null
+    alignment: unknown
+    alignment_notes: Pairs with the raw file of the same number (<n>.tif <-> <n>_MaskIns.tif). Mask files are 1x,
+      2x or 4x the raw file size, so label dtype is likely wider than raw (not verified). Instance encoding from
+      the paper (dense neuron instance annotations).
+  - role: raw
+    path_pattern: valid/*/*/raw.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Validation volumes (paper: FIB25, Kasthuri, FAFB in-distribution; Harris, vEM4/Ionsem, Basil/Microns
+      out-of-distribution). valid/InDistribution/InDistribution/ repeats the same folders.'
+  - role: label
+    path_pattern: valid/*/*/label*.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    encoding: unknown
+    classes: null
+    alignment: unknown
+    alignment_notes: label.tif and label_0.tif per folder, same folder as raw.tif; the difference between label
+      and label_0 is not documented (sizes differ in some folders).
+  notes: 'Listing: HF API (4 files, 2,939,142,789 B, complete) plus RAR5 file headers walked by range requests (6.3
+    KB + 18.6 KB read), 160 image files. RAR members are compressed (method 3) and cannot be fetched by range, and
+    valid.rar (594 MB) exceeds the 500 MB sample budget, so no TIFF header was probed: shapes, dtypes and axes are
+    open. No direct per-file links exist (HF repo holds only the two RARs); TensorSwitch cannot use RAR members,
+    so there is no sample unit. voxel size null: subsets differ (see notes).'
