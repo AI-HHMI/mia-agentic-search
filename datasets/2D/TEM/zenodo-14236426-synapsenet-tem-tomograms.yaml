@@ -1,0 +1,151 @@
+schema_version: '1.2'
+id: zenodo-14236426-synapsenet-tem-tomograms
+title: SynapseNet 2D TEM training data (hippocampal synapse electron micrographs with vesicle instance masks)
+short_name: SynapseNet 2D TEM synapse micrographs, vesicles
+description: 13 large 2D transmission electron micrographs (ca. 5000-7400 px per side) of Schaffer collateral and
+  mossy fiber synapses in organotypic mouse hippocampal slices (Maus et al., 2020), stored as HDF5. The 4 test images
+  carry synaptic vesicle instance masks (labels/vesicles) and a binary labels/mask; the 9 train_unlabeled images
+  are raw only and were used for unsupervised domain adaptation in SynapseNet.
+landing_url: https://zenodo.org/records/14236426
+doi: 10.5281/zenodo.14236426
+repository: Zenodo
+accession: '14236426'
+authors:
+- Pape, Constantin
+publications:
+- title: 'SynapseNet: Deep learning for automatic synapse reconstruction'
+  doi: 10.1091/mbc.e24-11-0519
+  url: https://doi.org/10.1091/mbc.e24-11-0519
+date_published: '2024-11-28'
+imaging:
+  modality:
+  - TEM
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 0.59
+    y: 0.59
+    z: null
+  channels: 1
+  organism:
+  - Mus musculus
+  sample: Organotypic hippocampal slice cultures (Schaffer collateral and mossy fiber synapses), high-pressure frozen,
+    freeze-substituted, 60 nm sections
+  labels_stains: []
+data:
+  formats:
+  - hdf5
+  size_bytes: 376139670
+  n_items: 13
+  access: open
+  download_url: https://zenodo.org/records/14236426/files/tem_2d.zip
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  - organelle
+  coverage: partial
+  format: 'HDF5 datasets in test/*.h5: labels/vesicles (uint32 vesicle instance IDs) and labels/mask (uint8 binary);
+    train_unlabeled/*.h5 hold raw only'
+  source: unknown
+ml:
+  tasks:
+  - segmentation
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-23T13:15:15Z'
+  evidence_urls:
+  - https://zenodo.org/api/records/14236426
+  - https://zenodo.org/records/14236426
+  - https://zenodo.org/records/14236426/files/tem_2d.zip
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12483319/fullTextXML
+  confidence: 0.75
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-23T14:20:00Z'
+notes: 'enricher: this is the 2D TEM set of the SynapseNet paper, not tomograms: zip tem_2d.zip holds 13 2D HDF5
+  images (paper "2D TEM": 13 micrographs, pixel size 0.59 nm); dimensionality 2D, voxel size 0.59 nm from paper
+  Methods (was 1.554 nm, the tomogram value); title/description corrected. The Zenodo description is generic for
+  the SynapseNet records (vesicles/active_zones folders) and does not match this zip. Coverage: only the 4 test
+  images have labels (vesicles + binary mask), 9 are unlabeled. Annotation source for the 2D set is not stated in
+  the paper (the IMOD/postprocessing procedure is described for tomograms). labels/mask meaning is undocumented.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "tem_2d.zip/   (13 files, 376,139,670 B zipped)\n  test/              4 files  213.0 MB  .h5   raw + labels/vesicles\
+      \ + labels/mask\n    MF_05646_C-09175-B_000B.h5, MF_05649_G-09175-C_02.h5, MF_05649_G-09175-C_03.h5, MF_05649_G-09175-C_04B.h5\n\
+      \  train_unlabeled/   9 files  166.0 MB  .h5   raw only\n    MF_05646_C-09175-B_000.h5, ..._001.h5, ..._001B.h5,\
+      \ ..._002.h5, MF_05649_G-09175-C_001.h5, ..._04.h5,\n    MF_05649_P-09175-E_05.h5, ..._06.h5, ..._07.h5"
+    n_files: 13
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/14236426/files/tem_2d.zip::test/MF_05646_C-09175-B_000B.h5
+    size_bytes: 39645408
+    description: One labelled test image (7384 x 7371) with raw, labels/vesicles and labels/mask in one HDF5 file
+  arrays:
+  - role: raw
+    path_pattern: '*/*.h5 (raw)'
+    format: hdf5
+    axes: yx
+    shape:
+    - 7384
+    - 7371
+    shape_varies: true
+    dtype: int8
+    compression: gzip
+    value_range:
+    - -128
+    - 127
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: '2D image per file, dataset "raw" (int8, gzip, chunks 231x231). Another file (train_unlabeled/MF_05649_P-09175-E_05.h5)
+      is 4523 x 4553 with range [-121, 108]. Axes yx: 2D array of a single 2D micrograph (paper: large 2D images).'
+  - role: label
+    path_pattern: test/*.h5 (labels/vesicles)
+    format: hdf5
+    axes: yx
+    shape:
+    - 7384
+    - 7371
+    shape_varies: true
+    dtype: uint32
+    compression: gzip
+    value_range:
+    - 0
+    - 218
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: Synaptic vesicle instance IDs. Same HDF5 file and same shape as raw (7384 x 7371); 0 = background,
+      218 vesicle IDs in the sample. Only test/ files have labels.
+  - role: label
+    path_pattern: test/*.h5 (labels/mask)
+    format: hdf5
+    axes: yx
+    shape:
+    - 7384
+    - 7371
+    shape_varies: true
+    dtype: uint8
+    compression: gzip
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    alignment: same-grid
+    alignment_notes: Same file and shape as raw; binary {0,1}, 12.6% foreground in the sample. Meaning not documented
+      (possibly the annotated region).
+  notes: 'Listing: Zenodo API + zip central directory, complete (1 zip, 13 HDF5 members). probe.py could not open
+    the zipped HDF5 from an 8 MB header read, so two members were read in full with a scratch h5py script (39.8
+    MB + 14.7 MB). value_range is from one sample per array. raw is signed int8 (mean 72.5 in one file, -44 in another),
+    normalization not documented. Voxel size 0.59 nm (2D) from the paper Methods "2D TEM".'
