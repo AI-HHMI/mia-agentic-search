@@ -1,0 +1,230 @@
+schema_version: '1.2'
+id: hf-panoptils-refined-breast-nuclei-tissue
+title: PanopTILs Refined - breast cancer H&E ROIs with nucleus instance, nucleus class and tissue-region
+  masks
+short_name: Breast cancer H&E nuclei and tissue panoptic
+description: 1,349 H&E RGB regions of interest (1024 x 1024 px, 0.25 um/px per the card) from 150 TCGA
+  breast cancer patients, each with a numbered nucleus instance mask, a nucleus class mask (neoplastic,
+  stromal, inflammatory, epithelial, other, unknown) and a tissue class mask (tumor, stroma, epithelium,
+  junk/debris, blood, other). Refined subset of PanopTILs, which merges the BCSS and NuCLS crowdsourced
+  annotations; nucleus labels are model-assisted and tissue labels hand drawn. Patient-level train/val/test
+  split (1,068 / 130 / 151 ROIs; 120 / 15 / 15 patients), made for this subset (seed 42), not the original
+  PanopTILs folds.
+landing_url: https://huggingface.co/datasets/csmp-hub/panoptils_refined
+doi: null
+repository: HuggingFace
+accession: null
+authors:
+- Shangke Liu
+- Mohamed Amgad
+- Lee A. D. Cooper
+publications:
+- title: A panoptic segmentation dataset and deep-learning approach for explainable scoring of tumor-infiltrating
+    lymphocytes
+  doi: 10.1038/s41523-024-00663-1
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11213912/
+date_published: '2026-10-19'
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 250
+    y: 250
+    z: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: Human breast cancer (TCGA infiltrating ductal carcinoma) H&E regions of interest from 150 patients
+  labels_stains:
+  - H&E
+data:
+  formats:
+  - other
+  size_bytes: 5660544333
+  n_items: 1349
+  access: open
+  download_url: https://huggingface.co/datasets/csmp-hub/panoptils_refined/tree/main
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  - semantic-segmentation
+  - classification
+  coverage: dense
+  format: PNG bytes (uint16 nucleus instance, uint8 nucleus class and tissue masks) stored in Parquet
+    columns
+  source: mixed
+ml:
+  tasks:
+  - segmentation
+  - classification
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: https://github.com/PathologyDataScience/MuTILs_Panoptic
+license:
+  spdx: CC0-1.0
+  url: https://huggingface.co/datasets/csmp-hub/panoptils_refined/blob/main/README.md
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-20T20:16:39Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/csmp-hub/panoptils_refined
+  - https://huggingface.co/api/datasets/csmp-hub/panoptils_refined
+  - https://huggingface.co/datasets/csmp-hub/panoptils_refined/raw/main/README.md
+  - https://huggingface.co/datasets/csmp-hub/panoptils_refined/raw/main/manifest.json
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11213912/
+  - https://www.nature.com/articles/s41523-024-00663-1
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-20T21:56:44Z'
+notes: 'Hugging Face re-release of histolytics-hub/panoptils_refined, a refined subset of PanopTILs (itself
+  a merge of BCSS and NuCLS, a separate NuCLS record exists); nucleus labels are model-assisted. Pixel
+  size 0.25 um follows the card and file names (MPP-0.2500); the PanopTILs paper states 0.5 MPP for the
+  original ROIs, so verify it. Files are Parquet with PNG bytes inside, hence formats other. enricher:
+  size 5660544333 B from HF file listing, includes the 2.82 GB legacy panoptils_refined.parquet duplicate
+  (split files alone 2.83 GB); was null.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                           10 files, 5.7 GB (Hugging Face dataset repo, main)\n  train.parquet\
+      \              2.23 GB  1,068 ROIs (image, inst, type, sem PNG bytes per row)\n  val.parquet   \
+      \             276 MB   130 ROIs\n  test.parquet               328 MB   151 ROIs\n  panoptils_refined.parquet\
+      \  2.82 GB  legacy file with all 1,349 ROIs (duplicates the splits)\n  manifest.json           \
+      \   1.0 MB   split protocol, patient lists, class maps\n  README.md, examples.png, masks.png, panoptils_example.png,\
+      \ .gitattributes"
+    n_files: 10
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/csmp-hub/panoptils_refined/resolve/main/val.parquet
+    size_bytes: 276241580
+    description: 'val.parquet (smallest split file): 130 rows, each one 1024x1024 ROI with image, inst,
+      type and sem PNG bytes. The dataset has no per-ROI files.'
+  arrays:
+  - role: raw
+    path_pattern: '{train,val,test}.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yxs
+    shape:
+    - 1024
+    - 1024
+    - 3
+    dtype: uint8
+    compression: png
+    value_range:
+    - 13
+    - 255
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Column image of train/val/test.parquet: RGB PNG bytes, one 1024x1024 ROI per row;
+      s = RGB samples. 1,349 ROIs (1,068 / 130 / 151). The legacy panoptils_refined.parquet repeats all
+      ROIs; use the split files.'
+  - role: label
+    path_pattern: '{train,val,test}.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    dtype: uint16
+    compression: png
+    value_range:
+    - 0
+    - 618
+    encoding: instance-ids
+    classes: null
+    n_ids_observed: 618
+    alignment: same-grid
+    alignment_notes: 'Column inst, same row as its image: nucleus instance numbers (0 background), unique
+      within an image only.'
+  - role: label
+    path_pattern: '{train,val,test}.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 6
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: neoplastic
+    - id: 2
+      name: stromal
+    - id: 3
+      name: inflammatory
+    - id: 4
+      name: epithelial
+    - id: 5
+      name: other
+    - id: 6
+      name: unknown
+    n_ids_observed: null
+    alignment: same-grid
+    alignment_notes: 'Column type, same row: nucleus class per pixel (manifest.json nuclei_classes); 6
+      unknown is distinct from background 0.'
+  - role: label
+    path_pattern: '{train,val,test}.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 1024
+    - 1024
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 6
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: tumor
+    - id: 2
+      name: stroma
+    - id: 3
+      name: epithelium
+    - id: 4
+      name: junk/debris
+    - id: 5
+      name: blood
+    - id: 6
+      name: other
+    n_ids_observed: null
+    alignment: same-grid
+    alignment_notes: 'Column sem, same row: tissue region class per pixel (manifest.json tissue_classes).'
+  notes: 'Files are Parquet (snappy data pages) holding PNG bytes per row; no parquet reader was available,
+    so the first 6.29 MB of val.parquet was range-read and the snappy pages decompressed with a short
+    pure-Python decoder: 3 ROIs fully decoded (image, inst, type, sem each). value_range is from these
+    3 ROIs only (RGB 13-255; inst max 618 with 619 values incl. 0 in one ROI; type and sem codes 0-6).
+    normalization none: README says image PNG bytes were copied unchanged (inferred: raw scanner RGB).
+    Nucleus labels model-assisted, tissue labels hand drawn (README). Voxel size: README states 0.25 um/px
+    and ROI ids carry MPP-0.2500; the PanopTILs paper says its ROIs were padded to 1024x1024 at 0.5 MPP
+    (20x), so the refined subset either differs or the card is wrong; record keeps 250 nm. No single archive:
+    download_url is the repo tree; direct files are resolve/main/{train,val,test}.parquet (all usable,
+    range requests). Not convertible by TensorSwitch: 2D, Parquet-embedded PNGs.'
