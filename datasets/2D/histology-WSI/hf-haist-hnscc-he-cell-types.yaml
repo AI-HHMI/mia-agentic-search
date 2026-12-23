@@ -1,0 +1,234 @@
+schema_version: '1.2'
+id: hf-haist-hnscc-he-cell-types
+title: Haist HNSCC - H&E crops of head-and-neck carcinoma and lymph node cores with predicted cell regions
+  and cell-type labels
+short_name: Head-neck cancer H&E cell instances and types
+description: 13,615 overlapping H&E RGB crops (512 x 512 px, 0.377 um/px) from 389 tissue-microarray cores
+  of 79 patients with head-and-neck squamous cell carcinoma, lymph node metastases and benign lymph nodes.
+  Each crop has an instance mask of predicted cell regions (VirTues predictions supplied by SPORA, 1,255,888
+  instances) and a cell-type mask with 21 classes (tumour, B/T-cell subsets, NK, DC, macrophages, fibroblasts,
+  vasculature and others; unmatched or conflicting regions are 255). Labels come from the original study's
+  CODEX measurements (1,549,506 source cells), linked to the predictions by cell centres, so they are
+  machine generated. Original patient split kept (10,605 train / 3,010 test crops).
+landing_url: https://huggingface.co/datasets/csmp-hub/haist-hnscc
+doi: null
+repository: HuggingFace
+accession: null
+authors:
+- Maximilian Haist
+- John Hickey
+publications:
+- title: Lymph node colonization induces tissue remodeling via immunosuppressive fibroblast-myeloid cell
+    niches supporting metastatic tolerance
+  doi: 10.1016/j.ccell.2026.01.003
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13289805/
+date_published: '2026-11-01'
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 377.44
+    y: 377.44
+    z: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: Human head-and-neck squamous cell carcinoma primary tumour, lymph node metastasis and benign
+    lymph node tissue-microarray cores, H&E stained
+  labels_stains:
+  - H&E
+data:
+  formats:
+  - other
+  size_bytes: 8450535367
+  n_items: 13615
+  access: open
+  download_url: https://huggingface.co/datasets/csmp-hub/haist-hnscc/tree/main
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  - semantic-segmentation
+  - classification
+  coverage: dense
+  format: PNG and uint32 TIFF bytes (instance and cell-type masks) stored in Parquet columns
+  source: automatic
+ml:
+  tasks:
+  - segmentation
+  - classification
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-4.0
+  url: https://huggingface.co/datasets/csmp-hub/haist-hnscc/blob/main/README.md
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-20T20:16:39Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/csmp-hub/haist-hnscc
+  - https://huggingface.co/api/datasets/csmp-hub/haist-hnscc
+  - https://huggingface.co/datasets/csmp-hub/haist-hnscc/raw/main/README.md
+  - https://huggingface.co/datasets/csmp-hub/haist-hnscc/raw/main/manifest.json
+  - https://huggingface.co/datasets/csmp-hub/haist-hnscc/raw/main/original-release.json
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13289805/
+  - https://huggingface.co/datasets/csmp-hub/haist-hnscc/resolve/main/classes.json
+  confidence: 0.7
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-20T21:52:14Z'
+notes: 'Derived from one cohort of the SPORA collection (separate record spora-spatial-proteomics-atlas
+  covers the whole atlas); this is the H&E crop version with predicted instance masks and cell-type labels
+  on Hugging Face. H&E images and predictions are CC0, the original cell labels CC BY 4.0, so CC-BY-4.0
+  applies to the labelled set. Regions are predictions at 1 um/px resampled to the H&E grid, so outlines
+  are coarse; only 12 crops were reviewed, 13,603 are unreviewed. Use he_valid and mask_valid for supervision.
+  Files are Parquet with image bytes inside, hence formats other. Size is the Hugging Face storage figure.
+  enricher: size 8450535367 B from HF file listing (was storage figure 8448600647).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                         20 files, 8.5 GB (Hugging Face dataset repo, main)\n  train.parquet\
+      \              6.06 GB  10,605 crops (image, type, type_proposed, he_valid, mask_valid PNG; inst\
+      \ uint32 TIFF)\n  test.parquet               1.72 GB  3,010 crops\n  source-cells.parquet      \
+      \ 654 MB   original CODEX cell measurements, labels, prediction links\n  instance-links.parquet\
+      \     12 MB    source cells linked to each predicted region\n  crop-index.parquet         112 KB\
+      \   crop index\n  source-regions.parquet     8.7 KB   region and patient IDs\n  instance-counts.csv\
+      \        1.9 MB   per-crop class counts\n  class-distribution.csv     529 B\n  classes.json    \
+      \           cell-type codes 1-21 (0 background, 255 unknown)\n  manifest.json, original-release.json,\
+      \ pairing-summary.json, validation-summary.json\n  README.md, LICENSE, LICENSE-CC-BY-4.0.txt, LICENSE-CC0.txt,\
+      \ examples.png, class-distribution.png, .gitattributes"
+    n_files: 20
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/csmp-hub/haist-hnscc/resolve/main/test.parquet
+    size_bytes: 1715195445
+    description: 'test.parquet (smaller of the two files with raw + masks): 3,010 rows, each one 512x512
+      crop with image/type PNG bytes and inst TIFF bytes. The dataset has no per-crop files.'
+  arrays:
+  - role: raw
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Column image of train/test.parquet: RGB PNG bytes, one 512x512 crop per row; s =
+      RGB samples. 13,615 overlapping crops (10,605 train, 3,010 test). Column he_valid (PNG) marks real
+      H&E pixels; border zero padding is 0.'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint32
+    compression: deflate
+    value_range:
+    - 0
+    - 881
+    encoding: instance-ids
+    classes: null
+    n_ids_observed: 269
+    alignment: same-grid
+    alignment_notes: 'Column inst, same row as its image: uint32 TIFF (deflate), VirTues-predicted cell
+      regions supplied by SPORA (0 background), sampled from 1 um/px onto the H&E grid, so outlines are
+      coarse. Column mask_valid (PNG) marks the prediction area; use pixels where he_valid and mask_valid
+      are both 1.'
+  - role: label
+    path_pattern: '*.parquet'
+    format: other
+    shape_varies: false
+    chunks: null
+    lossy: false
+    axes: yx
+    shape:
+    - 512
+    - 512
+    dtype: uint8
+    compression: png
+    value_range: null
+    encoding: semantic-ids
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: B
+    - id: 2
+      name: CAF
+    - id: 3
+      name: CD4T
+    - id: 4
+      name: CD8T
+    - id: 5
+      name: DC
+    - id: 6
+      name: FDC
+    - id: 7
+      name: LEC
+    - id: 8
+      name: NK
+    - id: 9
+      name: TFH
+    - id: 10
+      name: Treg
+    - id: 11
+      name: VSMC_myofibroblast
+    - id: 12
+      name: gdT
+    - id: 13
+      name: granulocyte
+    - id: 14
+      name: macrophages
+    - id: 15
+      name: mast
+    - id: 16
+      name: nerve
+    - id: 17
+      name: plasma
+    - id: 18
+      name: stromal
+    - id: 19
+      name: tumor
+    - id: 20
+      name: tumor_CA9
+    - id: 21
+      name: vasculature
+    - id: 255
+      name: Unknown
+    n_ids_observed: null
+    alignment: same-grid
+    alignment_notes: 'Column type, same row as image and inst: cell-type code per region from classes.json
+      (21 source classes; 0 background, 255 unknown = unmatched or conflicting source labels). Source
+      CODEX cells are linked to predicted regions by centres; type_proposed keeps the majority alternative.'
+  notes: 'Files are Parquet (zstd column chunks) holding PNG/TIFF bytes per row; no parquet reader was
+    available, so 14.7 MB of test.parquet (bytes 0-12.6 MB in two ranges, plus a 1 MB recheck) was range-read
+    and the zstd raw blocks unwrapped by hand: 21 RGB images and 2 inst TIFFs decoded; no type PNG fell
+    into these ranges, so its value_range is not observed (codes per classes.json/README). RGB 0-255 (border
+    padding 0); inst max 881, up to 269 IDs per crop. normalization none: README says H&E values are unchanged.
+    Instance masks are VirTues predictions (SPORA), not the study''s segmentation; types from CODEX clustering;
+    12 crops reviewed (11 usable, 1 excluded), 6 crops skip_training. Images/predictions CC0, labels CC
+    BY 4.0 (README). Voxel size 0.37744 um/px from README. No single archive: download_url is the repo
+    tree; direct files are resolve/main/train.parquet and test.parquet (both usable, range requests).
+    Not convertible by TensorSwitch: 2D, Parquet-embedded images.'
