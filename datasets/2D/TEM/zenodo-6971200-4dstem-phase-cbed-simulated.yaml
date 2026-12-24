@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: zenodo-6971200-4dstem-phase-cbed-simulated
 title: Phase Object Reconstruction for 4D-STEM using Deep Learning (4D-STEM Training Data)
 short_name: Simulated 4D-STEM CBED phase training (STEM)
-description: 742,688 simulated convergent beam electron diffraction (CBED) training samples from 126,335
-  structures. Each sample has a 3x3 set of 64x64 16-bit CBED patterns as input and the exit wave phase/amplitude
-  and probe phase/amplitude as targets. Stored as HDF5 in tar.gz archives with train/validation/test splits.
+description: 742,688 simulated convergent beam electron diffraction (CBED) training samples from 126,335 structures.
+  Each sample has a 3x3 set of 64x64 16-bit CBED patterns as input and the exit wave phase/amplitude and probe phase/amplitude
+  as targets. Stored as HDF5 in tar.gz archives with train/validation/test splits.
 landing_url: https://zenodo.org/records/6971200
 doi: 10.5281/zenodo.6971200
 repository: Zenodo
@@ -26,8 +26,8 @@ imaging:
   voxel_size_nm: null
   channels: null
   organism: []
-  sample: Simulated crystalline specimens (126,335 structures), 30-300 kV, 5-30 mrad convergence angle,
-    up to 30 A thickness
+  sample: Simulated crystalline specimens (126,335 structures), 30-300 kV, 5-30 mrad convergence angle, up to 30
+    A thickness
   labels_stains: []
 data:
   formats:
@@ -64,11 +64,133 @@ provenance:
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-24T14:13:23Z'
-notes: Fully simulated 4D-STEM (CBED diffraction patterns), not experimental images; borderline for "microscopy
-  images" but explicitly released as deep-learning training data with targets. Pixel/voxel size not given
-  as nm (reciprocal-space CBED size stored in the HDF5 meta dataset per Zenodo description). Archive contents
-  not listed with peek_archive (tar.gz); counts and structure taken from the Zenodo description and paper
-  Table 1. Companion record 7034879 (example experimental/simulated data, 1.4 GB) not catalogued separately.
-  Archives total ~66 GB.
+  annotations_verified: true
+  last_checked: '2026-12-24T14:58:00Z'
+notes: 'Fully simulated 4D-STEM (CBED diffraction patterns), not experimental images; borderline for "microscopy
+  images" but explicitly released as deep-learning training data with targets. Pixel/voxel size not given as nm
+  (reciprocal-space CBED size stored in the HDF5 meta dataset per Zenodo description). Companion record 7034879
+  (example experimental/simulated data, 1.4 GB) not catalogued separately. enricher: Test archive inspected (HDF5
+  features + 3 target arrays seen); annotations_verified true.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./                                  4 files  66.3 GB\n  Training_1.tar.gz   32.9 GB  (db_h5_b_<n>_Training.h5\
+      \ / .pdf, data_log_<n>_Training.xlsx)\n  Training_2.tar.gz   32.6 GB  (same)\n  Validation.tar.gz   724 MB\
+      \   (db_h5_b_<n>_Validation.h5 / .pdf, data_log_<n>_Validation.xlsx)\n  Test.tar.gz         3.5 MB\n    db_h5_b_0_Test.h5\
+      \     3.48 MB\n    db_h5_b_0_Test.pdf    51 KB  (summary report)\n    data_log_0_Test.xlsx  6.5 KB (per-sample\
+      \ simulation parameters)"
+    n_files: 4
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/6971200/files/Test.tar.gz
+    size_bytes: 3500402
+    description: 'Test split archive: one HDF5 file with 40 samples (features, labels_k, labels_r, probe_r, meta),
+      plus PDF report and xlsx parameter log'
+  arrays:
+  - role: raw
+    path_pattern: '*.h5 (features)'
+    format: hdf5
+    axes: null
+    shape:
+    - 40
+    - 9
+    - 64
+    - 64
+    shape_varies: true
+    dtype: uint16
+    compression: gzip
+    value_range:
+    - 0
+    - 65535
+    normalization: rescaled
+    alignment: not-applicable
+    alignment_notes: null
+  - role: target
+    path_pattern: '*.h5 (labels_k)'
+    format: hdf5
+    axes: null
+    shape:
+    - 40
+    - 2
+    - 64
+    - 64
+    shape_varies: true
+    dtype: uint16
+    compression: gzip
+    value_range:
+    - 0
+    - 65535
+    normalization: rescaled
+    alignment: unknown
+    alignment_notes: One sample = index 0 of every dataset in the same .h5 file (same sample index); each array
+      has its own (real- or reciprocal-space) sampling, see technical.notes. labels_k = exit wave phase/amplitude
+      in reciprocal space (k), same grid as the CBEDs per the Zenodo description.
+  - role: target
+    path_pattern: '*.h5 (labels_r)'
+    format: hdf5
+    axes: null
+    shape:
+    - 40
+    - 2
+    - 64
+    - 64
+    shape_varies: true
+    dtype: uint16
+    compression: gzip
+    value_range:
+    - 0
+    - 65535
+    normalization: rescaled
+    alignment: unknown
+    alignment_notes: One sample = index 0 of every dataset in the same .h5 file (same sample index); each array
+      has its own (real- or reciprocal-space) sampling, see technical.notes. labels_r = exit wave phase/amplitude
+      in real space.
+  - role: target
+    path_pattern: '*.h5 (probe_r)'
+    format: hdf5
+    axes: null
+    shape:
+    - 40
+    - 2
+    - 64
+    - 64
+    shape_varies: true
+    dtype: uint16
+    compression: gzip
+    value_range:
+    - 1
+    - 65535
+    normalization: rescaled
+    alignment: unknown
+    alignment_notes: One sample = index 0 of every dataset in the same .h5 file (same sample index); each array
+      has its own (real- or reciprocal-space) sampling, see technical.notes. probe_r = probe phase/amplitude in
+      real space.
+  - role: other
+    path_pattern: '*.h5 (meta)'
+    format: hdf5
+    axes: null
+    shape:
+    - 40
+    - 19
+    shape_varies: true
+    dtype: float32
+    compression: gzip
+    value_range:
+    - 0.0004
+    - 300.0
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: Per-sample parameters and uint16 scale factors (order given in the Zenodo description).
+  notes: 'Sample = Test.tar.gz (3.5 MB, downloaded and extracted locally; h5py read). Its one HDF5 file holds 40
+    samples; Zenodo states 5000 per file in the training data. h5py (row-major) shapes: features (N,9,64,64), labels_k/labels_r/probe_r
+    (N,2,64,64), meta (N,19), all gzip level 9, chunks of 1 sample; Matlab-written (docs: 64x64x9xN column-major).
+    Axes left null: the axes are (sample, pattern/component, ky, kx) and the 9 axis is a 3x3 scan kernel of CBEDs,
+    not c/z/t; the 2 axis is phase/amplitude. value_range from this one sample; docs: ''integer arrays were scaled
+    to use the full range of the uint16 datatype'', scales stored in meta (hence normalization: rescaled). Voxel
+    size not applicable as one value: CBEDs are reciprocal-space patterns, and scan step (meta[3], A; 0.587 A in
+    sample 0), energy and collection angle vary per sample; arXiv paper states no fixed pixel size. Members of the
+    large Training tar.gz archives are not listable without streaming them (first members read from a 64 KB range:
+    db_h5_b_15_Training.pdf, db_h5_b_33_Training.pdf); number of h5 files per archive unknown. No direct per-file
+    links: tar.gz (no ::member support); whole-archive URLs are direct and usable. Simulated data, no organism.'
