@@ -1,12 +1,12 @@
 schema_version: '1.2'
 id: zenodo-17643846-microtubule-junction-crossings
-title: Fluorescence video sequences of microtubules crossing nanofabricated junctions with crossing-direction labels (vidtrain)
+title: Fluorescence video sequences of microtubules crossing nanofabricated junctions with crossing-direction labels
+  (vidtrain)
 short_name: Microtubule junction crossings (fluorescence)
-description: Short fluorescence microscopy video sequences of microtubules crossing nanofabricated junctions,
-  released as training data for a video classifier ("vidtrain"). Annotations classify each junction crossing
-  event, at the moment the microtubule tip leaves the frame, into one of four classes (left->bottom, left->right,
-  top->bottom, top->right). The archive holds the input stacks, the annotations, ensemble predictions and
-  trained network weights.
+description: Short fluorescence microscopy video sequences of microtubules crossing nanofabricated junctions, released
+  as training data for a video classifier ("vidtrain"). Annotations classify each junction crossing event, at the
+  moment the microtubule tip leaves the frame, into one of four classes (left->bottom, left->right, top->bottom,
+  top->right). The archive holds the input stacks, the annotations, ensemble predictions and trained network weights.
 landing_url: https://zenodo.org/records/17643846
 doi: 10.5281/zenodo.17643846
 repository: Zenodo
@@ -20,7 +20,7 @@ imaging:
   - fluorescence-other
   dimensionality: 2D+t
   voxel_size_nm: null
-  channels: null
+  channels: 1
   organism: []
   sample: in vitro microtubules gliding or growing through nanofabricated junction structures
   labels_stains: []
@@ -28,7 +28,7 @@ data:
   formats:
   - other
   size_bytes: 90204572
-  n_items: null
+  n_items: 922
   access: open
   download_url: https://zenodo.org/api/records/17643846/files/kin1_eval.zip/content
   download_method: http
@@ -37,8 +37,8 @@ annotations:
   types:
   - classification
   coverage: unknown
-  format: 'NumPy .npz arrays: junction_annotations_2020-09-28_2036.npz (shape t, c) with a .categories file;
-    stacks in junction_stacks.npz (shape t, x, z, c)'
+  format: 'NumPy .npz arrays: junction_annotations_2020-09-28_2036.npz (shape t, c) with a .categories file; stacks
+    in junction_stacks.npz (shape t, x, z, c)'
   source: unknown
 ml:
   tasks:
@@ -56,19 +56,81 @@ provenance:
   - https://zenodo.org/api/records/17643846
   - https://zenodo.org/records/17643846
   - https://zenodo.org/api/records/17643846/files/kin1_eval.zip/content
+  - https://github.com/thawn/vidtrain
   confidence: 0.55
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-24T09:30:00Z'
-notes: 'Single 90.2 MB zip (27 files, 96.1 MB uncompressed): junction_stacks.npz (31.7 MB), junction_annotations_2020-09-28_2036.npz,
-  ensemble predictions (mean, std, manually corrected), and 6 trained network weight sets (.h5, .pkl.gz).
-  Checked the Zenodo record, its description and the README inside the zip, and listed the zip with peek_archive.
-  Not stated anywhere I could read: pixel size, frame rate, number of sequences or events, microscope,
-  fluorophore and organism/protein, annotation procedure and train/test split; no related paper is linked
-  on the record and a title search in Europe PMC/Crossref found none, so publications is empty and the
-  imaging fields stay null. Stacks are stored as NumPy .npz (format other). Annotation source is unknown;
-  the zip also contains a "predicted_manual_corrected" file, which suggests manual correction of model
-  predictions, but this is not documented. This is a small, thinly documented dataset, hence the modest
-  confidence.'
+  last_checked: '2026-12-24T10:00:00Z'
+notes: 'Single 90.2 MB zip (27 files): junction_stacks.npz, junction_annotations_2020-09-28_2036.npz, ensemble predictions
+  (mean, std, manually corrected) and 6 trained network weight sets. No paper found (Europe PMC/Crossref, web search);
+  code at github.com/thawn/vidtrain. Not stated anywhere read: pixel size, frame rate, microscope, fluorophore/protein,
+  organism, annotation procedure, splits. Annotation source unknown; a ''predicted_manual_corrected'' file suggests
+  manual correction of predictions, undocumented. enricher: channels 1 and n_items 922 (sequences) from the sampled
+  npz (were null).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "kin1_eval.zip  (90.2 MB, 27 members, 96.1 MB uncompressed)\n└── kin1_eval/\n    ├── README.md\n    ├──\
+      \ junction_stacks.npz                          (31.7 MB, 922 sequences)\n    ├── junction_stacks.npz.positions\n\
+      \    ├── junction_annotations_2020-09-28_2036.npz     (0.2 MB, 922 sequences)\n    ├── junction_annotations_2020-09-28_2036.npz.categories\n\
+      \    ├── junction_annotations_2020-09-28_2036.npz.positions\n    ├── junction_predicted_mean.npz / _std.npz\
+      \ / _manual_corrected.npz\n    └── network_2020-10-06_*_{model,params}.pkl.gz, *_weights.h5   (6 models)"
+    n_files: 27
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/17643846/files/kin1_eval.zip/content::kin1_eval/junction_stacks.npz
+    - https://zenodo.org/api/records/17643846/files/kin1_eval.zip/content::kin1_eval/junction_annotations_2020-09-28_2036.npz
+    size_bytes: 31909737
+    description: 'The whole training set is two npz members: all 922 input sequences and their per-frame annotations.'
+  arrays:
+  - role: raw
+    path_pattern: kin1_eval/junction_stacks.npz
+    format: other
+    axes: null
+    shape:
+    - 22
+    - 32
+    - 32
+    - 1
+    shape_varies: true
+    dtype: float32
+    compression: unknown
+    value_range:
+    - -0.1437908560037613
+    - 7.704917907714844
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: NumPy npz with 922 arrays arr_0..arr_921, each (frames, 32, 32, 1), 13-64 frames; README gives
+      axes as "t, x, z, c" (not mapped to the schema). 795 arrays float32, 127 float64.
+  - role: label
+    path_pattern: kin1_eval/junction_annotations_2020-09-28_2036.npz
+    format: other
+    axes: null
+    shape:
+    - 22
+    - 6
+    shape_varies: true
+    dtype: float32
+    compression: unknown
+    value_range:
+    - 0.0
+    - 1.0
+    normalization: unknown
+    encoding: one-hot
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairs by array key (arr_N labels stack arr_N), one row per frame; 922 arrays and 25087 frames
+      in both files. 6 columns, but the README names 4 classes (left->bottom, left->right, top->bottom, top->right)
+      and the .categories file lists 18 codes; column mapping not documented. Rows: 23692 all-zero, 1382 one-hot,
+      13 with two 1s.'
+  notes: 'Listed the Zenodo record and zip (listing.py, peek_archive.py); downloaded the 90.2 MB zip once into a
+    temp dir and read the npz members with numpy (allow_pickle=False), then deleted it. value_range is from those
+    files. npz is not a format TensorSwitch converts, and the record is 2D+t, so it stays not-ready. Voxel size
+    not found; checked: zip README, Zenodo API description/related identifiers (none), Europe PMC/Crossref title
+    search, web search, vidtrain GitHub README. Organism not stated (in vitro microtubules; protein source undocumented).
+    data.download_url is the one direct archive (usable, range requests). Ensemble prediction files (junction_predicted_{mean,std,manual_corrected}.npz:
+    944 arrays, 4 columns, float64 in [0,1]) are not listed as arrays.'
