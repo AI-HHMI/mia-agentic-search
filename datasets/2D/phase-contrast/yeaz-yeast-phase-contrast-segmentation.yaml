@@ -1,0 +1,184 @@
+schema_version: '1.2'
+id: yeaz-yeast-phase-contrast-segmentation
+title: YeaZ budding yeast segmentation training set (phase contrast and bright-field)
+short_name: YeaZ budding yeast cell masks (phase contrast)
+description: Training set released with the YeaZ yeast segmentation CNN (Dietler et al. 2020). 384 phase contrast
+  images (>8500 S. cerevisiae W303 cells; wild-type, clnΔ, clb1-6Δ, cdc20Δ and DNA-damaged cells, including time
+  courses) with semi-manual cell masks checked by 1-2 people, plus a bright-field set (>1700 cells, same scenes
+  at several exposures) whose masks were transferred from the phase contrast segmentations. Imaged with a 60x objective
+  on a Hamamatsu Orca-Flash4.0, 16 bit, in CellASIC microfluidic chips. Masks hold one integer ID per cell, 0 for
+  background.
+landing_url: https://www.epfl.ch/labs/lpbs//data-and-software
+doi: null
+repository: LabWebsite
+accession: null
+authors:
+- Dietler N
+- Minder M
+- Gligorovski V
+- Economou AM
+- Joly DAHL
+- Sadeghi A
+- Chan CHM
+- Koziński M
+- Weigert M
+- Bitbol AF
+- Rahi SJ
+publications:
+- title: A convolutional neural network segments yeast microscopy images with high accuracy
+  doi: 10.1038/s41467-020-19557-4
+  url: https://doi.org/10.1038/s41467-020-19557-4
+date_published: '2020-11-12'
+imaging:
+  modality:
+  - phase-contrast
+  - brightfield
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: null
+  organism:
+  - Saccharomyces cerevisiae
+  sample: Budding yeast (strain background W303) grown in CellASIC microfluidic chips in SC medium
+  labels_stains: []
+data:
+  formats:
+  - tiff
+  size_bytes: 321990589
+  n_items: 384
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  coverage: dense
+  format: Integer-ID cell mask TIFFs (uint16 in the sample), one *_mask.tif per *_im.tif, same shape; 0 = background
+  source: mixed
+ml:
+  tasks:
+  - segmentation
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/lpbsscientist/YeaZ-GUI
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-25T01:19:25Z'
+  evidence_urls:
+  - https://www.epfl.ch/labs/lpbs//data-and-software
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7665014/fullTextXML
+  confidence: 0.65
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: true
+  last_checked: '2026-12-25T01:51:17Z'
+notes: 'Data are two Google Drive files linked from the lab page (phase contrast set, bright-field set; the page
+  says the bright-field set "must be updated"); n_items = 384 phase contrast images per the paper. Pixel size, file
+  sizes and the license of the data are not stated on the lab page, the paper''s Methods or its Data availability
+  section (the paper itself is CC-BY 4.0; that is not a dataset license). Images are described as multi-layer TIFFs;
+  some are time-lapse recordings, so dimensionality may need checking. Bright-field masks were transferred from
+  CNN segmentations of phase contrast images, hence source mixed. Phase contrast and bright-field are both listed;
+  phase contrast is first because it is the main set. enricher: files opened; size 321,990,589 B = the two tar.gz
+  archives (was null); annotations verified (was false). Modalities: phase contrast = gold-standard-PhC-plus-2/
+  (43 im/mask TIFF pairs), bright-field = gold-standard-BF-V-1/ (306 pairs).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "gold-standard-PhC-plus-2.tar.gz   144,088,244 B (427.6 MB unpacked)\n  gold-standard-PhC-plus-2/\n  \
+      \  <name>_crop_<k>_im.tif     43 files (phase contrast, single page or multi-page)\n    <name>_crop_<k>_mask.tif\
+      \   43 files (cell ID masks)\ngold-standard-BF-V-1.tar.gz       177,902,345 B (454.2 MB unpacked)\n  gold-standard-BF-V-1/\n\
+      \    <strain>F<fov>BF_<exposure>_crop_<k>_im.tif     306 files (bright-field)\n    <strain>F<fov>BF_<exposure>_crop_<k>_mask.tif\
+      \   306 files\n    Thumbs.db\n"
+    n_files: 699
+    listing_complete: true
+  sample:
+    urls:
+    - https://drive.usercontent.google.com/download?id=14MUIN26ou0L12UC9UV_AC2S3isj1qBMY&export=download&confirm=t
+    size_bytes: 144088244
+    description: 'The phase contrast archive (smallest direct file); smallest pair inside: gold-standard-PhC-plus-2/FOV5_20p_PhC_present_crop_1_im.tif
+      + _mask.tif (356,228 B each). Members of a tar.gz cannot be fetched individually.'
+  arrays:
+  - role: raw
+    path_pattern: gold-standard-PhC-plus-2/*_im.tif
+    format: tiff
+    axes: null
+    shape:
+    - 5
+    - 700
+    - 650
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 259
+    - 8624
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Phase contrast. Plain TIFF (no ImageJ/OME metadata), 1 sample per pixel. Single-page files
+      are yx; multi-page files (e.g. Ahmad_frame_16_crop_1: 5 pages) are a stack whose page axis is not stated (axes
+      null); page-to-page the cell count grows (37 to 59 IDs), consistent with a time course.'
+  - role: label
+    path_pattern: gold-standard-PhC-plus-2/*_mask.tif
+    format: tiff
+    axes: null
+    shape:
+    - 5
+    - 700
+    - 650
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 229
+    normalization: unknown
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairing: <stem>_mask.tif labels <stem>_im.tif in the same folder, same shape and page count
+      (all pairs present in the listing). Mask IDs are per page (not tracked IDs verified).'
+  - role: raw
+    path_pattern: gold-standard-BF-V-1/*_im.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Bright-field, same scenes at several exposures (file name field after BF). Not sampled: dtype/shape
+      not read.'
+  - role: label
+    path_pattern: gold-standard-BF-V-1/*_mask.tif
+    format: tiff
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    normalization: unknown
+    encoding: instance-ids
+    classes: null
+    alignment: unknown
+    alignment_notes: 'Pairing: <stem>_mask.tif labels <stem>_im.tif in the same folder, same shape and page count
+      (all pairs present in the listing). Masks transferred from CNN segmentation of the matching phase contrast
+      images (paper). Not sampled.'
+  notes: 'Listing: streamed both tar.gz archives (Google Drive, direct links with confirm=t; range requests supported)
+    and read the member lists: PhC 86 TIFFs, BF 612 TIFFs + Thumbs.db; total 699 files, 881,765,420 B unpacked.
+    Sampled from the PhC archive: FOV5_20p_PhC_present_crop_1 (399x446, 1 page) and Ahmad_frame_16_crop_1 (5x700x650)
+    im/mask pairs: uint16, uncompressed, XResolution 1/1 with no unit. value_range from these two samples only.
+    Normalization none inferred (16-bit camera values 259-8624, unclipped). Encoding instance-ids: paper says mask
+    pixels denote the cell ID numbers, 0 background; sample masks have 48 and 61 distinct values. BF archive was
+    listed, not sampled. Two direct archives (no single one), so data.download_url stays null; drive.usercontent.google.com
+    is not on the TensorSwitch allowlist. Voxel size not found; checked: TIFF headers (uncalibrated 1/1), lab page,
+    paper full text (only ''5 pixels (≈0.5 μm)'', an approximation, not a stated pixel size), YeaZ-GUI GitHub repo
+    (not reachable from this run). Inspection downloads: PhC archive streamed twice (2 x 144,088,244 B), BF archive
+    once (177,902,345 B).'
