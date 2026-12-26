@@ -1,0 +1,174 @@
+schema_version: '1.2'
+id: kaggle-dmytrokoziuk-cryo6-spheroid-dead-zones
+title: cryo6 dead zones spheroids
+short_name: Spheroid dead-zone annotations (confocal)
+description: 30 confocal Z-stacks (402 sections, 512x512, uint8) of SK-N-DZ cell spheroids stained for live cells
+  (FDA), dead nuclei (PI) and transmitted light, with COCO annotations of spheroids, dead cells and necrotic dead
+  zones (a v2 set of three-annotator dead-zone labels is a companion Kaggle dataset).
+landing_url: https://www.kaggle.com/datasets/dmytrokoziuk/cryo6-dead-zones
+doi: null
+repository: Kaggle
+accession: null
+authors:
+- Dmytro Koziuk
+publications: []
+date_published: '2026-11-10'
+imaging:
+  modality:
+  - confocal
+  dimensionality: 3D
+  voxel_size_nm: null
+  channels: 2
+  organism:
+  - Homo sapiens
+  sample: 'Cell spheroids (cell line SK-N-DZ) imaged on a Zeiss LSM 510: green = live cells (FDA), red = dead nuclei
+    (PI), grey = transmitted light'
+  labels_stains:
+  - FDA
+  - PI
+data:
+  formats:
+  - tiff
+  size_bytes: 157196455
+  n_items: 30
+  access: open
+  download_url: https://www.kaggle.com/api/v1/datasets/download/dmytrokoziuk/cryo6-dead-zones
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  coverage: partial
+  format: 'COCO JSON polygons (instances_default.json from CVAT, 12,736 instances on 387 of 402 sections: Spheroid
+    4833, Dead Cell 7538, Dead zone 89, Cell SK-N-DZ 276); companion dataset dmytrokoziuk/cryo6-dead-zones-labels-v2
+    has instances_dead_zones_v2.json and slices_v2.csv'
+  source: manual
+ml:
+  tasks:
+  - segmentation
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/johnkharkivskyi/Cryobiology-VI
+license:
+  spdx: custom
+  url: https://www.kaggle.com/datasets/dmytrokoziuk/cryo6-dead-zones
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-26T01:45:57Z'
+  evidence_urls:
+  - https://www.kaggle.com/datasets/dmytrokoziuk/cryo6-dead-zones
+  - https://www.kaggle.com/api/v1/datasets/view/dmytrokoziuk/cryo6-dead-zones
+  - https://www.kaggle.com/api/v1/datasets/view/dmytrokoziuk/cryo6-dead-zones-labels-v2
+  - https://raw.githubusercontent.com/johnkharkivskyi/Cryobiology-VI/main/README.md
+  - https://www.kaggle.com/api/v1/datasets/download/dmytrokoziuk/cryo6-dead-zones
+  - https://www.cellosaurus.org/CVCL_1701
+  confidence: 0.7
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-26T02:55:00Z'
+notes: 'License ''Other (specified in description)'' on Kaggle: cite the GitHub repo, contact the team for other
+  use (custom). Student project (NTU KhPI, 2026). 30 LSM 510 stacks as 402 per-section 2D TIFFs zst_SSS_YYY (stack,
+  slice). enricher: organism Homo sapiens from Cellosaurus CVCL_1701 (SK-N-DZ, was empty). enricher: voxel size
+  stays null: voxel_sizes.csv (README in archive) gives per-stack sizes that differ: x=y 585.94, 878.91, 1757.81
+  or 2485.92 nm, z 8000-13750 nm. enricher: channels 2 (was 3): files hold only grey (transmitted) and green (FDA);
+  the RGB composite is R=B=grey, G=max(green, grey); no PI channel is shipped. enricher: download_url = Kaggle archive
+  API (anonymous, 157 MB zip), method http (was api); size_bytes = zip size (was 388955813, uncompressed). coverage
+  partial: dead zones on few sections; v2 labels in companion dataset.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "archive.zip (157.2 MB, 1209 members, 389.0 MB uncompressed)\ncryo6_dead_zones/\n  README.txt\n  instances_default.json\
+      \   7.7 MB  COCO polygons\n  voxel_sizes.csv          dx, dy, dz (um) per stack\n  images/zst_SSS_YYY.tif\
+      \          402 files  316.3 MB  RGB composite\n  channels/green/zst_SSS_YYY.tif  402 files   14.5 MB  FDA\n\
+      \  channels/grey/zst_SSS_YYY.tif   402 files   50.5 MB  transmitted light\n"
+    n_files: 1209
+    listing_complete: true
+  sample:
+    urls:
+    - https://www.kaggle.com/api/v1/datasets/download/dmytrokoziuk/cryo6-dead-zones
+    size_bytes: 157196455
+    description: 'The whole dataset: one zip (Kaggle serves no per-file links; zip members are not reachable through
+      the redirect)'
+  arrays:
+  - role: raw
+    path_pattern: cryo6_dead_zones/images/zst_*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 10
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'RGB composite per README: R = B = grey (transmitted light), G = max(green FDA, grey). One
+      2D section per file; stack SSS, slice YYY (from 001).'
+  - role: raw
+    path_pattern: cryo6_dead_zones/channels/green/zst_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 0
+    - 255
+    normalization: contrast-stretched
+    alignment: same-grid
+    alignment_notes: FDA (live cells) channel of the same section as images/ (same stem, same 512x512 grid).
+  - role: raw
+    path_pattern: cryo6_dead_zones/channels/grey/zst_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range:
+    - 9
+    - 110
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: Transmitted-light channel of the same section (same stem, same grid).
+  - role: label
+    path_pattern: cryo6_dead_zones/instances_default.json
+    format: json
+    axes: null
+    shape: null
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: unknown
+    encoding: polygons
+    classes:
+    - id: 1
+      name: Spheroid
+    - id: 2
+      name: Dead Cell
+    - id: 3
+      name: Dead zone
+    - id: 4
+      name: Cell SK-N-DZ
+    alignment: same-grid
+    alignment_notes: COCO image file_name zst_SSS_YYY.png pairs with images/zst_SSS_YYY.tif (README); image width/height
+      512x512 = raw grid. 402 images, 12,736 polygon instances (category ids 1-4).
+  notes: 'Listed the Kaggle archive (zip index by range via the signed redirect). Sampled images/, channels/green,
+    channels/grey zst_001_010.tif and the full instances_default.json; value ranges are from one section each. Green:
+    56% zeros, saturated at 0 and 255 (contrast-stretched inferred from the sample). Voxel size not set: differs
+    per stack (voxel_sizes.csv). Kaggle host www.kaggle.com is not on the TensorSwitch allowlist; zip members are
+    not reachable through the Kaggle redirect, so the sample unit is the whole 157 MB archive. Each file is one
+    2D section of a 3D stack.'
