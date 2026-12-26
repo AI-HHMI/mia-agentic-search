@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: bbbc045-white-blood-cells-imaging-flow
 title: Human White Blood Cells (BBBC045)
 short_name: White blood cell classes (imaging flow cytometry)
-description: ImageStream imaging flow cytometry images of human white blood cells from 13 donors (brightfield,
-  darkfield and fluorescence channels), tiled as TIFF montages of 900 cells, with class labels (B, T, eosinophil,
-  monocyte, neutrophil) given by directory names from fluorescence gating.
+description: ImageStream imaging flow cytometry images of human white blood cells from 13 donors (brightfield, darkfield and
+  fluorescence channels), tiled as TIFF montages of 900 cells, with class labels (B, T, eosinophil, monocyte, neutrophil)
+  given by directory names from fluorescence gating.
 landing_url: https://bbbc.broadinstitute.org/BBBC045
 doi: null
 repository: other
@@ -23,16 +23,17 @@ imaging:
   - fluorescence-other
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 3
   organism:
   - Homo sapiens
-  sample: human white blood cells from healthy donors, imaged in flow on an ImageStream100 imaging flow cytometer; stained tubes use FITC-labelled anti-CD3, CD14, CD15 or CD19
+  sample: human white blood cells from healthy donors, imaged in flow on an ImageStream100 imaging flow cytometer; stained
+    tubes use FITC-labelled anti-CD3, CD14, CD15 or CD19
   labels_stains:
   - FITC (CD3, CD14, CD15, CD19)
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 2344641624
   n_items: 645
   access: open
   download_url: null
@@ -42,7 +43,8 @@ annotations:
   types:
   - classification
   coverage: dense
-  format: class encoded in directory names (one folder per cell type per subject); labels derived by gating on fluorescence channels
+  format: 'class encoded in directory names: Stained_Montages/<subject>/<B|T|eosinophil|monocyte|neutrophil>/batch<k>/ch<1|3|5>_<k>.tif;
+    labels from fluorescence gating'
   source: automatic
 ml:
   tasks:
@@ -59,17 +61,66 @@ provenance:
   evidence_urls:
   - https://bbbc.broadinstitute.org/BBBC045
   - https://data.broadinstitute.org/bbbc/BBBC045/Stained_Montages.zip
-  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6767740/fullTextXML
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1002%2Fcyto.a.23794%22&format=json&resultType=core&pageSize=3
+  - https://data.broadinstitute.org/bbbc/BBBC045/Stained_Populations.zip
+  - https://data.broadinstitute.org/bbbc/BBBC045/Stained_CP_Features.zip
+  - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC6767740/unicode
   confidence: 0.7
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-26T23:17:28Z'
-notes: 'Stained_Montages.zip (1.58 GB; 645 TIFF montages, 7.0 GB uncompressed) is laid out as
-  Stained_Montages/<subject>/<cell type>/<batch>/ch<N>_<k>.tif; each montage tiles 900 single-cell images, one montage
-  per channel. The page also offers Stained_Populations.zip (591.6 MB, ImageStream .cif files) and Stained_CP_Features.zip
-  (CellProfiler feature tables); the .cif files are not listed under formats. Pixel size, per-cell image dimensions and
-  channel list are not stated on the page or in the paper text read. Labels come from fluorescence gating, not manual
-  annotation, hence source automatic. Several download URLs, so download_url is null; size_bytes left null.'
+  last_checked: '2026-12-27T00:20:00Z'
+notes: 'Stained_Montages.zip (1.58 GB) holds 645 TIFF montages, laid out as Stained_Montages/<subject>/<cell type>/batch<k>/ch<1|3|5>_<k>.tif,
+  across 13 subjects. Each montage tiles 900 single-cell images, one montage per channel (paper). Stained_Populations.zip
+  (147 ImageStream .cif files) and Stained_CP_Features.zip (CellProfiler feature tables) are also on the page; .cif is not
+  listed under formats. Labels come from fluorescence gating, not manual annotation, so source is automatic. Several download
+  URLs, so download_url is null. enricher: size_bytes from the exact listing of all 3 zips (was null); channels 3 (ch1/ch3/ch5
+  montages; the paper names brightfield, darkfield and one FITC channel, but the mapping to ch numbers is not documented).
+  Pixel size not stated in the paper, on the page or in the TIFF headers.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "BBBC045/                                     3 files  2.34 GB\n  Stained_Montages.zip     1.58 GB  645 TIFFs (7.0\
+      \ GB uncompressed, 10,890,270 B each)\n    Stained_Montages/<subject>/          13 subjects (CRF022 ... CRF186, CRF59,\
+      \ CRF101_2014, CRF101_2015)\n      B/ T/ eosinophil/ monocyte/ neutrophil/\n        batch<k>/ch1_<k>.tif ch3_<k>.tif\
+      \ ch5_<k>.tif   (215 per channel)\n  Stained_Populations.zip  591.6 MB  <subject>/<type>/<subject>_<type>_<k>.cif  (147\
+      \ .cif + .DS_Store)\n  Stained_CP_Features.zip  170.6 MB  <subject>/<type>/BF_cells_on_grid.txt  (CellProfiler tables)\n\
+      cells per type: neutrophil 255 montages, T 132, B 90, eosinophil 90, monocyte 78 (all channels)"
+    n_files: 3
+    listing_complete: true
+  sample:
+    urls:
+    - https://data.broadinstitute.org/bbbc/BBBC045/Stained_Montages.zip::Stained_Montages/CRF022/B/batch1/ch1_1.tif
+    - https://data.broadinstitute.org/bbbc/BBBC045/Stained_Montages.zip::Stained_Montages/CRF022/B/batch1/ch3_1.tif
+    - https://data.broadinstitute.org/bbbc/BBBC045/Stained_Montages.zip::Stained_Montages/CRF022/B/batch1/ch5_1.tif
+    size_bytes: 32670810
+    description: 'One batch of class B (subject CRF022): the three channel montages of the same 900 cells; the class label
+      is the folder name'
+  arrays:
+  - role: raw
+    path_pattern: Stained_Montages.zip/Stained_Montages/*/*/batch*/ch[135]_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1650
+    - 1650
+    shape_varies: false
+    dtype: float32
+    compression: none
+    value_range:
+    - 0.0
+    - 0.00961318425834179
+    normalization: rescaled
+    alignment: not-applicable
+    alignment_notes: Single-page float32 TIFF montage of 900 tiled single-cell images (paper; made with the CellProfiler 'stitching'
+      script from .cif files); one file per channel (ch1, ch3, ch5) per batch, files of one batch show the same cells. 1650
+      px = 30 x 55 px is consistent with a 30x30 grid of 55 px tiles (inferred, not documented). ~78% of pixels are 0 (tile
+      padding/background). Class label = parent folder (B, T, eosinophil, monocyte, neutrophil).
+  notes: 'Listing of all 3 zips complete (exact sizes, 2,344,641,624 bytes, 871 members). Probed and sampled ch1_1, ch3_1,
+    ch5_1 of CRF022/B/batch1 (about 1.2 MB each downloaded): float32, max 0.0096 / 0.0042 / 0.0045, so values sit in [0, 1]
+    (rescaled; the scaling is not documented). value_range is from the ch1 sample only. No label array: labels are folder
+    names. Channel-to-ch-number mapping (brightfield, darkfield, FITC) not documented in what was read. Voxel size not found;
+    checked: TIFF headers (no resolution), BBBC page, paper full text (PMC BioC; only a 10 um scale bar, no um/px). Linked
+    GitHub repos (mariamnassar/imagingFlowCytometry, CellProfiler/stitching) were not read: outside this run''s GitHub scope.'
