@@ -2,7 +2,7 @@ schema_version: '1.2'
 id: github-mdi-bbm-fmagj-astrocyte-gap-junctions
 title: 'FMAGJ: Fluorescence Microscopic Astrocyte Gap Junction Images Dataset'
 short_name: Astrocyte Cx43 gap junctions (confocal)
-description: 20 confocal z-stacks (22-104 optical slices each) of astrocytes immunolabelled for connexin 43 (Cx43), GFAP and
+description: 20 confocal z-stacks (22-126 optical slices each) of astrocytes immunolabelled for connexin 43 (Cx43), GFAP and
   nuclei (Sytox green), 10 from human glioblastoma tissue and 10 from healthy rat brain. Cx43 puncta (gap junctions) are annotated
   with bounding boxes (COCO-style JSON), per-punctum tracks across the z-stack and manually brushed binary masks. Images were
   acquired on an Abberior Facility Line in confocal mode (Olympus UPlanXApo 60x).
@@ -166,7 +166,7 @@ technical:
       name: gap_junction
     alignment: same-grid
     alignment_notes: 'Pairing rule: images/Z<NN>_<stack>_<...>.png pairs with masks/Z<NN>_<stack>_<...>_mask.png (same y,x).
-      RGBA: the alpha sample is the binary mask (0/255, 8,643 px in the sample); the RGB samples hold a colour rendering,
+      RGBA: the alpha sample is the mask - 0/255 in rat_healthy stacks (8,643 px in the sample), graded 1-255 with soft edges in human_glioblastoma stacks (163-252 distinct values in each of 4 slices measured); the RGB samples hold a colour rendering,
       not labels. Class gap_junction (label_properties in README, Connexin43 in paper).'
   - role: label
     path_pattern: data/*/*/coco_video_detection/annotations_*.json
@@ -181,8 +181,8 @@ technical:
     - id: 1
       name: gap_junction
     alignment: same-grid
-    alignment_notes: 'COCO Video: images[] lists the slices with frame_id; frame_id 1 = the highest Z (Z21 in 925f2aa0), i.e.
-      frames run top-down, reverse of the Z<NN> file index. bbox [x,y,w,h] in slice pixels; instance_id links boxes across
+    alignment_notes: 'COCO Video: images[] lists the slices with frame_id; in 925f2aa0 frame_id 1 = the highest Z (Z21), i.e.
+      frames run top-down, reverse of the Z<NN> file index, but not in every stack (3cdab81e: frames 1-24 are Z19..Z02, Z23..Z20, Z01, Z00), so a frame''s slice is its file_name. bbox [x,y,w,h] in slice pixels; instance_id links boxes across
       slices. 858 boxes in 925f2aa0.'
   - role: label
     path_pattern: data/*/*/coco_video_detection/track_info_*.json
