@@ -2,9 +2,8 @@ schema_version: '1.2'
 id: kaggle-wuz1q1-lscm-giant-clam-growth-bands
 title: LSCM bivalve growth bands 180 paired
 short_name: Giant clam growth-band masks (confocal)
-description: 180 laser scanning confocal microscopy images of Tridacna (giant clam) shell daily growth
-  increments with matched binary growth-band masks and derived restored-for-label target images; a 144/18/18
-  train/val/test split is described.
+description: 180 laser scanning confocal microscopy images of Tridacna (giant clam) shell daily growth increments with matched
+  binary growth-band masks and derived restored-for-label target images; a 144/18/18 train/val/test split is described.
 landing_url: https://www.kaggle.com/datasets/wuz1q1/lscm-180
 doi: null
 repository: Kaggle
@@ -18,11 +17,11 @@ imaging:
   - confocal
   dimensionality: 2D
   voxel_size_nm: null
-  channels: 1
+  channels: null
   organism:
   - Tridacna
-  sample: Shell of a giant clam (Tridacna), daily growth increments imaged by laser scanning confocal
-    microscopy; greyscale 512x512 uint8 frames from a continuous acquisition series
+  sample: Shell of a giant clam (Tridacna), daily growth increments imaged by laser scanning confocal microscopy; greyscale
+    512x512 uint8 frames from a continuous acquisition series
   labels_stains: []
 data:
   formats:
@@ -30,15 +29,15 @@ data:
   size_bytes: 74833355
   n_items: 180
   access: open
-  download_url: null
-  download_method: api
+  download_url: https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180
+  download_method: http
 annotations:
   present: true
   types:
   - semantic-segmentation
   coverage: dense
-  format: Binary PNG masks (band = 1, inter-band gap = 0) in masks/, plus targets/ images restored for
-    the label, same filenames 1.png..180.png as images/
+  format: Binary PNG masks (0/255, 512x512, mode L) in masks/, plus targets/ RGB images restored for the label; same file
+    names 1.png..180.png as images/
   source: unknown
 ml:
   tasks:
@@ -55,16 +54,113 @@ provenance:
   evidence_urls:
   - https://www.kaggle.com/datasets/wuz1q1/lscm-180
   - https://www.kaggle.com/api/v1/datasets/view/wuz1q1/lscm-180
-  confidence: 0.7
+  - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-26T01:39:52Z'
-notes: 'All details from the Kaggle dataset description and API record (the only source; no paper is cited).
-  Contents of data.zip per the description: images/, masks/, targets/ (180 matched PNGs). The description
-  warns that targets/ derive from the same annotation pipeline as masks/ and are not independent ground
-  truth, that masks have no explicit negative class, and that the split (seed 42, 144/18/18) puts neighbouring
-  frames of one acquisition series on both sides. Pixel size, microscope, species and annotator/procedure
-  are not stated, so voxel_size_nm is null and annotation source is unknown. The Kaggle file listing needs
-  a login and was not seen.'
+  annotations_verified: true
+  last_checked: '2026-12-26T02:45:00Z'
+notes: 'All details from the Kaggle dataset description and API record (the only source; no paper is cited). Contents of data.zip
+  per the description: images/, masks/, targets/ (180 matched PNGs). The description warns that targets/ derive from the same
+  annotation pipeline as masks/ and are not independent ground truth, that masks have no explicit negative class, and that
+  the split (seed 42, 144/18/18) puts neighbouring frames of one acquisition series on both sides. Pixel size, microscope,
+  species and annotator/procedure are not stated, so voxel_size_nm is null and annotation source is unknown. enricher: archive
+  listed (540 PNGs: images/, masks/, targets/, 180 each); download_url set to the Kaggle API archive (was null); images and
+  targets are stored as RGB PNGs with unequal samples, although the description calls them greyscale, so channels set to null
+  (was 1).'
+technical:
+  method: sample
+  inspected_at: '2026-12-26T02:45:00Z'
+  inspected_urls:
+  - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180
+  - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180::images/1.png
+  - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180::masks/1.png
+  - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180::targets/1.png
+  bytes_downloaded: 298033
+  size_source: page-stated
+  layout:
+    tree: "lscm-180  (Kaggle archive.zip, 72,972,776 B; 540 PNGs, 74.8 MB uncompressed)\n  images/<n>.png    180  raw LSCM\
+      \ frames, 512x512 RGB\n  masks/<n>.png     180  binary growth-band masks, 512x512, 0/255\n  targets/<n>.png   180  restored-for-label\
+      \ images, 512x512 RGB\n  (n = 1..180)"
+    n_files: 540
+    listing_complete: true
+  sample:
+    urls:
+    - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180/images%2F1.png
+    - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180/masks%2F1.png
+    - https://www.kaggle.com/api/v1/datasets/download/wuz1q1/lscm-180/targets%2F1.png
+    size_bytes: 302037
+    description: 'Frame 1: raw image, its growth-band mask and its target (Kaggle per-file download endpoint).'
+  arrays:
+  - role: raw
+    path_pattern: images/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 254
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB PNG; the three samples differ (samples_identical false), although the Kaggle description calls the
+      frames greyscale.
+  - role: label
+    path_pattern: masks/*.png
+    format: png
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: inter-band gap
+    - id: 255
+      name: growth band
+    alignment: same-grid
+    alignment_notes: 'Pairing: masks/<n>.png belongs to images/<n>.png (same file name); same 512x512 grid. The description
+      gives band = 1, gap = 0; the file stores 255 for band.'
+  - role: target
+    path_pattern: targets/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 254
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: targets/<n>.png pairs with images/<n>.png by file name. The description says targets come from the same
+      annotation pipeline as the masks, so they are not independent ground truth.
+  notes: 'Archive listed with peek_archive through the Kaggle download redirect (540 PNG members, 74.8 MB uncompressed; archive
+    72,972,776 B). listing.py can''t list Kaggle (it saw only the 134 B redirect), so size stays page-stated (Kaggle API totalBytes
+    74,833,355). Value ranges from one sample each of images/1.png, masks/1.png and targets/1.png. Kaggle download_url is
+    a direct archive (usable, ranges) but www.kaggle.com is not on TensorSwitch''s fetch allowlist yet. voxel size not found;
+    checked: PNG headers (no calibration), Kaggle description and API record, archive members (PNGs only, no README); no paper
+    or code repository is cited.'
