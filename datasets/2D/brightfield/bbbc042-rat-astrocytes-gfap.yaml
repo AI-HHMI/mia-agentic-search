@@ -1,0 +1,141 @@
+schema_version: '1.2'
+id: bbbc042-rat-astrocytes-gfap
+title: Rat astrocyte cells (BBBC042)
+short_name: Rat brain astrocyte boxes, GFAP IHC (brightfield)
+description: 1117 GFAP-immunostained rat brain tissue images (8-bit TIFF, 990x708 px, exported at 20x from 3DHISTECH scans)
+  with per-image text files of bounding boxes for about 15,000 astrocytes, for astrocyte detection and counting.
+landing_url: https://bbbc.broadinstitute.org/BBBC042
+doi: null
+repository: other
+accession: BBBC042
+authors:
+- Ilida Suleymanova
+- Tamas Balassa
+- Sushil Tripathi
+- Csaba Molnar
+- Mart Saarma
+- Yulia Sidorova
+- Peter Horvath
+publications:
+- title: A deep convolutional neural network approach for astrocyte detection
+  doi: 10.1038/s41598-018-31284-x
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6110828/
+date_published: '2018-08-28'
+imaging:
+  modality:
+  - brightfield
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 3
+  organism:
+  - Rattus norvegicus
+  sample: rat brain sections (several regions, with and without opioid-induced hyperalgesia/tolerance) immunostained for GFAP
+    (HRP/DAB-type ABC detection)
+  labels_stains:
+  - GFAP
+data:
+  formats:
+  - tiff
+  size_bytes: 1950875459
+  n_items: 1117
+  access: open
+  download_url: null
+  download_method: http
+annotations:
+  present: true
+  types:
+  - bounding-box
+  - counts
+  coverage: dense
+  format: 'one KITTI-style text file per image (positions/<n>.txt, same stem as images/<n>.tif): ''Cell'' plus 14 numbers
+    per box; columns 5-8 hold the box corners in pixels'
+  source: manual
+ml:
+  tasks:
+  - detection
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC0-1.0
+  url: https://creativecommons.org/publicdomain/zero/1.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-26T23:17:28Z'
+  evidence_urls:
+  - https://bbbc.broadinstitute.org/BBBC042
+  - https://data.broadinstitute.org/bbbc/BBBC042/images.zip
+  - https://data.broadinstitute.org/bbbc/BBBC042/positions.zip
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6110828/
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038%2Fs41598-018-31284-x%22&format=json&resultType=core&pageSize=3
+  confidence: 0.8
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-27T00:10:00Z'
+notes: 'images.zip lists 1117 TIFFs (2.1 MB each) and positions.zip lists 1117 matching text files. The page and paper say
+  1,200 (the paper also says 1,120), so the listing count is used. The paper says one expert drew tight rectangular boxes
+  in the Matlab Training Image Labeler for DetectNet training. Each line is ''Cell'' + 14 numbers (e.g. ''Cell 0 0 0 218 490
+  287 559 0 0 0 0 0 0 0''); the column meaning isn''t documented. Pixel size is not stated on the page, in the paper or in
+  the TIFF headers. No split is provided. Two zips, so download_url is null. enricher: size_bytes from the exact file listing
+  (was page-stated). enricher: channels 3 (RGB TIFFs whose samples differ).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "BBBC042/                           2 files  1.95 GB\n  images.zip     -> images/<n>.tif      1117 TIFFs  2.3 GB\
+      \ uncompressed (2,103,480 B each)\n  positions.zip  -> positions/<n>.txt   1117 TXT    607.5 KB"
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://data.broadinstitute.org/bbbc/BBBC042/images.zip::images/289.tif
+    - https://data.broadinstitute.org/bbbc/BBBC042/positions.zip::positions/289.txt
+    size_bytes: 2103807
+    description: One image (990x708 RGB uint8) and its box file (8 boxes)
+  arrays:
+  - role: raw
+    path_pattern: images.zip/images/*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 708
+    - 990
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 13
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Plain single-page RGB TIFF (photometric 2, 3 samples, not identical: true colour DAB/GFAP brightfield);
+      no resolution tags. Exported from Pannoramic Viewer at 20x (paper).'
+  - role: label
+    path_pattern: positions.zip/positions/*.txt
+    format: other
+    axes: null
+    shape:
+    - 8
+    - 15
+    shape_varies: true
+    dtype: unknown
+    compression: none
+    value_range: null
+    normalization: unknown
+    encoding: boxes-table
+    classes:
+    - id: Cell
+      name: astrocyte (GFAP+)
+    alignment: unknown
+    alignment_notes: 'Paired by stem: images/<n>.tif <-> positions/<n>.txt. Space-separated, no header: ''Cell'' then 14 numbers.
+      The 15-field layout matches the KITTI label format that DetectNet/DIGITS reads (the paper trained DetectNet in DIGITS),
+      with left top right bottom at fields 5-8; this is inferred from the layout and value ranges (x up to 895 < 990, y up
+      to 559 < 708 in 289.txt), not documented. Other fields are 0.'
+  notes: 'Listing of both zips is complete (exact sizes, 1,950,875,459 bytes, 2,234 members). Probed and sampled images/289.tif
+    (2.1 MB; samples_identical false); read positions/289.txt (8 boxes). value_range is from one sample. Voxel size not found;
+    checked: TIFF header (no resolution tags), BBBC page, paper full text (only ''20x magnification'' export from Pannoramic
+    Viewer, no um/px), FindMyCells site not linked to data. Direct files: images.zip and positions.zip on data.broadinstitute.org,
+    members fetchable by range.'
