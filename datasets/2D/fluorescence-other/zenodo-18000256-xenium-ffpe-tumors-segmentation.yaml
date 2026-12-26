@@ -39,7 +39,7 @@ data:
   size_bytes: 46770673949
   n_items: 10
   access: open
-  download_url: null
+  download_url: https://zenodo.org/records/18000256
   download_method: http
 annotations:
   present: true
@@ -71,5 +71,59 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-26T18:50:00Z'
-notes: 'Ten zips (xeniumMT_/xenium5K_ x 5 tumor types, 46.8 GB). Only xeniumMT_Breast.zip was listed with peek_archive (4 morphology_focus OME-TIFFs, cell and nucleus boundary parquet, transcripts); the others are assumed to share that layout. Segmentation is automatic (Xenium analyzer), so a weak label; spatial transcriptomics, images secondary. Pixel size not found on the page, in the paper text or via headers.'
+  last_checked: '2026-12-26T19:20:00Z'
+notes: 'Ten zips (xeniumMT_/xenium5K_ x 5 tumor types, 46.8 GB). All 10 zips share one layout (4 morphology_focus OME-TIFFs, cell/nucleus boundary parquet, transcripts). Segmentation is automatic (Xenium analyzer), so a weak label; spatial transcriptomics, images secondary. Pixel size not found on the page, in the paper text or via headers. enricher: n_items 10 runs; layout confirmed for all zips by listing.'
+technical:
+  method: header
+  size_source: file-listing
+  layout:
+    tree: "./  10 zips, 46.8 GB (xeniumMT_ / xenium5K_ x Breast, Colorectal, Lung, Lymphoma, Ovarian)\n<run>.zip/<run>/                    7 files: transcripts.parquet, cells.parquet,\n                                    cell_boundaries.parquet, nucleus_boundaries.parquet,\n                                    cell_feature_matrix.h5, gene_panel.json, analysis_summary.html\n<run>.zip/<run>/morphology_focus/   4 files: morphology_focus_0000..0003.ome.tif (0.47-0.66 GB each)\nper zip: xeniumMT_Breast 2.5 GB, xeniumMT_Colorectal 3.8 GB, xeniumMT_Lung 3.1 GB,\n  xeniumMT_Lymphoma 6.2 GB, xeniumMT_Ovarian 2.6 GB, xenium5K_Breast 3.5 GB,\n  xenium5K_Colorectal 5.8 GB, xenium5K_Lung 3.8 GB, xenium5K_Lymphoma 11.2 GB, xenium5K_Ovarian 4.2 GB"
+    n_files: 110
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/18000256/files/xeniumMT_Breast.zip/content::xeniumMT_Breast/morphology_focus/morphology_focus_0000.ome.tif
+    - https://zenodo.org/api/records/18000256/files/xeniumMT_Breast.zip/content::xeniumMT_Breast/cell_boundaries.parquet
+    - https://zenodo.org/api/records/18000256/files/xeniumMT_Breast.zip/content::xeniumMT_Breast/nucleus_boundaries.parquet
+    size_bytes: 584517375
+    description: 'xeniumMT_Breast: one morphology_focus OME-TIFF plus the cell and nucleus boundary polygon tables'
+  arrays:
+  - role: raw
+    path_pattern: '*/morphology_focus/morphology_focus_000[0-3].ome.tif'
+    format: ome-tiff
+    axes: yx
+    shape:
+    - 40892
+    - 25658
+    shape_varies: true
+    dtype: uint16
+    compression: jpeg2000
+    normalization: unknown
+    value_range: null
+    alignment: not-applicable
+    alignment_notes: 'one single-page tiled (1024x1024) BigTIFF per file, 4 files per run; shape from xeniumMT_Breast 0000/0001 (xenium5K_Ovarian 0000: 44252x17199)'
+  - role: label
+    path_pattern: '*/cell_boundaries.parquet'
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    encoding: polygons
+    classes: null
+    alignment: unknown
+    alignment_notes: Xenium Analyzer cell boundary polygons (Parquet table); pairs with the morphology_focus images of the same run folder. Coordinate frame/units not read (Parquet not inspected).
+  - role: label
+    path_pattern: '*/nucleus_boundaries.parquet'
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: unknown
+    encoding: polygons
+    classes: null
+    alignment: unknown
+    alignment_notes: Xenium Analyzer nucleus boundary polygons (Parquet table), same pairing as cell_boundaries.parquet.
+  notes: 'Listing: Zenodo API, 10 zips, 110 members, exact sizes (46,770,673,949 B). Headers probed by range request in xeniumMT_Breast (morphology_focus_0000/0001) and xenium5K_Ovarian (0000): uint16, JPEG2000, tiled BigTIFF, single page. The OME-XML ImageDescription sits at the end of each ~0.5 GB deflated zip member, so it could not be read within the 500 MB budget: channel names and the stored pixel size were not read and no sample was downloaded (value_range unknown). Labels are Parquet polygon tables (format other); not opened. Voxel size not found; checked: OME-TIFF header (unreachable, see above), Zenodo API record/description, paper full text (Methods, no pixel size), GitHub README (scervilla/SpatialBenchmarking), analysis_summary.html; 10x docs returned HTTP 429. No single archive: data.download_url is the record page; direct zips are the Zenodo files/<name>.zip/content URLs.'
