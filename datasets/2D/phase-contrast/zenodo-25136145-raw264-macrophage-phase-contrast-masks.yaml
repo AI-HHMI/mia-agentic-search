@@ -2,10 +2,9 @@ schema_version: '1.2'
 id: zenodo-25136145-raw264-macrophage-phase-contrast-masks
 title: RAW 264.7 macrophage images, instance masks and a trained StarDist model for S2Q
 short_name: RAW 264.7 macrophage masks (phase contrast)
-description: 60 phase-contrast tiles (512 x 512 px, 16-bit) of RAW 264.7 macrophages (4 h bacterial infection
-  experiment) with 60 instance masks generated with Cellpose-SAM inside the S2Q tool and used as ground truth,
-  plus a StarDist model trained from scratch on 30 images, a 30/30 train/test split file and the full test
-  output.
+description: 60 phase-contrast tiles (512 x 512 px, 16-bit) of RAW 264.7 macrophages (4 h bacterial infection experiment)
+  with 60 instance masks generated with Cellpose-SAM inside the S2Q tool and used as ground truth, plus a StarDist
+  model trained from scratch on 30 images, a 30/30 train/test split file and the full test output.
 landing_url: https://zenodo.org/records/25136145
 doi: 10.5281/zenodo.25136145
 repository: Zenodo
@@ -19,11 +18,11 @@ imaging:
   - phase-contrast
   dimensionality: 2D
   voxel_size_nm: null
-  channels: null
+  channels: 1
   organism:
   - Mus musculus
-  sample: RAW 264.7 mouse macrophage cell line, 4 h bacterial infection at 37 C (from file names); 512 x 512
-    px tiles cut from larger phase-contrast scans
+  sample: RAW 264.7 mouse macrophage cell line, 4 h bacterial infection at 37 C (from file names); 512 x 512 px
+    tiles cut from larger phase-contrast scans
   labels_stains: []
 data:
   formats:
@@ -56,18 +55,81 @@ provenance:
   - https://zenodo.org/records/25136145
   - https://zenodo.org/api/records/25136145
   - https://zenodo.org/api/records/25136145/files/S2Q_RAW264.7_macrophage_training_set_v1.zip/content
-  confidence: 0.7
+  - https://raw.githubusercontent.com/zulfiqarahmadkhan/S2Q/main/README.md
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-26T05:50:00Z'
-notes: 'Single zip (44.7 MB): images_and_masks/ holds 60 .tiff images and 60 _cp_masks.tif masks; model/ holds
-  StarDist weights, config, thresholds and s2q_split.json (30 train / 30 test per the description); model_test_results/
-  holds per-image metrics for a Cellpose-SAM run and the trained StarDist model. Masks come from Cellpose-SAM
-  (run_settings: cpsam, diameter 0, flow 0.4) and are described as used as ground truth; manual correction is
-  not mentioned, so annotations.source is automatic. No paper is linked on the record, and the pixel size,
-  microscope and bit depth of the raw acquisition are not stated in the description, file names or run settings
-  read, so voxel_size_nm is null. Image Mus musculus and the 4 h bacterial infection come from the cell-line
-  name and the file names ("37C_RAW_cells_Bacterial_infection_4h"). Tile coordinates (r*c*_y*_x*) show the
-  images are crops of larger scans, so several tiles may share a well or field.'
+  last_checked: '2026-12-26T06:10:00Z'
+notes: 'Single zip (44.7 MB): images_and_masks/ holds 60 .tiff images and 60 _cp_masks.tif masks; model/ holds StarDist
+  weights, config, thresholds and s2q_split.json (30 train / 30 test per the description); model_test_results/ holds
+  test metrics. Masks come from Cellpose-SAM (run_settings: cpsam, diameter 0, flow 0.4) and are described as used
+  as ground truth; manual correction is not mentioned, so annotations.source is automatic. No paper is linked on
+  the record, and the pixel size, microscope and bit depth of the raw acquisition are not stated in the description,
+  file names or run settings read, so voxel_size_nm is null. Image Mus musculus and the 4 h bacterial infection
+  come from the cell-line name and the file names ("37C_RAW_cells_Bacterial_infection_4h"). enricher: channels 1
+  from TIFF headers and README (was null).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "S2Q_RAW264.7_macrophage_training_set_v1.zip  44.7 MB (81.5 MB unzipped, 192 members)\n  S2Q_RAW264.7_macrophage_training_set/\n\
+      \    README.md, MD5SUMS.txt, run_settings_20261208_133146.json\n    images_and_masks/   120 files  62.9 MB\
+      \  (60 *.tiff images + 60 *_cp_masks.tif)\n    model/              5 files    11.6 MB  (weights_best.h5, weights_last.h5,\
+      \ config.json, thresholds.json, s2q_split.json)\n    model_test_results/\n      Macrophages_StardDist_Trained_Model_test_20261208_161738/\
+      \   csv, json, txt, examples/*.png, figures/\n      Small_set_Macrophages_BF_test_20261208_133704/       \
+      \       csv, json, txt, examples/*.png, figures/\n"
+    n_files: 192
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/25136145/files/S2Q_RAW264.7_macrophage_training_set_v1.zip/content::S2Q_RAW264.7_macrophage_training_set/images_and_masks/37C_RAW_cells_Bacterial_infection_4h_H9_O_Ph_Raw_r2c1_y1024_x0512.tiff
+    - https://zenodo.org/api/records/25136145/files/S2Q_RAW264.7_macrophage_training_set_v1.zip/content::S2Q_RAW264.7_macrophage_training_set/images_and_masks/37C_RAW_cells_Bacterial_infection_4h_H9_O_Ph_Raw_r2c1_y1024_x0512_cp_masks.tif
+    size_bytes: 1048954
+    description: One 512 x 512 phase-contrast tile and its instance mask, read from the zip by range
+  arrays:
+  - role: raw
+    path_pattern: S2Q_RAW264.7_macrophage_training_set/images_and_masks/*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 65535
+    normalization: contrast-stretched
+    alignment: not-applicable
+    alignment_notes: Single-page plain TIFF, 1 sample per pixel (probe). Tiles cut from larger scans; position in
+      the file name (r<row>c<col>_y<px>_x<px>), well IDs H9-H12.
+  - role: label
+    path_pattern: S2Q_RAW264.7_macrophage_training_set/images_and_masks/*_cp_masks.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 46
+    normalization: none
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Pairing: mask = image stem + _cp_masks.tif in the same folder (README). Same 512 x 512 grid
+      as its image (sample). README: one integer label per cell, 0 = background; masks from Cellpose-SAM (cpsam)
+      in S2Q.'
+  notes: 'Listing: Zenodo API, 1 file (zip) 44,739,291 B exact; zip expanded to 192 members (81.5 MB uncompressed).
+    Probed 2 images + 1 mask (plain/shaped TIFF, uint16, 512x512, uncompressed). Sampled one pair (465 KB): raw
+    0-65535, p1 12217, p50 32737, p99 56128, saturated at both ends, so contrast-stretched (inferred from one sample);
+    mask 47 distinct IDs 0-46 (instance labels, README confirms). model/ holds StarDist .h5 weights (not opened).
+    Voxel size not found; checked: TIFF headers (no calibration), README.md and run_settings JSON in the zip, Zenodo
+    API description (no related identifiers), S2Q GitHub README, Europe PMC search for the S2Q paper (not found).
+    The zip is one direct Zenodo link (data.download_url); sample members are read by range.'
