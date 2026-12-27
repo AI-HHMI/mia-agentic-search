@@ -11,17 +11,28 @@ repository: Figshare
 accession: '24824391'
 authors:
 - Varun Mannam
-publications: []
+publications:
+- title: Machine learning for faster and smarter fluorescence lifetime imaging microscopy
+  doi: 10.1088/2515-7647/abac1a
+  url: https://arxiv.org/abs/2008.02320
 date_published: '2020-09-09'
 imaging:
   modality:
   - two-photon
   dimensionality: 2D
-  voxel_size_nm: null
+  voxel_size_nm:
+    x: 500
+    y: 500
+    z: null
   channels: 1
-  organism: []
-  sample: fixed BPAE (bovine pulmonary artery endothelial) cells, F36924 sample, imaged on a custom-built two-photon FLIM microscope
-  labels_stains: []
+  organism:
+  - Bos taurus
+  sample: fixed BPAE (bovine pulmonary artery endothelial) cells, F36924 sample, imaged on a custom-built two-photon FLIM
+    microscope
+  labels_stains:
+  - MitoTracker Red CMXRos (mitochondria)
+  - Alexa Fluor 488 phalloidin (F-actin)
+  - DAPI (nuclei)
 data:
   formats:
   - tiff
@@ -54,16 +65,60 @@ provenance:
   - https://ndownloader.figshare.com/files/43664886
   - https://github.com/ND-HowardGroup/Lifetime_denoising_JPP
   - https://raw.githubusercontent.com/ND-HowardGroup/Lifetime_denoising_JPP/master/README.md
-  confidence: 0.5
+  - https://arxiv.org/pdf/2008.02320
+  confidence: 0.55
 verification:
   url_ok: true
   license_found: true
   annotations_verified: false
-  last_checked: '2026-12-27T16:35:00Z'
-notes: 'Read the figshare API record (the ND Curate landing page returned 403 to the page fetcher), listed its two files (a
-  block diagram PNG and Tau_stack.tif), probed the TIFF headers (50 pages, 512 x 512, float32, uncompressed) and read the code
-  repository README. The record text also mentions Intensity, G and S component images, but only Tau_stack.tif is in the file
-  list. There are no clean targets: the 50 frames are repeated noisy acquisitions of one field of view, intended for testing
-  a Noise2Noise lifetime denoiser (the record says all 50 are used for inference), so usability is as denoising / self-supervised
-  test data only. No paper describing the dataset was found (the code repo cites the dataset record itself), hence publications
-  is empty. Pixel size and microscope details are not stated.'
+  last_checked: '2026-12-27T17:15:00Z'
+notes: 'Figshare API record lists two files (block diagram PNG, Tau_stack.tif); the text also mentions Intensity, G and S
+  images, which are not in the file list (the record references the code repo folder Dataset/BPAE_Samples). No clean targets:
+  50 repeated noisy lifetime frames of one FOV, for testing a Noise2Noise lifetime denoiser. enricher: publication added:
+  Mannam et al. 2020 J. Phys. Photonics (arXiv 2008.02320) Sec. 6.1 describes this data: 512x512, pixel width 500 nm, target
+  = average of the 50 noisy lifetime images. enricher: voxel size 500x500 nm from paper Sec. 6.1 (was null). enricher: organism
+  Bos taurus (BPAE = bovine pulmonary artery endothelial cells, FluoCells F36924; was empty). enricher: labels_stains from
+  the paper.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'figshare article 24824391 (2 files, 52.6 MB)
+
+      Tau_stack.tif                       (52.4 MB; 50 pages of 512x512 float32)
+
+      Block_Diagram_Lifetime_Denoising.png (0.1 MB, figure)'
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://ndownloader.figshare.com/files/43664886
+    size_bytes: 52443949
+    description: 'The only data file: the 50-frame lifetime stack.'
+  arrays:
+  - role: raw
+    path_pattern: Tau_stack.tif
+    format: tiff
+    axes: tyx
+    shape:
+    - 50
+    - 512
+    - 512
+    shape_varies: false
+    dtype: float32
+    compression: none
+    value_range:
+    - -7.18e-07
+    - 4.48e-06
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: ImageJ header calls the 50 pages slices (probe axes zyx), but the figshare record and the paper say they
+      are 50 noisy lifetime images of the same field of view, so the page axis is written t (repeated acquisitions), not z.
+      A clean target is the mean over t (paper Sec. 6.1).
+  notes: 'Listed both figshare files (API). Probed the TIFF header (ImageJ, 50 pages, 512x512, float32, uncompressed) and
+    sampled the whole stack (52.4 MB, sample.py). Values: median 2.0e-9, p99 6.7e-8, min -7.2e-7, max 4.5e-6 (noisy per-pixel
+    lifetimes, apparently in seconds; units inferred from values, not documented). normalization none inferred (physical lifetime,
+    negative noise kept). Voxel size 500 nm: arXiv 2008.02320 Sec. 6.1 "an image dimension of 512 x 512, the pixel dwell time
+    of 12 us and pixel width of 500 nm" (matches the 512x512 stack); TIFF header has no calibration (unit blank). Intensity,
+    G and S images named in the record text are not offered on figshare; the GitHub folder the record references was not read
+    in this run. Direct download: ndownloader.figshare.com/files/43664886 (usable, range requests).'
