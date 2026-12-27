@@ -1,0 +1,124 @@
+schema_version: '1.2'
+id: figshare-24824391-fmld-bpae-flim-denoising
+title: Fluorescence Microscopy Lifetime Denoising (FMLD) dataset
+short_name: BPAE cell lifetime denoising frames (2-photon)
+description: 50 real two-photon fluorescence-lifetime frames of fixed BPAE cells (F36924 sample) from one field of view, excited
+  at 800 nm at 4 mW, stored as a 50-frame 512 x 512 float32 TIFF stack (Tau_stack.tif). Released to validate lifetime denoising
+  of noisy raw lifetime images with a Noise2Noise model; all 50 images are meant for inference/testing.
+landing_url: https://curate.nd.edu/articles/dataset/Fluorescence_Microscopy_Lifetime_Denoising_FMLD_dataset/24824391
+doi: 10.7274/r0-18da-9m58
+repository: Figshare
+accession: '24824391'
+authors:
+- Varun Mannam
+publications:
+- title: Machine learning for faster and smarter fluorescence lifetime imaging microscopy
+  doi: 10.1088/2515-7647/abac1a
+  url: https://arxiv.org/abs/2008.02320
+date_published: '2020-09-09'
+imaging:
+  modality:
+  - two-photon
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 500
+    y: 500
+    z: null
+  channels: 1
+  organism:
+  - Bos taurus
+  sample: fixed BPAE (bovine pulmonary artery endothelial) cells, F36924 sample, imaged on a custom-built two-photon FLIM
+    microscope
+  labels_stains:
+  - MitoTracker Red CMXRos (mitochondria)
+  - Alexa Fluor 488 phalloidin (F-actin)
+  - DAPI (nuclei)
+data:
+  formats:
+  - tiff
+  size_bytes: 52571300
+  n_items: 50
+  access: open
+  download_url: https://ndownloader.figshare.com/files/43664886
+  download_method: http
+annotations:
+  present: false
+  types:
+  - restoration-pairs
+  coverage: unknown
+  format: null
+  source: unknown
+ml:
+  tasks:
+  - denoising
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/ND-HowardGroup/Lifetime_denoising_JPP
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+provenance:
+  discovered_by: harvest-literature
+  discovered_at: '2026-12-27T16:35:00Z'
+  evidence_urls:
+  - https://api.figshare.com/v2/articles/24824391
+  - https://ndownloader.figshare.com/files/43664886
+  - https://github.com/ND-HowardGroup/Lifetime_denoising_JPP
+  - https://raw.githubusercontent.com/ND-HowardGroup/Lifetime_denoising_JPP/master/README.md
+  - https://arxiv.org/pdf/2008.02320
+  confidence: 0.55
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: false
+  last_checked: '2026-12-27T17:15:00Z'
+notes: 'Figshare API record lists two files (block diagram PNG, Tau_stack.tif); the text also mentions Intensity, G and S
+  images, which are not in the file list (the record references the code repo folder Dataset/BPAE_Samples). No clean targets:
+  50 repeated noisy lifetime frames of one FOV, for testing a Noise2Noise lifetime denoiser. enricher: publication added:
+  Mannam et al. 2020 J. Phys. Photonics (arXiv 2008.02320) Sec. 6.1 describes this data: 512x512, pixel width 500 nm, target
+  = average of the 50 noisy lifetime images. enricher: voxel size 500x500 nm from paper Sec. 6.1 (was null). enricher: organism
+  Bos taurus (BPAE = bovine pulmonary artery endothelial cells, FluoCells F36924; was empty). enricher: labels_stains from
+  the paper.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'figshare article 24824391 (2 files, 52.6 MB)
+
+      Tau_stack.tif                       (52.4 MB; 50 pages of 512x512 float32)
+
+      Block_Diagram_Lifetime_Denoising.png (0.1 MB, figure)'
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://ndownloader.figshare.com/files/43664886
+    size_bytes: 52443949
+    description: 'The only data file: the 50-frame lifetime stack.'
+  arrays:
+  - role: raw
+    path_pattern: Tau_stack.tif
+    format: tiff
+    axes: tyx
+    shape:
+    - 50
+    - 512
+    - 512
+    shape_varies: false
+    dtype: float32
+    compression: none
+    value_range:
+    - -7.18e-07
+    - 4.48e-06
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: ImageJ header calls the 50 pages slices (probe axes zyx), but the figshare record and the paper say they
+      are 50 noisy lifetime images of the same field of view, so the page axis is written t (repeated acquisitions), not z.
+      A clean target is the mean over t (paper Sec. 6.1).
+  notes: 'Listed both figshare files (API). Probed the TIFF header (ImageJ, 50 pages, 512x512, float32, uncompressed) and
+    sampled the whole stack (52.4 MB, sample.py). Values: median 2.0e-9, p99 6.7e-8, min -7.2e-7, max 4.5e-6 (noisy per-pixel
+    lifetimes, apparently in seconds; units inferred from values, not documented). normalization none inferred (physical lifetime,
+    negative noise kept). Voxel size 500 nm: arXiv 2008.02320 Sec. 6.1 "an image dimension of 512 x 512, the pixel dwell time
+    of 12 us and pixel width of 500 nm" (matches the 512x512 stack); TIFF header has no calibration (unit blank). Intensity,
+    G and S images named in the record text are not offered on figshare; the GitHub folder the record references was not read
+    in this run. Direct download: ndownloader.figshare.com/files/43664886 (usable, range requests).'
