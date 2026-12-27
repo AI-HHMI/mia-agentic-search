@@ -10,7 +10,10 @@ accession: '24122677'
 authors:
 - Gruber, Sebastian
 - Faber, Felix
-publications: []
+publications:
+- title: Pore shape matters - In-situ investigation of freeze-drying kinetics by 4D XCT methods
+  doi: 10.1016/j.foodres.2024.114837
+  url: https://doi.org/10.1016/j.foodres.2024.114837
 date_published: '2026-11-11'
 imaging:
   modality:
@@ -30,7 +33,7 @@ data:
   size_bytes: 821011041
   n_items: 2
   access: open
-  download_url: null
+  download_url: https://zenodo.org/records/24122677
   download_method: http
 annotations:
   present: true
@@ -38,7 +41,7 @@ annotations:
   - semantic-segmentation
   coverage: dense
   format: Headerless little-endian uint8 binary volume (solid=1, void=0), Fortran order, same grid as the grayscale volume
-  source: unknown
+  source: automatic
 ml:
   tasks:
   - segmentation
@@ -53,10 +56,66 @@ provenance:
   discovered_at: '2026-12-27T20:49:13Z'
   evidence_urls:
   - https://zenodo.org/records/24122677
-  confidence: 0.65
+  - https://zenodo.org/api/records/24122677
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fj.foodres.2024.114837%22&format=json&resultType=core&pageSize=3
+  confidence: 0.8
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-27T21:05:00Z'
-notes: Single volume only (two zip files, each holding one headerless .raw; shape, dtype, voxel size are encoded in file names and stated on the page). The binarization method is not described on the Zenodo page, so annotations.source is unknown. The page refers to Gruber et al. (2024) as related work but gives no DOI and Europe PMC lookup by title found no match, so no publication is listed. Zip contents were not listed with peek_archive; the content description comes from the Zenodo record's file descriptions and the zip sizes (780 MB and 41 MB). Sizes are compressed zip sizes.
+  last_checked: '2026-12-27T22:05:00Z'
+notes: 'Single volume (two zips, each one headerless .raw; shape, dtype, voxel size in file names and on the page). Not biological: freeze-dried maltodextrin solution, so organism is empty. enricher: annotations.source automatic (was unknown): Zenodo page describes a MATLAB local-contrast thresholding pipeline (Gaussian denoise, background subtraction, ring removal, N>0.6, small-object cleanup); it differs from the Otsu workflow of the paper. enricher: publication Gruber et al. 2024 (Food Res Int, doi 10.1016/j.foodres.2024.114837) added from the Zenodo page''s Related work (was none). Section is a crop at zero-based offset (566,568,0) of a 1935x1935x741 tomogram.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./  2 files  821.0 MB  .zip\n  img@raw_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint16.raw.zip  (780.5 MB) -> img@raw_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint16.raw (811.3 MB)\n  img@binarized_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint8.raw.zip  (40.5 MB) -> img@binarized_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint8.raw (405.7 MB)"
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/24122677/files/img@raw_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint16.raw.zip/content::img@raw_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint16.raw
+    - https://zenodo.org/api/records/24122677/files/img@binarized_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint8.raw.zip/content::img@binarized_res@790x790x650_vxl@3.87592x3.87592x3.87592_uint8.raw
+    size_bytes: 821011041
+    description: 'the whole dataset: one grayscale volume and its binarized mask, each the single member of its zip'
+  arrays:
+  - role: raw
+    path_pattern: img@raw_res@*.raw.zip/img@raw_res@*_uint16.raw
+    format: other
+    axes: zyx
+    shape:
+    - 650
+    - 790
+    - 790
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 8541
+    - 45253
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: headerless little-endian raw, Fortran order (first index fastest) per the Zenodo page; stored dims 790x790x650 (fastest first); the third axis is the CT rotation axis, read here as z
+  - role: label
+    path_pattern: img@binarized_res@*.raw.zip/img@binarized_res@*_uint8.raw
+    format: other
+    axes: zyx
+    shape:
+    - 650
+    - 790
+    - 790
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    classes:
+    - id: 0
+      name: void (pore)
+    - id: 1
+      name: solid
+    alignment: same-grid
+    alignment_notes: 'page: both files describe the identical section on the same voxel grid; pair = same file name with img@raw_ vs img@binarized_; same Fortran byte order and dims'
+  notes: 'Sampled by streaming the start of each zip member (deflate) with a scratch script: raw 12 MB compressed -> first 10 z-slices, uint16 min 8541 max 45253 mean 23281 (p1 14799, p99 32152); label 2 MB -> first 32 slices, values {0,1}, solid fraction 0.266 (page states 27.8 % for the whole volume). Value ranges are from these slices only. Normalization unknown: reconstructed attenuation (Panthera FDK), no scaling stated. Files are headerless .raw (format other), which no tool here reads; shape/dtype/byte order come from the file names and the page and match the uncompressed member sizes (790*790*650*2 = 811330000, *1 = 405665000). No single archive holds the whole dataset (two zips), so data.download_url is the landing page; direct Zenodo file URLs are in sample.urls. Voxel size 3.87592 um isotropic stated on the page (acquisition table and file names).'
