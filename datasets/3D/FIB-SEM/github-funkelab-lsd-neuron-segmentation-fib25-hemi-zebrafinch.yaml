@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: github-funkelab-lsd-neuron-segmentation-fib25-hemi-zebrafinch
 title: Local shape descriptors neuron segmentation data (FIB-25, hemibrain, zebrafinch)
 short_name: LSD neuron segmentation volumes (FIB-SEM, SBF-SEM)
-description: Raw EM, neuron ID labels, masks and benchmark segmentations from the Local Shape Descriptors (LSD) neuron
-  segmentation paper, hosted on an open-neurodata S3 bucket as zarr/n5. Contains Drosophila FIB-25 and hemibrain FIB-SEM
-  ground-truth training and test volumes and a zebra finch SBF-SEM set of 33 labeled training volumes with skeleton-based benchmark ground truth.
+description: Raw EM, neuron ID labels, masks and benchmark segmentations from the Local Shape Descriptors (LSD) neuron segmentation
+  paper, hosted on an open-neurodata S3 bucket as zarr/n5. Contains Drosophila FIB-25 and hemibrain FIB-SEM ground-truth training
+  and test volumes and a zebra finch SBF-SEM set of 33 labeled training volumes with skeleton-based benchmark ground truth.
 landing_url: https://github.com/funkelab/lsd
 doi: null
 repository: GitHub
@@ -33,14 +33,15 @@ imaging:
   organism:
   - Drosophila melanogaster
   - Taeniopygia guttata
-  sample: Drosophila medulla (FIB-25) and hemibrain neuropil imaged with FIB-SEM at 8 nm isotropic resolution, and a zebra finch brain region imaged with SBF-SEM at 9 x 9 x 20 nm
+  sample: Drosophila medulla (FIB-25) and hemibrain neuropil imaged with FIB-SEM at 8 nm isotropic resolution, and a zebra
+    finch brain region imaged with SBF-SEM at 9 x 9 x 20 nm
   labels_stains: []
 data:
   formats:
   - zarr
   - n5
-  size_bytes: null
-  n_items: null
+  size_bytes: 1700000000000
+  n_items: 45
   access: open
   download_url: https://open-neurodata.s3.amazonaws.com/funke/
   download_method: s3
@@ -50,8 +51,10 @@ annotations:
   - instance-segmentation
   - skeleton
   coverage: partial
-  format: 'zarr arrays volumes/labels/neuron_ids next to volumes/raw (training volumes and test ground truth); zebra finch benchmark ground truth is manually traced skeletons'
-  source: proofread
+  format: 'zarr: <volume>.zarr/volumes/labels/neuron_ids (uint64 neuron ids) next to volumes/raw (uint8), 45 training volumes;
+    test ground truth in fib25/testing/ground_truth/data.n5 and hemi/testing/ground_truth/data.zarr; zebrafinch test ground
+    truth is skeletons'
+  source: unknown
 ml:
   tasks:
   - segmentation
@@ -69,10 +72,150 @@ provenance:
   - https://open-neurodata.s3.amazonaws.com/funke/structure.md
   - https://open-neurodata.s3.amazonaws.com/?list-type=2&prefix=funke/&delimiter=/
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9911350/fullTextXML
-  confidence: 0.6
+  - https://open-neurodata.s3.amazonaws.com/funke/fib25/training/trvol-250-1.zarr/volumes/raw/.zattrs
+  - https://open-neurodata.s3.amazonaws.com/funke/zebrafinch/training/gt_z255-383_y1407-1663_x1535-1791.zarr/volumes/labels/neuron_ids/.zattrs
+  confidence: 0.62
 verification:
   url_ok: true
   license_found: false
   annotations_verified: true
-  last_checked: '2026-12-27T06:25:18Z'
-notes: 'From the bucket listing and structure.md: fib25/training has 4 zarr volumes, hemi/training 8, zebrafinch/training 33 (matches the paper), each with volumes/raw and volumes/labels/neuron_ids; testing folders hold ground truth plus model segmentations (not ground truth) and RAGs. README: about 1.7 TB on the bucket; subset size not stated. No data license on README, listing or paper (code is MIT). Voxel size differs per subset (8 nm FIB-SEM; 9x9x20 nm zebra finch per paper Methods) so the field is null; array headers not read. How each upstream label set was proofread was not checked, so source is a best guess.'
+  last_checked: '2026-12-27T07:35:00Z'
+notes: 'Bucket open-neurodata/funke (structure.md, listing): fib25/training 4 zarr volumes, hemi/training 8, zebrafinch/training
+  33 (as in the paper), each volumes/raw + volumes/labels/neuron_ids; testing/ holds ground truth plus model segmentations
+  and RAGs (not ground truth). README: ~1.7 TB on the bucket. No data license on README, bucket or paper (code MIT; the article
+  itself is CC BY 4.0). voxel size per subset (zarr resolution attribute, nm, zyx): fib25/ and hemi/ 8x8x8, zebrafinch/ 20x9x9
+  (paper: 9x9x20 nm x,y,z), so the field stays null. organisms: Drosophila melanogaster = fib25/, hemi/; Taeniopygia guttata
+  = zebrafinch/. modality: FIB-SEM = fib25/, hemi/; SBF-SEM = zebrafinch/. enricher: annotations.source unknown (was proofread,
+  a guess; the paper does not say how the training labels were made).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "funke/  (S3 bucket open-neurodata, ~1.7 TB per README; only training/ listed here)\n  structure.md\n  fib25/\n\
+      \    training/   trvol-250-1.zarr, trvol-250-2.zarr, tstvol-520-1.zarr, tstvol-520-2.zarr, checkpoints/\n      <vol>.zarr/volumes/raw\
+      \              uint8, 250^3 or 520^3\n      <vol>.zarr/volumes/labels/neuron_ids uint64, same shape\n    testing/ground_truth/data.n5/volumes/{raw,neuron_ids,mask,roi_1_relabelled_ids,roi_2_relabelled_ids}\n\
+      \    testing/segmentations/data.zarr/   (model fragments, FFN segmentation, rags/*.bson)\n  hemi/\n    training/   8\
+      \ x <region>-groundtruth-with-context-x*-y*-z*.zarr (6 x 776^3, 2 x 512^3), checkpoints/\n      <vol>.zarr/volumes/raw,\
+      \ volumes/labels/neuron_ids (same shape)\n    testing/ground_truth/data.zarr/volumes/{mask, roi_1..3/{raw,neuron_ids,consolidated_ids}}\n\
+      \    testing/segmentations/data.zarr/\n  zebrafinch/\n    training/   33 x gt_z*-*_y*-*_x*-*.zarr, checkpoints/\n  \
+      \    29 x raw 350x550x550 + neuron_ids 150x150x150; 4 x raw 328x656x656 + neuron_ids 128x256x256\n    testing/  (skeleton\
+      \ ground truth, segmentations; see structure.md)\n"
+    n_files: null
+    listing_complete: false
+  sample:
+    urls:
+    - https://open-neurodata.s3.amazonaws.com/funke/fib25/training/trvol-250-1.zarr
+    - https://open-neurodata.s3.amazonaws.com/funke/hemi/training/lh-groundtruth-with-context-x7737-y20781-z12444.zarr
+    - https://open-neurodata.s3.amazonaws.com/funke/zebrafinch/training/gt_z255-383_y1407-1663_x1535-1791.zarr
+    size_bytes: null
+    description: 'One training zarr per subset (each holds volumes/raw and volumes/labels/neuron_ids): fib25 trvol-250-1 (250^3),
+      hemi lh (512^3), zebrafinch gt_z255-383 (raw 328x656x656, labels 128x256x256). Remote zarr stores, read in place.'
+  arrays:
+  - role: raw
+    path_pattern: fib25/training/*.zarr
+    format: zarr
+    axes: null
+    shape:
+    - 250
+    - 250
+    - 250
+    dtype: uint8
+    compression: gzip
+    shape_varies: true
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Dataset volumes/raw inside each zarr; shapes 250^3 (trvol) and 520^3 (tstvol).
+  - role: label
+    path_pattern: fib25/training/*.zarr
+    format: zarr
+    axes: null
+    shape:
+    - 250
+    - 250
+    - 250
+    dtype: uint64
+    compression: gzip
+    shape_varies: true
+    value_range: null
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: Dataset volumes/labels/neuron_ids in the same zarr as volumes/raw; same shape, offset [0,0,0] and resolution
+      [8,8,8] in .zattrs. One id per neuron.
+  - role: raw
+    path_pattern: hemi/training/*.zarr
+    format: zarr
+    axes: null
+    shape:
+    - 776
+    - 776
+    - 776
+    dtype: uint8
+    compression: gzip
+    shape_varies: true
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Dataset volumes/raw; 6 volumes 776^3, 2 (lh, lobula) 512^3.
+  - role: label
+    path_pattern: hemi/training/*.zarr
+    format: zarr
+    axes: null
+    shape:
+    - 776
+    - 776
+    - 776
+    dtype: uint64
+    compression: gzip
+    shape_varies: true
+    value_range: null
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: Dataset volumes/labels/neuron_ids, same zarr, same shape, offset [0,0,0], resolution [8,8,8]. Folder
+      names say ground truth with context; label coverage of the context margin not checked.
+  - role: raw
+    path_pattern: zebrafinch/training/*.zarr
+    format: zarr
+    axes: zyx
+    shape:
+    - 350
+    - 550
+    - 550
+    dtype: uint8
+    compression: gzip
+    shape_varies: true
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Dataset volumes/raw; 29 volumes 350x550x550, 4 volumes 328x656x656 (zyx: resolution attribute [20,9,9]
+      nm vs paper 9x9x20 nm x,y,z).'
+  - role: label
+    path_pattern: zebrafinch/training/*.zarr
+    format: zarr
+    axes: zyx
+    shape:
+    - 150
+    - 150
+    - 150
+    dtype: uint64
+    compression: gzip
+    shape_varies: true
+    value_range: null
+    encoding: instance-ids
+    classes: null
+    alignment: offset
+    alignment_notes: 'Dataset volumes/labels/neuron_ids covers the centre of the raw volume: .zattrs offset [2000,1800,1800]
+      nm = [100,200,200] voxels at resolution [20,9,9] (raw has offset 0), so labels 150^3 sit in raw 350x550x550 with a 100/200/200-voxel
+      margin (128x256x256 in 328x656x656 likewise).'
+  notes: 'Listed: S3 prefixes funke/, */training/ (45 training zarr volumes) and structure.md (whole-bucket tree). Not every
+    object listed (~1.7 TB of chunks), so the size is the README statement "~1.7 tb of data (raw/labels/masks/rags etc.)"
+    and n_files is null. Probed .zarray/.zattrs of raw and neuron_ids in all 45 training volumes: zarr v2, gzip (level 5;
+    hemi level 1), raw uint8, labels <u8 (uint64), C order. Sample (tools/sample.py) fib25 trvol-250-1: raw 250^3 uint8 min
+    0 max 255 mean 138.4 std 44.6 (15.6 MB); neuron_ids central crop 125x250x250, 345 ids, no zeros (dense in this volume).
+    Value ranges are from this one sample. Axes of the isotropic fib25/hemi arrays are not stated anywhere (resolution [8,8,8]);
+    the funlib zarr layout of the zebrafinch volumes is zyx. data.download_url stays the bucket prefix: no archive exists;
+    zarr stores are read remotely.'
