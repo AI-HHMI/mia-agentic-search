@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: zenodo-16780587-omg-octo-atypical-mitoses
 title: 'OMG-Octo Atypical: A refinement of the original OMG-Octo database to incorporate atypical mitoses'
 short_name: Atypical vs normal mitotic figure crops (H&E)
-description: 3,007 small PNG crops of mitotic-figure candidates from H&E slides of the OMG-Octo database, each reviewed by pathologists
-  and labeled atypical mitotic figure (AMF), normal mitotic figure (MF), apoptotic, noise or unsure, with labels in a CSV. Candidates
-  were found by a model pre-trained on the MIDOG 2025 atypical mitosis data.
+description: 3,007 small PNG crops of mitotic-figure candidates from H&E slides of the OMG-Octo database, each reviewed by
+  pathologists and labeled atypical mitotic figure (AMF), normal mitotic figure (MF), apoptotic, noise or unsure, with labels
+  in a CSV. Candidates were found by a model pre-trained on the MIDOG 2025 atypical mitosis data.
 landing_url: https://zenodo.org/records/16780587
 doi: 10.5281/zenodo.16780587
 repository: Zenodo
@@ -40,7 +40,8 @@ annotations:
   types:
   - classification
   coverage: dense
-  format: 'AMF_annotation.csv with columns image_file,label (labels AMF, MF, Apoptotic, Noise, Unsure); crops in LabelStudioAMF_annotated/ named <slide>_x<..>_y<..>_<x0>_<y0>_<x1>_<y1>.png'
+  format: AMF_annotation.csv with columns image_file,label (labels AMF, MF, Apoptotic, Noise, Unsure); crops in LabelStudioAMF_annotated/
+    named <slide>_x<..>_y<..>_<x0>_<y0>_<x1>_<y1>.png
   source: manual
 ml:
   tasks:
@@ -63,7 +64,77 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-27T06:25:18Z'
-notes: 'Derived from the OMG-Octo database (zenodo 14246170, already in the catalog as zenodo-14246170-omg-octo-mitotic-figures-he), which has different content (mitotic figure masks);
-  this record is a separate deposit of pathologist-reviewed crops with atypical/normal labels. The record text says 3,024 crops were reviewed, while the CSV has 3,012 rows (1378 AMF, 394 Apoptotic, 379 MF, 399 Noise, 462 Unsure) and the zip has 3,007 PNGs. No publication is linked yet ("publications and updates will follow"), so organism, scanner, magnification and pixel size could not be sourced: OMG-Octo
-  pools human, canine and other datasets, so organism is left empty. Image crop size and the exact origin of each crop are not documented beyond the file names.'
+  last_checked: '2026-12-27T07:56:30Z'
+notes: 'Derived from the OMG-Octo database (zenodo 14246170, already in the catalog as zenodo-14246170-omg-octo-mitotic-figures-he),
+  which has different content (mitotic figure masks); this record is a separate deposit of pathologist-reviewed crops with
+  atypical/normal labels. The record text says 3,024 crops were reviewed, while the CSV has 3,012 rows (1378 AMF, 394 Apoptotic,
+  379 MF, 399 Noise, 462 Unsure) and the zip has 3,007 PNGs. No publication is linked yet ("publications and updates will
+  follow"), so organism, scanner, magnification and pixel size could not be sourced: OMG-Octo pools human, canine and other
+  datasets, so organism is left empty. The exact origin of each crop is not documented beyond the file names. enricher: 2
+  sampled crops are 64x64 RGB.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: |-
+      AtypicalMitoses.zip (24.6 MB)
+        LabelStudioAMF_annotated/
+          <slide hash>_x<..>_y<..>_<x0>_<y0>_<x1>_<y1>.png   3007 crops
+          AMF_annotation.csv                                  same file as the top-level CSV
+      AMF_annotation.csv (154,650 B)  image_file,label
+    n_files: 3009
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/16780587/files/AtypicalMitoses.zip/content::LabelStudioAMF_annotated/20c0753af38303691b27_x69_y34_293_598_325_630.png
+    - https://zenodo.org/api/records/16780587/files/AMF_annotation.csv/content
+    size_bytes: null
+    description: one 64x64 RGB crop and the label CSV (the CSV row for this file gives its class)
+  arrays:
+  - role: raw
+    path_pattern: AtypicalMitoses.zip/LabelStudioAMF_annotated/*.png
+    format: png
+    axes: yxs
+    shape:
+    - 64
+    - 64
+    - 3
+    shape_varies: null
+    dtype: uint8
+    compression: png
+    value_range:
+    - 11
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: AMF_annotation.csv
+    format: csv
+    axes: null
+    shape:
+    - 3012
+    - 2
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    encoding: other
+    classes:
+    - id: AMF
+      name: atypical mitotic figure
+    - id: MF
+      name: normal mitotic figure
+    - id: Apoptotic
+      name: apoptotic
+    - id: Noise
+      name: noise
+    - id: Unsure
+      name: unsure
+    alignment: not-applicable
+    alignment_notes: 'Image-level class per crop: column image_file names the PNG in LabelStudioAMF_annotated/, column label
+      its class. 3012 data rows (counted) vs 3007 PNGs in the zip.'
+  notes: 'Listed the zip (3008 members: 3007 PNG + a copy of AMF_annotation.csv) and the top-level CSV; total 24,718,444 B
+    = record size, confirmed. Sampled 2 PNG members by range: both 64x64x3 uint8, values 18-255 and 11-255 (2 crops only,
+    so shape_varies unknown). CSV header image_file,label. Both files pass --download-check (zenodo.org, range requests).
+    Voxel size not found; checked: PNG members, Zenodo API record (no magnification or pixel size), no linked paper (''publications
+    will follow''); OMG-Octo pools slides from several sources, so no single pixel size applies.'
