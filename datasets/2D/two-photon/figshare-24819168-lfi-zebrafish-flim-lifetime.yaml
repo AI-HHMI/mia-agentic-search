@@ -4,15 +4,18 @@ title: Lifetime From Intensity (LFI) dataset
 short_name: Zebrafish intensity-lifetime pairs (2-photon)
 description: 156 real two-photon fluorescence microscopy image pairs of zebrafish samples, each an intensity image with its
   matching fluorescence-lifetime target image (360 x 360, float32 TIFF), acquired at two excitation wavelengths (800 and 920
-  nm) and two power levels (5 and 8 mW). Intended for training networks that estimate lifetime from intensity; 140 images for
-  training and 16 for testing.
+  nm) and two power levels (5 and 8 mW). Intended for training networks that estimate lifetime from intensity; 140 images
+  for training and 16 for testing.
 landing_url: https://curate.nd.edu/articles/dataset/Lifetime_From_Intensity_LFI_dataset/24819168
 doi: 10.7274/r0-ac46-ft93
 repository: Figshare
 accession: '24819168'
 authors:
 - Varun Mannam
-publications: []
+publications:
+- title: Machine learning for faster and smarter fluorescence lifetime imaging microscopy
+  doi: 10.1088/2515-7647/abac1a
+  url: https://arxiv.org/abs/2008.02320
 date_published: '2020-09-07'
 imaging:
   modality:
@@ -23,11 +26,12 @@ imaging:
   organism:
   - Danio rerio
   sample: biological zebrafish samples imaged on a custom-built two-photon FLIM microscope
-  labels_stains: []
+  labels_stains:
+  - EGFP (Tg(sox10:megfp))
 data:
   formats:
   - tiff
-  size_bytes: 66727769
+  size_bytes: 67705950
   n_items: 156
   access: open
   download_url: https://ndownloader.figshare.com/files/43657155
@@ -38,7 +42,7 @@ annotations:
   - other
   coverage: dense
   format: paired target fluorescence-lifetime images (Dataset/target/imageLifetime_PM_FLIM_*.tif) matching Dataset/Input/image_input_PM_FLIM_*.tif
-  source: unknown
+  source: automatic
 ml:
   tasks:
   - other
@@ -54,17 +58,75 @@ provenance:
   evidence_urls:
   - https://api.figshare.com/v2/articles/24819168
   - https://ndownloader.figshare.com/files/43657155
-  confidence: 0.55
+  - https://arxiv.org/pdf/2008.02320
+  confidence: 0.65
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-27T16:30:00Z'
-notes: 'Read the figshare API record (the ND Curate landing page returned 403 to the page fetcher), listed the 66.7 MB ZIP
-  with peek_archive (312 TIFFs: 156 in Dataset/Input and 156 in Dataset/target) and probed one input TIFF (360 x 360, float32,
-  uncompressed). The record says 140 images train and 16 test but the ZIP has no split files, so splits_provided is false.
-  No paper is named on the record (its only reference is a Google Drive folder); the related FMLD record cites the Notre Dame
-  Howard group lifetime-denoising code, and the paper that describes this dataset was not found, so publications is empty.
-  Pixel size, microscope details and what the Input and target images physically are (raw intensity vs processed lifetime) are
-  not stated; the task is lifetime estimation from intensity, so ml.tasks is other and annotation type other. Zebrafish species
-  inferred from the common name only.'
+  last_checked: '2026-12-27T17:05:00Z'
+notes: 'Figshare API record + 66.7 MB ZIP (312 TIFFs: 156 Dataset/Input intensity, 156 Dataset/target lifetime). Record states
+  140 train / 16 test but no split files, so splits_provided false. enricher: publication added: Mannam et al. 2020 J. Phys.
+  Photonics (arXiv 2008.02320) Sec. 6.2 describes this dataset: zebrafish 2 dpf, EGFP Tg(sox10:megfp), in vivo, custom two-photon
+  FLIM microscope, 360x360 FOV, 140 train / 16 test. enricher: annotations.source automatic (targets are measured lifetime
+  images, not human annotation; was unknown). enricher: labels_stains from the paper. Pixel size not stated anywhere checked
+  (only a 10 um scale bar in Fig. 15).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "figshare article 24819168 (2 files, 67.7 MB)\nLFI_Dataset.zip  (66.7 MB; 313 members, 161.8 MB uncompressed)\n\
+      \  Dataset/.DS_Store\n  Dataset/Input/image_input_PM_FLIM_NNN.tif     (156, 0.5 MB each)\n  Dataset/target/imageLifetime_PM_FLIM_NNN.tif\
+      \  (156, 0.5 MB each)\nLFI_dataset_thumbnail.png  (1.0 MB, preview only)"
+    n_files: 2
+    listing_complete: true
+  sample:
+    urls:
+    - https://ndownloader.figshare.com/files/43657155::Dataset/Input/image_input_PM_FLIM_137.tif
+    - https://ndownloader.figshare.com/files/43657155::Dataset/target/imageLifetime_PM_FLIM_137.tif
+    size_bytes: 1037203
+    description: 'Pair 137: intensity input and its lifetime target (zip members, uncompressed sizes).'
+  arrays:
+  - role: raw
+    path_pattern: LFI_Dataset.zip/Dataset/Input/image_input_PM_FLIM_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 360
+    - 360
+    shape_varies: false
+    dtype: float32
+    compression: none
+    value_range:
+    - 0.001958
+    - 0.002336
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: Two-photon fluorescence intensity image; ImageJ TIFF, axes yx from header.
+  - role: target
+    path_pattern: LFI_Dataset.zip/Dataset/target/imageLifetime_PM_FLIM_*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 360
+    - 360
+    shape_varies: false
+    dtype: float32
+    compression: none
+    value_range:
+    - 0.0
+    - 1.0e-08
+    normalization: none
+    encoding: other
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: same 3-digit index NNN in Input/image_input_PM_FLIM_NNN.tif and target/imageLifetime_PM_FLIM_NNN.tif;
+      shapes match (360x360). Target is a per-pixel fluorescence lifetime map (regression target), values look like seconds
+      (max 1e-8 = 10 ns); a few NaN pixels.'
+  notes: 'Listing: figshare API files (zip + thumbnail), zip members via peek_archive. Probed and sampled pair 137 (514 KB
+    compressed, read by range). Value ranges from this one sample only. Input intensities are float32 around 0.002 (scale
+    not documented: normalization unknown). Target lifetime 0 to 1e-8 with 22% zeros and 0.002% NaN; reading as seconds (10
+    ns clip) is inferred from the values, not documented; normalization none inferred (physical lifetime). Voxel size not
+    found; checked: TIFF headers (ImageJ, no calibration), figshare API record, zip contents (TIFFs only, no README), paper
+    arXiv 2008.02320 Sec. 6.2 (FOV 360x360 px, scale bar only). Ref. [73] of the paper (custom microscope) not read for pixel
+    size; a value there would be for the microscope, not stated for this dataset. Direct download: ndownloader.figshare.com/files/43657155
+    (usable, range requests).'
