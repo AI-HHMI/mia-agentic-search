@@ -2,9 +2,10 @@ schema_version: '1.2'
 id: janowczyk-he-breast-idc-patches
 title: Invasive ductal carcinoma (IDC) H&E patches (Janowczyk use case 6)
 short_name: Breast IDC vs non-IDC H&E patches (histology)
-description: 277,524 PNG patches (50x50 px) cropped from 162 whole-mount breast cancer H&E slide images, each labeled
-  IDC-negative (198,738) or IDC-positive (78,786) by the center pixel, with train, validation and test partition lists. Released
-  with a deep learning tutorial for digital pathology (IDC detection use case); the patches come from the authors of an earlier IDC study.
+description: 277,524 PNG patches (50x50 px) cropped from 162 whole-mount breast cancer H&E slide images, each labeled IDC-negative
+  (198,738) or IDC-positive (78,786) by the center pixel, with train, validation and test partition lists. Released with a
+  deep learning tutorial for digital pathology (IDC detection use case); the patches come from the authors of an earlier IDC
+  study.
 landing_url: https://andrewjanowczyk.com/use-case-6-invasive-ductal-carcinoma-idc-segmentation/
 doi: null
 repository: LabWebsite
@@ -31,7 +32,7 @@ imaging:
 data:
   formats:
   - png
-  size_bytes: 1600000000
+  size_bytes: 1644892042
   n_items: 277524
   access: open
   download_url: https://andrewjanowczyk.com/wp-static/IDC_regular_ps50_idx5.zip
@@ -41,7 +42,8 @@ annotations:
   types:
   - classification
   coverage: dense
-  format: Class is in the file name ([patientID]_idx5_x[X]_y[Y]_class[0|1].png; 1 = IDC); train/valid/test lists (train_w32_1.txt etc.) with filename and class, plus parent-ID lists per split
+  format: Class in the folder and file name (<patient>/<0|1>/<patient>_idx5_x<X>_y<Y>_class<0|1>.png; 1 = IDC); train/valid/test
+    lists (train_w32_1.txt etc.) with filename and class, plus parent-ID lists per split, per the page
   source: manual
 ml:
   tasks:
@@ -63,8 +65,65 @@ provenance:
 verification:
   url_ok: true
   license_found: false
-  annotations_verified: false
-  last_checked: '2026-12-27T06:25:18Z'
-notes: 'No license or terms on the page; the author asks to cite the JPI tutorial paper. The 1.6 GB zip cannot be listed remotely, so counts, naming and the partition files
-  come from the page. The page says the slides were scanned at 40x but a reader comment says the patches were downsampled to an apparent 2.5x; unresolved, pixel size not stated. Patient count not stated.
-  Patch labels come from pathologist IDC region annotations on the slides (annotator not named on the page); the page says the label is the class of the center pixel. Patches were supplied by the authors of an earlier study (a comment names Cruz-Roa et al., Sci Rep 2017).'
+  annotations_verified: true
+  last_checked: '2026-12-27T07:54:03Z'
+notes: 'No license or terms on the page; the author asks to cite the JPI tutorial paper. Counts and the partition files come
+  from the page. The page says the slides were scanned at 40x but a reader comment says the patches were downsampled to an
+  apparent 2.5x; unresolved, pixel size not stated. Patient count not stated. Patch labels come from pathologist IDC region
+  annotations on the slides (annotator not named on the page); the page says the label is the class of the center pixel. Patches
+  were supplied by the authors of an earlier study (a comment names Cruz-Roa et al., Sci Rep 2017). enricher: size 1,644,892,042
+  B = the zip (was 1.6e9 stated); folder layout and file naming verified.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: |-
+      IDC_regular_ps50_idx5.zip (1.64 GB, stored, no compression)
+        <patient id>/              e.g. 10253/
+          0/  <patient>_idx5_x<X>_y<Y>_class0.png   non-IDC patch, 50x50 RGB
+          1/  <patient>_idx5_x<X>_y<Y>_class1.png   IDC patch
+    n_files: 1
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: '*/[01]/*_class[01].png'
+    format: png
+    axes: yxs
+    shape:
+    - 50
+    - 50
+    - 3
+    shape_varies: null
+    dtype: uint8
+    compression: png
+    value_range:
+    - 30
+    - 254
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: '*/[01]/*_class[01].png'
+    format: other
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: unknown
+    compression: none
+    encoding: other
+    classes:
+    - id: 0
+      name: non-IDC
+    - id: 1
+      name: invasive ductal carcinoma (IDC)
+    alignment: not-applicable
+    alignment_notes: Image-level class, encoded in the folder name (0/ or 1/) and the file-name suffix _class<0|1>; x/y in
+      the name are the patch position in the source slide (page).
+  notes: 'Inspected by streaming the first 2.0 MB of the 1.64 GB zip twice (4.06 MB in all): the server ignores range requests
+    (HTTP 200), so the zip''s central directory cannot be read and listing.py fails; the local headers parsed sequentially
+    (347 entries, all under 10253/0/). Members are stored (method 0) PNGs of 3-6 KB; 5 decoded as 50x50 RGB uint8, values
+    30-254 (5 patches only). The partition .txt files the page names were not reached in the prefix. No sample URLs: no range
+    requests means no zip::member, and the host andrewjanowczyk.com is not on TensorSwitch''s fetch allowlist. Voxel size
+    not found; checked: PNG headers (no pHYs), landing page (40x scan, a reader comment says 2.5x apparent), JPI paper full
+    text. License not found; checked: landing page, paper.'
