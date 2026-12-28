@@ -1,0 +1,139 @@
+schema_version: '1.2'
+id: zenodo-6948105-lc-tem-nacl-nucleation
+title: 'Early Detection of Nucleation Events from Solution in LC-TEM: annotated images (NaCl nucleation)'
+short_name: LC-TEM NaCl nucleation particle detection (TEM)
+description: Frames extracted from liquid-cell TEM videos of radiolysis-induced NaCl nucleation from an
+  acetone solution of NaClO3, with YOLO-format bounding boxes around nucleated particles. 356 images (322
+  training and 34 validation per the paper) with 1859 training and 188 validation labels, used to train
+  a YOLOv5 early-detection model.
+landing_url: https://zenodo.org/records/6948105
+doi: 10.5281/zenodo.6948105
+repository: Zenodo
+accession: '6948105'
+authors:
+- Hiroyasu Katsuno
+- Yuki Kimura
+- Tomoya Yamazaki
+- Ichigaku Takigawa
+publications:
+- title: Early Detection of Nucleation Events From Solution in LC-TEM by Machine Learning
+  doi: 10.3389/fchem.2022.818230
+  url: https://doi.org/10.3389/fchem.2022.818230
+date_published: '2022-08-01'
+imaging:
+  modality:
+  - TEM
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: null
+  organism: []
+  sample: Sodium chloride particles nucleating in a saturated acetone solution of sodium chlorate (liquid-cell
+    TEM, JEOL JEM-2100F, 200 kV)
+  labels_stains: []
+data:
+  formats:
+  - other
+  size_bytes: 360366869
+  n_items: 356
+  access: open
+  download_url: https://zenodo.org/records/6948105/files/images.zip
+  download_method: http
+annotations:
+  present: true
+  types:
+  - bounding-box
+  coverage: dense
+  format: YOLO txt (class x_center y_center width height, normalised to image size), one file per image
+    in labels.zip (labels/train, labels/val), same stem as the BMP in images.zip; images are BMP
+  source: manual
+ml:
+  tasks:
+  - detection
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+provenance:
+  discovered_by: harvest-repositories
+  discovered_at: '2026-12-12T06:13:07Z'
+  evidence_urls:
+  - https://zenodo.org/api/records/6948105
+  - https://zenodo.org/records/6948105/files/images.zip
+  - https://zenodo.org/records/6948105/files/labels.zip
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8819544/fullTextXML
+  - https://raw.githubusercontent.com/hiroyasukatsuno/Early-Detection-of-Nucleation-Events-LC-TEM/main/README.md
+  confidence: 0.8
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-12T07:20:00Z'
+notes: 'Images are BMP (32-bit, not in the schema format list), hence formats: other. images.zip: images/train
+  (322) and images/val (34) BMP frames; labels.zip: matching YOLO txt files in labels/train and labels/val,
+  as the paper states (322/34 images, 1859/188 labels). Pixel size is not stated (paper: 2000x or 3000x
+  magnification, Figure 1 field of view 12 um x 12 um), so voxel_size_nm is null. Particles near edges
+  were deliberately not annotated. Paper data availability says raw data are available on request; the
+  Zenodo record is the open release. enricher: splits_provided true (train/val folders in both archives,
+  was false); annotation format from labels/train/0000.txt.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "images.zip (360.3 MB)\n  images/train/  322 files  1.2 GB  .bmp (0000.bmp ...)\n  images/val/\
+      \     34 files  122.6 MB  .bmp\nlabels.zip (77 KB)\n  labels/train/  322 files  70.6 KB  .txt (0000.txt\
+      \ ...)\n  labels/val/     34 files  7.1 KB  .txt"
+    n_files: 712
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/6948105/files/images.zip::images/train/0000.bmp
+    - https://zenodo.org/records/6948105/files/labels.zip::labels/train/0000.txt
+    size_bytes: 3579010
+    description: one LC-TEM frame (BMP, 960x932) and its YOLO box file (2 boxes)
+  arrays:
+  - role: raw
+    path_pattern: images.zip/images/*/*.bmp
+    format: other
+    axes: yxs
+    shape:
+    - 932
+    - 960
+    - 4
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Windows BMP, 32 bpp BI_RGB (BGRA, alpha 255), rows stored bottom-up (positive height).
+      Greyscale TEM frames stored as colour: B, G and R are not identical (about 1.5% of pixels differ,
+      max difference 158), likely an overlay; check before converting to one channel.'
+  - role: label
+    path_pattern: labels.zip/labels/*/*.txt
+    format: other
+    axes: null
+    shape:
+    - 2
+    - 5
+    shape_varies: true
+    dtype: float32
+    compression: none
+    encoding: boxes-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'pairing: labels/<split>/NNNN.txt belongs to images/<split>/NNNN.bmp. Each row: class
+      x_center y_center width height, normalised to the image width/height (YOLO convention, origin top-left
+      of the displayed image). Only class 0 observed in the sample; one row per box, rows vary per image.'
+  notes: 'Listing (tools/listing.py, both zips expanded): 712 members, 360366869 bytes of zips, complete.
+    BMP and YOLO txt are not readable by probe.py/sample.py; two frames (images/train/0000.bmp, images/val/0000.bmp,
+    3578934 bytes each) were read with a small header/pixel script: 960x932, 32 bpp, uncompressed, no
+    stored resolution (pixels per metre 0). value_range is from one sample frame. Label shape [2, 5] is
+    labels/train/0000.txt (2 boxes); dtype float32 stands for the text values. voxel size not found; checked:
+    BMP header (no resolution), Zenodo API record and description, GitHub README, paper full text (Methods:
+    JEM-2100F, CMOS camera, 2000x/3000x; only a 12 um field of view for Figure 1, no pixel size). Direct
+    links: images.zip and labels.zip on Zenodo, both usable with range requests; data.download_url is
+    images.zip, labels are the separate labels.zip.'
