@@ -1,0 +1,151 @@
+schema_version: '1.2'
+id: github-funalab-fl2net-mouse-embryo-bf-nuclei
+title: FL2-Net dataset - 3D bright-field time-lapse of mouse embryos with nuclear instance segmentation
+short_name: Mouse embryo nuclei 3D+t (bright-field)
+description: Time-series 3D bright-field microscopy volumes of 84 preimplantation mouse embryos (pronuclear to blastocyst,
+  one volume every 10 min, ~506 timepoints per embryo, 51 z-slices per volume) paired with nuclear instance-segmentation ground
+  truth derived from fluorescence images of the same embryos (H2B-mCherry). Released with FL2-Net for label-free nuclear segmentation.
+  Train/validation/test split by embryo (4:1:1) is listed in the repository.
+landing_url: https://github.com/funalab/FL2-Net
+doi: null
+repository: GitHub
+accession: null
+authors:
+- Kanazawa T
+- Yao T
+- Takeshita S
+- Hirai T
+- Suenaga R
+- Yamada TG
+- Tokuoka Y
+- Yamagata K
+- Funahashi A
+publications:
+- title: Nuclear segmentation in four-dimensional label-free microscopy images for predicting live birth potential of mouse
+    embryos
+  doi: 10.1016/j.compbiomed.2025.111179
+  url: https://doi.org/10.1016/j.compbiomed.2025.111179
+- title: Four-dimensional label-free live cell image segmentation for predicting live birth potential of mouse embryos (preprint)
+  doi: 10.1101/2024.09.25.614861
+  url: https://doi.org/10.1101/2024.09.25.614861
+date_published: null
+imaging:
+  modality:
+  - brightfield
+  dimensionality: 3D+t
+  voxel_size_nm: null
+  channels: 1
+  organism:
+  - Mus musculus
+  sample: Preimplantation mouse embryos (pronuclear stage to blastocyst), imaged live; ground truth from H2B-mCherry fluorescence
+    of the same embryos
+  labels_stains: []
+data:
+  formats:
+  - tiff
+  size_bytes: 69489160705
+  n_items: 42504
+  access: open
+  download_url: null
+  download_method: other
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  coverage: dense
+  format: 3D label TIFF volumes (gt.tar.gz), one per embryo/timepoint, same names as images
+  source: mixed
+ml:
+  tasks:
+  - segmentation
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: https://github.com/funalab/FL2-Net
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-20T13:14:10Z'
+  evidence_urls:
+  - https://github.com/funalab/FL2-Net
+  - https://www.biorxiv.org/content/biorxiv/early/2024/09/26/2024.09.25.614861.source.xml
+  - https://raw.githubusercontent.com/constantinpape/torch-em/main/torch_em/data/datasets/light_microscopy/fl2net.py
+  - https://raw.githubusercontent.com/funalab/FL2-Net/master/README.md
+  confidence: 0.55
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: false
+  last_checked: '2026-12-20T14:20:00Z'
+notes: 'Data: two Google Drive assets linked from the README (raw.tar.gz, gt.tar.gz), not listed; TIFF format and names (embryo/NNN.tif)
+  come from the torch-em loader docstring. Repo is MIT, no data licence stated. Voxel size not found in README, preprint text
+  or loader (Supplementary Table 3 not read). Preprint says only some data are on GitHub, the rest on request; it reports
+  43,504 images but 84 embryos x 506 timepoints = 42,504 (used). Ground truth: QCANet on fluorescence, manually corrected,
+  then centroid annotation and watershed. enricher: size 69,489,160,705 B = raw.tar.gz + gt.tar.gz (torch-em loader, confirmed
+  by Google Drive Content-Range) (was null).'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "raw.tar.gz (69,032,222,254 B, Google Drive)\n  raw/F001..F007/Embryo01..Embryo12/001.tif..506.tif   3D bright-field\
+      \ volume per timepoint\ngt.tar.gz (456,938,451 B, Google Drive)\n  qcanet/F001..F007/Embryo01..Embryo12/001.tif..506.tif\
+      \   nuclear instance labels, same names\nGitHub repo funalab/FL2-Net (code, MIT):\n  datasets/examples/raw/318.tif..322.tif\
+      \   5 example raw volumes (2,241,380 B each)\n  datasets/split_list_411/{train,validation,test}/dataset.txt   embryo\
+      \ split\n  datasets/meta_dataset_bf/mouse_F00N_meta.csv   per-embryo crop boxes"
+    n_files: null
+    listing_complete: false
+  sample:
+    urls:
+    - https://raw.githubusercontent.com/funalab/FL2-Net/master/datasets/examples/raw/318.tif
+    size_bytes: 2241380
+    description: One example raw volume (timepoint 318) from the GitHub repo; raw only. Its ground truth lives only inside
+      gt.tar.gz (a gzip tarball on Google Drive, no member access by range); images/example_output/ holds model predictions,
+      not ground truth.
+  arrays:
+  - role: raw
+    path_pattern: raw/F00[1-7]/Embryo[0-9][0-9]/[0-9][0-9][0-9].tif
+    format: tiff
+    axes: zyx
+    shape:
+    - 51
+    - 148
+    - 148
+    shape_varies: true
+    dtype: uint16
+    compression: none
+    value_range:
+    - 6055
+    - 44707
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'One 3D volume per embryo and timepoint (506 per embryo, 10 min apart); 51 pages = z-slices (torch-em
+      loader: every volume holds 51 z-slices). xy differs per embryo (92x102 to 158x158, cropped to each embryo; crop boxes
+      in meta_dataset_bf/*.csv).'
+  - role: label
+    path_pattern: qcanet/F00[1-7]/Embryo[0-9][0-9]/[0-9][0-9][0-9].tif
+    format: tiff
+    axes: zyx
+    shape: null
+    shape_varies: true
+    dtype: uint16
+    compression: unknown
+    normalization: unknown
+    encoding: instance-ids
+    classes:
+    - id: 0
+      name: background
+    - id: null
+      name: nucleus (one id per nucleus)
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: same relative path F00N/EmbryoNN/NNN.tif under raw/ and qcanet/ (torch-em loader). Same
+      grid assumed from the shared names and the loader docs (uint16 TIFF volumes); not sampled, so shape not measured.'
+  notes: 'Listing: no file listing possible (two gzip tarballs on Google Drive, ranges work but tar.gz has no central directory).
+    Sizes from Content-Range of both archives (match torch-em ARCHIVE_SIZES). Member layout and dtype from the torch-em loader
+    docstring (uncompressed uint16 TIFFs ~1.8 MB, 42,504 volumes per archive). Sample: GitHub example raw 318.tif, tifffile
+    shaped TIFF [51,148,148] uint16 uncompressed, range 6055-44707 (one sample). Label array not sampled (only inside the
+    457 MB gt.tar.gz). Voxel size not found; checked: TIFF header (no calibration), README, confs/runtime/base.yaml (RESOLUTION
+    1.0:1.0:2.5, unitless ratio), README default 1.0:1.0:2.18 (unitless), torch-em loader, Europe PMC (journal paper not OA,
+    abstract only); bioRxiv full text returned HTTP 429 this run. Download: Google Drive direct links work with ranges (raw
+    69.0 GB, gt 457 MB) but drive.usercontent.google.com is not on the TensorSwitch allowlist; no single archive holds the
+    whole dataset, so download_url stays null.'
