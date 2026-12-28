@@ -1,0 +1,133 @@
+schema_version: '1.2'
+id: janowczyk-he-tubule-segmentation
+title: Tubule segmentation in H&E histology (Janowczyk use case 3)
+short_name: H&E tubule segmentation masks (histology)
+description: 85 H&E-stained histology images (775x522 px, scanned at 40x) with 795 expert-annotated tubules as binary mask
+  images, released with a deep learning tutorial for digital pathology (tubule segmentation use case). Images come from about
+  10 patients, with benign and malignant cases.
+landing_url: https://andrewjanowczyk.com/use-case-3-tubule-segmentation/
+doi: null
+repository: LabWebsite
+accession: null
+authors:
+- Andrew Janowczyk
+- Anant Madabhushi
+publications:
+- title: 'Deep learning for digital pathology image analysis: A comprehensive tutorial with selected use cases'
+  doi: 10.4103/2153-3539.186902
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4977982/
+date_published: null
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: H&E-stained tissue sections with benign and malignant tubules (the page describes the images as colorectal), about
+    10 patients
+  labels_stains:
+  - H&E
+data:
+  formats:
+  - other
+  size_bytes: 93888009
+  n_items: 85
+  access: open
+  download_url: https://andrewjanowczyk.com/wp-static/tubule.tgz
+  download_method: http
+annotations:
+  present: true
+  types:
+  - semantic-segmentation
+  coverage: dense
+  format: 'One same-size 8-bit BMP mask per image (*_anno.bmp; page: non-zero pixels = tubule; sampled masks hold values 0-6);
+    images are RGB .bmp'
+  source: manual
+ml:
+  tasks:
+  - segmentation
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/choosehappy/public
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-27T06:25:18Z'
+  evidence_urls:
+  - https://andrewjanowczyk.com/use-case-3-tubule-segmentation/
+  - https://andrewjanowczyk.com/deep-learning/
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4977982/fullTextXML
+  confidence: 0.55
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: true
+  last_checked: '2026-12-27T07:49:26Z'
+notes: 'No license or terms on the page; the author says the data is open source and asks users to cite the JPI paper. The
+  page says BMP images, so formats is other (BMP is not a listed format). The page says the images are colorectal, while the
+  paper text describes tubule grading with breast (Nottingham) criteria; tissue origin is not resolved. Paper reports 5-fold
+  CV (about 21 train and 5 test images per fold) and 795 tubules. Pixel size not stated; the page gives 40x. Source whole
+  slide images are not released. enricher: size 93,888,009 B = the single .tgz (was ~90 MB); annotations verified in a streamed
+  sample.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: |-
+      tubule.tgz (93.9 MB, gzip tar, flat)
+        <case>-<n>.bmp        RGB H&E image, 775x522
+        <case>-<n>_anno.bmp   tubule mask, same size
+        (benign.txt / malignant.txt per the page; not reached in the streamed prefix)
+    n_files: 1
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: '*[0-9].bmp'
+    format: other
+    axes: yxs
+    shape:
+    - 522
+    - 775
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 17
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: '*_anno.bmp'
+    format: other
+    axes: yx
+    shape:
+    - 522
+    - 775
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 6
+    normalization: none
+    encoding: unknown
+    classes:
+    - id: 0
+      name: background
+    alignment: same-grid
+    alignment_notes: mask <stem>_anno.bmp pairs with image <stem>.bmp (same 775x522 grid). The page says non-zero = tubule;
+      sampled masks hold 0-1, 0-4 and 0-6, which may be per-tubule ids, but the page does not say so.
+  notes: 'Inspected by streaming the first 8.0 MB of the 93.9 MB tubule.tgz (gzip tar, no remote index): first 16 members
+    are image/mask BMP pairs (image 1,215,270 B, mask 406,150 B each); 3 pairs decoded. Value ranges are from those 3 images
+    only. BMP is not a listed format, so format: other (uncompressed BMP). Uncompressed size by the page''s 85 images x (1,215,270
+    + 406,150 B) is about 137.8 MB. No sample URLs: TensorSwitch cannot pull members out of a .tgz, and the host andrewjanowczyk.com
+    is not on its fetch allowlist. Voxel size not found; checked: BMP headers (none), landing page (40x only), JPI paper full
+    text (no pixel size). License not found; checked: landing page and comments (a reader asks for a license, none given),
+    paper.'
