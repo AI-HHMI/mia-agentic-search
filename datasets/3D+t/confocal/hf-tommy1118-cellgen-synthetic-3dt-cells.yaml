@@ -1,0 +1,186 @@
+schema_version: '1.2'
+id: hf-tommy1118-cellgen-synthetic-3dt-cells
+title: 'cellgen: simulated 3D+t fluorescence microscopy of cells with dense ground truth (cell death, EMT, fusion, virus CPE)'
+short_name: Simulated 3D+t cell tracking (fluorescence)
+description: 241 simulated 3D+t fluorescence microscopy sequences in 11 configurations (49,776 volumes, 64,702
+  nucleus tracks, 23,173 divisions) of cell lines and zebrafish PGCs. Each has noisy raw volumes, noise-free
+  volumes and Cell Tracking Challenge-format segmentation and tracking labels (nuclei, and whole cells).
+  Covers mitosis, filopodia, blebs, invasion, apoptosis, EMT, syncytia and virus-induced cytopathic effects.
+landing_url: https://huggingface.co/datasets/Tommy1118/cellgen
+doi: null
+repository: HuggingFace
+accession: null
+authors:
+- Tommy1118
+publications: []
+date_published: '2026-11-09'
+imaging:
+  modality:
+  - confocal
+  - widefield
+  dimensionality: 3D+t
+  voxel_size_nm: null
+  channels: null
+  organism:
+  - Homo sapiens
+  - Danio rerio
+  sample: synthetic images rendered by an agent-based simulator plus a PSF and noise imaging model (vectorial
+    confocal, widefield for HL-60); simulated HL-60, A549, MDA-MB-231, zebrafish PGC, Hep-2, hiPSC, U2OS-ACE2
+    and HeLa cells
+  labels_stains: []
+data:
+  formats:
+  - ome-zarr
+  - tiff
+  size_bytes: 904920481300
+  n_items: 241
+  access: open
+  download_url: https://huggingface.co/datasets/Tommy1118/cellgen
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  - tracking
+  coverage: dense
+  format: Cell Tracking Challenge layout per sequence (01_GT/SEG and 01_GT/TRA label TIFFs, man_track.txt),
+    OME-Zarr label arrays, and CSV tables of per-cell state and events
+  source: automatic
+ml:
+  tasks:
+  - segmentation
+  - tracking
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-18T02:39:33Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/Tommy1118/cellgen
+  - https://huggingface.co/datasets/Tommy1118/cellgen/raw/main/README.md
+  - https://huggingface.co/api/datasets/Tommy1118/cellgen
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: true
+  last_checked: '2026-12-18T04:05:00Z'
+notes: 'Synthetic data: ground truth comes from the simulator (source automatic). The Hugging Face card says "License to be decided" and the metadata field is "other", so license is unknown. No paper is linked; the author is only a Hugging Face handle. Voxel size varies per configuration (xy 0.125 to 1 um, z 0.2 to 2 um, medium tier, README table; hard tier doubles z, e.g. pgc_bleb_hard 0.5 x 0.5 x 4 um in meta.json), so voxel_size_nm is null. No train/test split. organisms: Danio rerio = pgc_bleb/, Homo sapiens = all other folders. enricher: size_bytes 904920481300 from the full HF file listing (246 files, compressed tar.zst; was null). enricher: channels left null (pgc_bleb sample has 2: cyto, nuc; hl60_mitosis has no cell series).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./  README.md, SHA256SUMS, manifest.tsv (241 sequences, archive sizes), .gitattributes\na549_filopodia/     36 x <sequence>.tar.zst   43.8 GB\n\
+      apoptosis_hep2/     12   38.2 GB\nemt_colony2d/       12    5.8 GB\nemt_lumenoid/       71  298.4 GB\nhl60_mitosis/       24  236.0 GB\n\
+      hsv1_cpe/            3   35.9 GB\nmda231_invasion/    21   23.5 GB\npgc_bleb/           24    6.8 GB\nrhinovirus_cpe/      5   64.7 GB\n\
+      sars2_syncytia/     30  115.4 GB\nvaccinia_cpe/        3   36.4 GB\ncode/cellgen_code.tar.zst  12 MB (simulator)\n\
+      each archive unpacks to <system>/<sequence>/:\n  raw.ome.zarr/   0,1,2 (2x xy pyramid), labels/nuclei, labels/cells\n\
+      \  clean.ome.zarr/  phantom.ome.zarr/\n  nuc/01/tNNN.tif, nuc/01_GT/SEG/man_segNNN.tif, nuc/01_GT/TRA/man_trackNNN.tif + man_track.txt\n\
+      \  cell/ (same CTC layout; absent for hl60_mitosis)\n  STATE/cells.csv, nuclei.csv, events.csv\n  meta.json, difficulty.json, config.yaml\n"
+    n_files: 246
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/Tommy1118/cellgen/resolve/main/pgc_bleb/pgc_bleb_hard_s5.tar.zst
+    size_bytes: 161480735
+    description: 'Smallest sequence archive (pgc_bleb hard tier, seed 5): 180 frames, 4 cells; unpacks to 190.7 MB, 5450 files
+      with raw/clean/phantom OME-Zarr, nuclei and cell labels and CTC TIFFs'
+  arrays:
+  - role: raw
+    path_pattern: '*/*/raw.ome.zarr'
+    format: ome-zarr
+    axes: tczyx
+    shape:
+    - 180
+    - 2
+    - 6
+    - 120
+    - 120
+    shape_varies: true
+    dtype: uint16
+    compression: blosc
+    value_range:
+    - 78
+    - 172
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Noisy simulated detector signal (README: Poisson + read noise, camera offset, 16-bit quantization). OME-Zarr
+      0.4 (zarr v2), 3 levels (2x xy), blosc-lz4, chunk one (z, y, x) volume per t and c. Channels (omero): 0 cyto, 1 nuc. Frames,
+      z, y, x and channel count vary by configuration.'
+  - role: target
+    path_pattern: '*/*/clean.ome.zarr'
+    format: ome-zarr
+    axes: tczyx
+    shape:
+    - 180
+    - 2
+    - 6
+    - 120
+    - 120
+    shape_varies: true
+    dtype: float32
+    compression: blosc
+    value_range:
+    - 98.65956
+    - 141.44893
+    normalization: none
+    alignment: same-grid
+    alignment_notes: Noise-free expected detector signal on the raw grid (README "same grid"; shapes and zarr scales match in the
+      sample). phantom.ome.zarr (pre-PSF density, float32, same shape) is a further target-like array.
+  - role: label
+    path_pattern: '*/*/raw.ome.zarr/labels/nuclei'
+    format: ome-zarr
+    axes: tzyx
+    shape:
+    - 180
+    - 6
+    - 120
+    - 120
+    shape_varies: true
+    dtype: uint32
+    compression: blosc
+    value_range:
+    - 0
+    - 4
+    normalization: none
+    encoding: instance-ids
+    classes:
+    - id: null
+      name: nucleus
+    alignment: same-grid
+    alignment_notes: 'Image-label of raw.ome.zarr, same t/z/y/x grid and scales. IDs are CTC track IDs (identical to nuc/01_GT/SEG/man_seg000.tif
+      at t=0 in the sample); lineage in nuc/01_GT/TRA/man_track.txt (id, start, end, parent).'
+  - role: label
+    path_pattern: '*/*/raw.ome.zarr/labels/cells'
+    format: ome-zarr
+    axes: tzyx
+    shape:
+    - 180
+    - 6
+    - 120
+    - 120
+    shape_varies: true
+    dtype: uint32
+    compression: blosc
+    value_range:
+    - 0
+    - 4
+    normalization: none
+    encoding: instance-ids
+    classes:
+    - id: null
+      name: cell
+    alignment: same-grid
+    alignment_notes: Whole-cell instance labels on the raw grid (CTC C-series, cell/01_GT); absent for hl60_mitosis per the README.
+  notes: 'Listing: HF API tree, 246 files, 904,920,481,300 bytes (exact, complete; sizes are of the compressed tar.zst archives).
+    Sampled the smallest archive pgc_bleb/pgc_bleb_hard_s5.tar.zst (161,480,735 bytes, unpacked 190.7 MB, 5450 files) and the 12
+    MB code archive (for a LICENSE: none). value_range from this one sample (hard tier, 10 photons/unit). The CTC TIFFs (nuc/01/tNNN.tif,
+    cell/01/tNNN.tif, man_seg/man_track) are plain deflate multi-page TIFFs, one (z, y, x) stack per frame, holding the same data
+    as the zarr arrays (cell/01/t000.tif == raw c0 t0; man_seg000 == labels/nuclei t0), so they are not listed as separate arrays.
+    path_pattern is relative to the extracted archive. Conversion caveat: every file is inside a per-sequence tar.zst; no direct
+    per-file or zip-member links exist, so TensorSwitch needs the archive extracted first. Voxel size varies per configuration and
+    tier (meta.json voxel_um_xyz, zarr scale): not set.'
