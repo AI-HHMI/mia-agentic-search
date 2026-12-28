@@ -25,14 +25,14 @@ imaging:
   organism:
   - Homo sapiens
   - Mus musculus
-  sample: Xenium in situ tissue sections (28 human, 14 mouse samples; lung, brain, colon, heart, kidney, liver, lymph
-    node, pancreas, skin, tonsil, ovary, mouse pup etc.), DAPI morphology image channel
+  sample: Xenium in situ tissue sections (28 human, 14 mouse samples; lung, brain, colon, heart, kidney, liver,
+    lymph node, pancreas, skin, tonsil, ovary, mouse pup etc.), DAPI morphology image channel
   labels_stains:
   - DAPI
 data:
   formats:
   - png
-  size_bytes: 605000000000
+  size_bytes: 605169429695
   n_items: 10000000
   access: open
   download_url: https://huggingface.co/datasets/jilab/CellImageNet
@@ -42,8 +42,8 @@ annotations:
   types:
   - classification
   coverage: dense
-  format: per-cell JSON member in WebDataset tar files (cell_type, one of 31 classes, plus centroid in microns); crops
-    are PNG
+  format: per-cell JSON member in WebDataset tar files (cell_type, one of 31 classes plus Unknown in some mouse
+    samples, centroid in microns); crops are PNG
   source: automatic
 ml:
   tasks:
@@ -63,18 +63,164 @@ provenance:
   - https://huggingface.co/datasets/jilab/CellImageNet/raw/main/README.md
   - https://huggingface.co/api/datasets/jilab/CellImageNet
   - https://huggingface.co/api/datasets/jilab/CellImageNet/tree/main/data/human
-  confidence: 0.6
+  - https://huggingface.co/api/datasets/jilab/CellImageNet/tree/main/data/mouse
+  confidence: 0.75
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-28T03:30:00Z'
-notes: 'Dataset card (README), HF API record and the data/human file listing read. Cell-type labels are harmonized
-  from the source Xenium datasets'' own annotations (so not hand-annotated by the authors; source recorded as
-  automatic). Card: ~10M cells, 42 samples, 31 classes plus an Unknown bucket in some mouse samples; no official
-  split (MorphPT subset in the jilab/MorphPT repo, splits/). Size 605 GB and counts are from the card, not
-  confirmed by a full listing. Pixel size: card says masks were converted at 0.2125 um/px but crops are stored at
-  native, per-sample varying resolution, so 212.5 nm is the source-image scale only. Associated paper (Cao et al.
-  2026, "A visual foundation model for cell classification") is cited by the card but was not found in Europe PMC
-  or Crossref, nor via web search, so publications is empty. Derivative work of 10x Genomics public data:
-  attribution required. Tar members not listed (WebDataset tars of ~1 GB); annotation JSON schema taken from the card.'
+  annotations_verified: true
+  last_checked: '2026-12-28T04:05:00Z'
+notes: 'Card, HF API record and listing read. Labels harmonized from the source Xenium datasets'' own annotations
+  (source: automatic). Card: ~10M cells, 42 samples, 31 classes plus Unknown in some mouse samples; no official
+  split (MorphPT subset in jilab/MorphPT splits/). Pixel size 0.2125 um/px per card (masks converted at that scale,
+  crops not resized). Paper (Cao et al. 2026) cited by the card but not found in Europe PMC/Crossref. Derivative
+  of 10x Genomics CC-BY-4.0 data: attribution required. enricher: size 605,169,429,695 B from full HF listing (was
+  card-stated 605 GB); annotations verified in sampled tar members. organisms: Homo sapiens = data/human/, Mus musculus
+  = data/mouse/.'
+technical:
+  method: sample
+  inspected_at: '2026-12-28T04:05:00Z'
+  inspected_urls:
+  - https://huggingface.co/datasets/jilab/CellImageNet
+  - https://huggingface.co/datasets/jilab/CellImageNet/resolve/main/data/mouse/cellimagenet-mouse-Xenium_V1_FFPE_TgCRND8_17_9_months-0003.tar
+  - https://huggingface.co/datasets/jilab/CellImageNet/resolve/main/data/human/cellimagenet-human-Xenium_Preview_Human_Lung_Cancer-0000.tar
+  bytes_downloaded: 12000000
+  size_source: file-listing
+  layout:
+    tree: './  .gitattributes, LICENSE, README.md, attribution_manifest.csv   4 files 21.7 KB
+
+      data/human/  cellimagenet-human-<Xenium sample>-NNNN.tar   411 files 412.9 GB
+
+      data/mouse/  cellimagenet-mouse-<Xenium sample>-NNNN.tar   192 files 192.2 GB
+
+      (each tar: WebDataset shards of ~1 GB; per cell <cell_id>.2p5x.png, <cell_id>.10x.png, <cell_id>.json)'
+    n_files: 607
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/jilab/CellImageNet/resolve/main/data/mouse/cellimagenet-mouse-Xenium_V1_FFPE_TgCRND8_17_9_months-0003.tar
+    size_bytes: 77803520
+    description: 'smallest shard (mouse TgCRND8 17.9 months, shard 0003): WebDataset tar holding per-cell 2.5x and
+      10x DAPI PNG crops and the JSON cell-type label'
+  arrays:
+  - role: raw
+    path_pattern: data/*/*.tar
+    format: png
+    axes: yx
+    shape:
+    - 82
+    - 82
+    shape_varies: true
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 2.5x nuclear crop, member <cell_id>.2p5x.png inside the tar shards; side = 2.5 x per-sample
+      mean nuclear bbox, so size varies by sample (82x82 mouse TgCRND8, 75x75 human lung cancer).
+  - role: raw
+    path_pattern: data/*/*.tar
+    format: png
+    axes: yx
+    shape:
+    - 328
+    - 328
+    shape_varies: true
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 10x tissue-context crop, member <cell_id>.10x.png, centred on the same nucleus as the 2.5x
+      crop (328x328 mouse, 303x303 human sample).
+  - role: label
+    path_pattern: data/*/*.tar
+    format: json
+    axes: null
+    shape: null
+    shape_varies: false
+    dtype: unknown
+    compression: none
+    encoding: other
+    classes:
+    - id: Astrocytes
+      name: Astrocytes
+    - id: B cells
+      name: B cells
+    - id: Brain cancer cells
+      name: Brain cancer cells
+    - id: Cardiac muscle cells
+      name: Cardiac muscle cells
+    - id: Chondrocytes
+      name: Chondrocytes
+    - id: Colon cancer cells
+      name: Colon cancer cells
+    - id: Endothelial cells
+      name: Endothelial cells
+    - id: Ependymal cells
+      name: Ependymal cells
+    - id: Epithelial cells
+      name: Epithelial cells
+    - id: Erythrocytes
+      name: Erythrocytes
+    - id: Fibroblasts
+      name: Fibroblasts
+    - id: Kidney cancer cells
+      name: Kidney cancer cells
+    - id: Liver cancer cells
+      name: Liver cancer cells
+    - id: Lung cancer cells
+      name: Lung cancer cells
+    - id: Mesangial cells
+      name: Mesangial cells
+    - id: Microglia
+      name: Microglia
+    - id: Myeloid cells
+      name: Myeloid cells
+    - id: NK cells
+      name: NK cells
+    - id: Neurons
+      name: Neurons
+    - id: OPCs
+      name: OPCs
+    - id: Oligodendrocytes
+      name: Oligodendrocytes
+    - id: Ovary cancer cells
+      name: Ovary cancer cells
+    - id: Pancreas cancer cells
+      name: Pancreas cancer cells
+    - id: Pericytes
+      name: Pericytes
+    - id: Schwann cells
+      name: Schwann cells
+    - id: Skeletal muscle cells
+      name: Skeletal muscle cells
+    - id: Skin cancer cells
+      name: Skin cancer cells
+    - id: Smooth muscle cells
+      name: Smooth muscle cells
+    - id: Stem and progenitor cells
+      name: Stem and progenitor cells
+    - id: Stromal cells
+      name: Stromal cells
+    - id: T cells
+      name: T cells
+    - id: Unknown
+      name: Unknown
+    alignment: not-applicable
+    alignment_notes: one JSON member <cell_id>.json per cell, paired with both crops by the shared cell_id key;
+      fields cell_id, dataset, species, tissue, condition, cell_type, x_centroid, y_centroid (microns). Image-level
+      class label, not a pixel map.
+  notes: 'Listing: full HF tree, 607 files, 605,169,429,695 B (file-listing). Sample: first 2 MB of two tar shards
+    read by range request (mouse TgCRND8 17.9 mo shard 0003, human Lung Cancer preview shard 0000) and parsed with
+    Python tarfile; ~100 members each. All crops are 8-bit greyscale PNG (mode L); value range [0,255] from these
+    samples only. Every crop has max 255 with ~1% of pixels at 255, which suggests per-crop intensity scaling, but
+    the card does not say, so normalization is unknown. Zero padding at image borders per the card. Pixel size:
+    the card states nuclear masks were converted at 0.2125 um/px and crops are not resized (native resolution),
+    so 212.5 nm is kept. Format caveat: images live as members of WebDataset .tar shards (not zip); converters that
+    only read zip members or loose files cannot address single crops. data.download_url stays the HF repo page because
+    the dataset is 607 shard files with no single archive; direct shard URLs are https://huggingface.co/datasets/jilab/CellImageNet/resolve/main/data/<species>/<file>.tar.'
