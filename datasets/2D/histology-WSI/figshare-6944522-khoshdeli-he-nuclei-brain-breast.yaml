@@ -1,0 +1,138 @@
+schema_version: '1.2'
+id: figshare-6944522-khoshdeli-he-nuclei-brain-breast
+title: Additional file 1 of Fusion of encoder-decoder deep networks improves delineation of multiple nuclear phenotypes
+short_name: H&E nuclei segmentation, brain tumor and breast
+description: Supplementary data of Khoshdeli et al. (BMC Bioinformatics 2018) with raw and manually annotated H&E histology
+  images from 32 patients (TCGA brain tumor and a Scandinavian breast cancer cohort, ~19,000 nuclei annotated, scanned at
+  0.5 um/pixel), 50/50 train/test partition, plus code and segmentation outputs.
+landing_url: https://doi.org/10.6084/m9.figshare.6944522
+doi: 10.6084/m9.figshare.6944522.v1
+repository: Figshare
+accession: null
+authors:
+- Mohammad Khoshdeli
+- Garth Winkelmaier
+- Bahram Parvin
+publications:
+- title: Fusion of encoder-decoder deep networks improves delineation of multiple nuclear phenotypes
+  doi: 10.1186/s12859-018-2285-0
+  url: https://doi.org/10.1186/s12859-018-2285-0
+date_published: '2018-08-07'
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 500
+    y: 500
+    z: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: H&E-stained human tissue, brain tumor (TCGA) and breast cancer; one cropped image per WSI from 32 WSIs
+  labels_stains:
+  - hematoxylin and eosin
+data:
+  formats:
+  - other
+  size_bytes: 123217681
+  n_items: 32
+  access: open
+  download_url: https://ndownloader.figshare.com/files/12737267
+  download_method: http
+annotations:
+  present: true
+  types:
+  - semantic-segmentation
+  coverage: dense
+  format: binary BMP masks (Nuclear-Segmentation-Data/Masks/imageN_MASK.bmp, 0/255, 8-bit or 1-bit) paired with Images/imageN.bmp
+  source: manual
+ml:
+  tasks:
+  - segmentation
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC0-1.0
+  url: https://creativecommons.org/publicdomain/zero/1.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-20T13:14:10Z'
+  evidence_urls:
+  - https://api.figshare.com/v2/articles/6944522
+  - https://ndownloader.figshare.com/files/12737267
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6081825/
+  - https://raw.githubusercontent.com/constantinpape/torch-em/main/torch_em/data/datasets/histopathology/khoshdeli.py
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2026-12-20T14:15:00Z'
+notes: 'Figshare API lists one 123 MB zip with three members (Nuclear-Segmentation-Data.tar 86 MB, Fusion-output.zip, Segmentation-master.zip);
+  BMP images/masks per the torch-em loader. Figshare labels the licence CC BY + CC0 (item licence id 47); the paper states
+  the CC0 waiver covers the data, so CC0-1.0 is used. Pixel size 0.5 um/pixel is the paper value. 32 WSIs, one crop each;
+  the per-tissue split is not reported; annotator identity and tool not stated in the paper. Image dimensions not stated for
+  training images. enricher: tar listed after downloading the 123 MB zip: 32 RGB BMP images + 32 binary BMP masks, annotations
+  verified.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "12859_2018_2285_MOESM1_ESM.zip (123,217,681 B)\n  12859_2018_2285_MOESM1_ESM/Nuclear-Segmentation-Data.tar (86,407,680\
+      \ B)\n    Nuclear-Segmentation-Data/Images/image1.bmp..image32.bmp       32 RGB BMP\n    Nuclear-Segmentation-Data/Masks/image1_MASK.bmp..image32_MASK.bmp\
+      \  32 binary BMP\n  12859_2018_2285_MOESM1_ESM/Fusion-output.zip (54.5 MB, segmentation outputs)\n  12859_2018_2285_MOESM1_ESM/Segmentation-master.zip\
+      \ (0.5 MB, code)"
+    n_files: 1
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: Nuclear-Segmentation-Data/Images/image*.bmp
+    format: other
+    axes: yxs
+    shape:
+    - 682
+    - 1072
+    - 3
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: '24-bit uncompressed BMP (RGB). Sizes vary: 21 of 32 are 1072x682 (w x h); others 401x521 to 1024x1588
+      h x w.'
+  - role: label
+    path_pattern: Nuclear-Segmentation-Data/Masks/image*_MASK.bmp
+    format: other
+    axes: yx
+    shape:
+    - 682
+    - 1072
+    shape_varies: true
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 255
+      name: nucleus
+    alignment: same-grid
+    alignment_notes: 'Pairing: Images/imageN.bmp <-> Masks/imageN_MASK.bmp; every image size occurs with the same count among
+      masks. Masks are 8-bit (15) or 1-bit (17) BMP; sampled 8-bit masks hold only 0 and 255. Touching nuclei share one foreground
+      region (torch-em derives instances by connected components).'
+  notes: 'Listing: Figshare API (one zip, 123,217,681 B) + zip central directory (3 members) + the inner tar, read after downloading
+    the zip once (123 MB, deleted): 64 files, 86,286,988 B. BMP headers read for all 64; pixels decoded for 2 images and 2
+    masks (one sample each): images uint8 RGB 0-255, masks {0,255}. BMP is not a schema format (format: other). No usable
+    sample spec: the files sit in a tar inside the zip, which neither zip::member nor TensorSwitch can address; download_url
+    is the direct zip (usable, ranges ok). Voxel size 500 nm from the paper (already in the record); BMP headers carry no
+    calibration used.'
