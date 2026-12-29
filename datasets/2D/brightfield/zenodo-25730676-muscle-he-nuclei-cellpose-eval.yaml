@@ -2,9 +2,9 @@ schema_version: '1.2'
 id: zenodo-25730676-muscle-he-nuclei-cellpose-eval
 title: Evaluation images and hand-corrected masks for 20X_HE_Muscle_Nuc_V27 Cellpose nuclei model
 short_name: Skeletal muscle nuclei segmentation (H&E)
-description: Twelve RGB brightfield images of skeletal muscle (5 canine 20X H&E, 7 mouse/human-xenograft
-  40X Gill's hematoxylin) with hand-corrected Cellpose nucleus masks (about 2,950 nuclei), released to
-  evaluate a custom Cellpose nuclei model.
+description: Twelve RGB brightfield images of skeletal muscle (5 canine 20X H&E, 7 mouse/human-xenograft 40X Gill's
+  hematoxylin) with hand-corrected Cellpose nucleus masks (about 2,950 nuclei), released to evaluate a custom Cellpose
+  nuclei model.
 landing_url: https://zenodo.org/records/25730676
 doi: 10.5281/zenodo.25730676
 repository: Zenodo
@@ -17,10 +17,7 @@ imaging:
   modality:
   - brightfield
   dimensionality: 2D
-  voxel_size_nm:
-    x: 351
-    y: 351
-    z: null
+  voxel_size_nm: null
   channels: 3
   organism:
   - Canis lupus familiaris
@@ -33,7 +30,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: 67713095
+  size_bytes: 67725243
   n_items: 12
   access: open
   download_url: https://zenodo.org/api/records/25730676/files/HE_model_evaluation_images_clean.zip/content
@@ -67,12 +64,71 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-29T21:08:59Z'
-notes: 'Two image sets in one zip, both 1920x1440 RGB TIFF (Nikon E800): 5 canine 20X H&E images at 0.351 um/px
-  (voxel_size_nm above) and 7 mouse/xenograft 40X hematoxylin images at 0.175 um/px (175 nm). Masks were
-  produced by the Cellpose model and then manually corrected in the Cellpose GUI (source: mixed); they are
-  stored as Cellpose _seg.npy files with flows removed. Intended as held-out evaluation data; no train/val
-  split is provided. The associated manuscript is under review (no paper to read); the README, CSV and
-  zip listing were checked. A separate training-data record (doi 10.5281/zenodo.25729543) is referenced by
-  the README and was not evaluated here. Organism for the 40X set is stated as mouse and human-xenograft
-  skeletal muscle.'
+  last_checked: '2026-12-29T22:05:00Z'
+notes: 'Two image sets in one zip, both 1920x1440 RGB TIFF (Nikon E800). Masks were produced by Cellpose and manually
+  corrected in the Cellpose GUI (source: mixed); stored as Cellpose _seg.npy files (flows removed). Held-out evaluation
+  data; no train/val split. Manuscript under review (no paper). Training data: doi 10.5281/zenodo.25729543 (not
+  evaluated here). organisms: Canis lupus familiaris = ''20X H&E Canine Muscle evaluation/''; Mus musculus + Homo
+  sapiens (xenograft) = ''40X Mouse & Xenograft evaluation/'' (README does not say which 40X image is which). enricher:
+  voxel size set to null (was 351 nm): subsets differ, README states 0.351 um/px for the 20X canine set and 0.175
+  um/px for the 40X set. enricher: size_bytes from Zenodo file listing (was zip only).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./  4 files  67.7 MB  (.zip 1, .md 1, .csv 1, .py 1)\nREADME.md, he_model_evaluation.csv, clean_seg_files\
+      \ (1).py\nHE_model_evaluation_images_clean.zip/HE_model_evaluation_images_clean/  (24 members, 233.4 MB uncompressed)\n\
+      \  20X H&E Canine Muscle evaluation/   10 files  .tif 5, _seg.npy 5  (20X_<muscle>.tif + 20X_<muscle>_seg.npy)\n\
+      \  40X Mouse & Xenograft evaluation/   14 files  .tif 7, _seg.npy 7  (40X_hematoxylin_NN[_probe].tif + _seg.npy)\n"
+    n_files: 4
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/api/records/25730676/files/HE_model_evaluation_images_clean.zip/content::HE_model_evaluation_images_clean/20X
+      H&E Canine Muscle evaluation/20X_gracilis.tif
+    - https://zenodo.org/api/records/25730676/files/HE_model_evaluation_images_clean.zip/content::HE_model_evaluation_images_clean/20X
+      H&E Canine Muscle evaluation/20X_gracilis_seg.npy
+    size_bytes: 19355896
+    description: One 20X canine H&E image and its Cellpose _seg.npy mask file
+  arrays:
+  - role: raw
+    path_pattern: HE_model_evaluation_images_clean.zip::HE_model_evaluation_images_clean/*/*.tif
+    format: tiff
+    axes: yxs
+    shape:
+    - 1440
+    - 1920
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 0
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: RGB (photometric 2), samples differ (true colour, not grey stored as RGB).
+  - role: label
+    path_pattern: HE_model_evaluation_images_clean.zip::HE_model_evaluation_images_clean/*/*_seg.npy
+    format: other
+    axes: null
+    shape: null
+    shape_varies: null
+    dtype: unknown
+    compression: unknown
+    value_range: null
+    normalization: unknown
+    encoding: unknown
+    classes:
+    - id: null
+      name: nucleus
+    alignment: unknown
+    alignment_notes: 'Pairing: <stem>.tif <-> <stem>_seg.npy in the same folder. Each _seg.npy is a Cellpose GUI
+      file: NPY header says a 0-d object array (pickled dict with masks, outlines, manual_changes per README); not
+      unpickled (untrusted data), so mask shape/dtype/encoding are unverified.'
+  notes: 'Listing: Zenodo API (4 files, 67,725,243 B, complete) + zip central directory (24 members). Raw probed
+    (2 TIFFs, both 1440x1920x3 uint8 uncompressed) and sampled (2 TIFFs via range reads, 11.5 MB): value_range [0,255]
+    is the union of the two samples (canine 29-255, 40X 0-255). Labels are Cellpose _seg.npy (pickled object arrays):
+    they cannot be read without unpickling, which the enricher never does, and TensorSwitch has no reader for them;
+    converting the labels needs a trusted Cellpose loader or a mask export. Voxel size differs per subset (20X 351
+    nm, 40X 175 nm, README), so imaging.voxel_size_nm is null. The included clean_seg_files (1).py was not run.'
