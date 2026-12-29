@@ -2,12 +2,11 @@ schema_version: '1.2'
 id: hf-cross-channel-nuclei-from-cellmask
 title: Cross-channel nuclei from cell-mask images (spaCR screen fields)
 short_name: Nuclei instance masks from cell-mask channel (HCS)
-description: '3,029 paired microscopy fields from high-content screens (file names
-  such as CSA_screen / MTOC_Screen plates and wells): an images/ folder holds the
-  cell-mask input channel as TIFF and a masks/ folder holds instance-labelled nuclei
-  ground truth with the same file stem. fields.csv lists n_objects per field; split_by_well.csv
-  gives a train/test split by well to avoid leakage. Prepared with spaCR and used
-  to train a Cellpose-based model.'
+description: '3,029 paired microscopy fields from high-content screens (file names such as CSA_screen
+  / MTOC_Screen plates and wells): an images/ folder holds the cell-mask input channel as TIFF and a masks/
+  folder holds instance-labelled nuclei ground truth with the same file stem. fields.csv lists n_objects
+  per field; split_by_well.csv gives a train/test split by well to avoid leakage. Prepared with spaCR
+  and used to train a Cellpose-based model.'
 landing_url: https://huggingface.co/datasets/einarolafsson/cross-channel-nuclei-from-cellmask
 doi: null
 repository: HuggingFace
@@ -22,14 +21,15 @@ imaging:
   dimensionality: 2D
   voxel_size_nm: null
   channels: 1
-  organism: []
-  sample: High-content screen plate fields (toxoplasma-related per dataset tags);
-    host cell type not stated
+  organism:
+  - Homo sapiens
+  sample: High-content screen fields of human host cell lines HFF, THP-1 and HeLa (split_by_well.csv host
+    column); Toxoplasma-related screens per dataset tags
   labels_stains: []
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 14432531907
   n_items: 3029
   access: open
   download_url: null
@@ -39,9 +39,9 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: instance-labelled mask images in masks/ with the same stem as images/; fields.csv
-    (name,split,n_objects)
-  source: unknown
+  format: uint16 instance-ID TIFF masks in masks/ with the same file name as images/; fields.csv (name,split,n_objects);
+    split_by_well.csv (well, screen, host, split)
+  source: automatic
 ml:
   tasks:
   - segmentation
@@ -60,17 +60,88 @@ provenance:
   - https://huggingface.co/api/datasets/einarolafsson/cross-channel-nuclei-from-cellmask/tree/main
   - https://huggingface.co/api/datasets/einarolafsson/cross-channel-nuclei-from-cellmask/tree/main/images
   - https://huggingface.co/datasets/einarolafsson/cross-channel-nuclei-from-cellmask/raw/main/fields.csv
-  confidence: 0.55
+  - https://huggingface.co/datasets/einarolafsson/cross-channel-nuclei-from-cellmask/resolve/main/README.md
+  - https://huggingface.co/datasets/einarolafsson/cross-channel-nuclei-from-cellmask/resolve/main/split_by_well.csv
+  - https://huggingface.co/einarolafsson/cross-channel-nuclei-from-cellmask-cpsam/resolve/main/README.md
+  confidence: 0.65
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-29T16:43:13Z'
-notes: 'Hugging Face card is short: no paper, organism/host cell type, microscope,
-  pixel size or annotation method stated on the card, file listing or fields.csv (checked
-  all three; no paper found linked). Dataset tags mention toxoplasma, so organism
-  is left empty rather than guessed. The masks/ folder contents were not listed (only
-  images/ TIFFs, ~3.7-5.7 MB each, were seen), so annotations_verified is false; mask
-  file format unknown. Page shows 14.4 GB size and 6,058 rows (likely images plus
-  masks). Modality is inferred as fluorescence from "cell-mask channel" and is a best
-  guess.'
+  annotations_verified: true
+  last_checked: '2026-12-29T17:00:00Z'
+notes: 'No paper; card gives no microscope, pixel size or annotation method. Modality inferred as fluorescence
+  from "cell-mask channel" (best guess). enricher: masks/ listed and sampled (3,029 instance-ID TIFFs),
+  annotations_verified true. enricher: organism Homo sapiens from split_by_well.csv host column (HFF =
+  CSA_screen*, THP1 = THP1_screen*, HeLa = MTOC_Screen*), was empty. enricher: annotations.source automatic:
+  model card says "Targets are automatic reference labels rather than hand-drawn ground truth." enricher:
+  size 14,432,531,907 B from the HF file listing (was null).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'README.md, fields.csv (3,029 rows: name,split,n_objects), split_by_well.csv (3,719 rows: name,well,screen,experiment,host,split,datasets),
+      .gitattributes
+
+      images/   3,029 .tif  14.3 GB  e.g. CSA_screen__screen_20250124_133156__plate1_A01_8_1.tif
+
+      masks/    3,029 .tif  100.7 MB same file names as images/
+
+      fields by screen: CSA_screen 1,000 (HFF), MTOC_Screen 1,015 (HeLa), THP1_screen 1,014 (THP1); split
+      2,576 train / 453 test'
+    n_files: 6062
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/einarolafsson/cross-channel-nuclei-from-cellmask/resolve/main/images/THP1_screen__THP1RNF213_20250227_133807__plate2_P24_24_1.tif
+    - https://huggingface.co/datasets/einarolafsson/cross-channel-nuclei-from-cellmask/resolve/main/masks/THP1_screen__THP1RNF213_20250227_133807__plate2_P24_24_1.tif
+    size_bytes: 4886280
+    description: 'One THP1 field: raw cell-mask image and its nuclei instance mask (same file name)'
+  arrays:
+  - role: raw
+    path_pattern: images/*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1998
+    - 1998
+    shape_varies: true
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 1828
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'Single-page 2D TIFF, one channel (cell-mask input). Shapes seen: 1998x1998 (CSA,
+      THP1), 2000x2000 (MTOC).'
+  - role: label
+    path_pattern: masks/*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 1998
+    - 1998
+    shape_varies: true
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 247
+    normalization: none
+    encoding: instance-ids
+    classes:
+    - id: 0
+      name: background
+    - id: null
+      name: nucleus (one instance ID per nucleus, 1..N)
+    alignment: same-grid
+    alignment_notes: 'Pairing rule: masks/<name>.tif labels images/<name>.tif (README: same stem = same
+      field). Shapes matched in all 3 probed pairs (CSA, MTOC, THP1). fields.csv n_objects gives the nucleus
+      count per field.'
+  notes: 'Listing: HF tree API, 6,062 files, 14,432,531,907 B exact. Probed raw+mask headers of 3 fields
+    (one per screen): uint16, deflate, single page, 1998x1998 or 2000x2000, no calibration. Sampled THP1
+    P24_24_1 pair (4.9 MB): raw 0-1828 (p99 1025, 12-bit range, normalization unknown); mask 248 distinct
+    values 0-247, instance IDs (README: instance-labelled). value_range from one sample. Voxel size not
+    found; checked: TIFF headers (no resolution), dataset card, split_by_well.csv/fields.csv, model card
+    of einarolafsson/cross-channel-nuclei-from-cellmask-cpsam, spaCR GitHub README; no paper. Files are
+    per-field direct HF links; no single archive, so download_url stays null (landing page).'
