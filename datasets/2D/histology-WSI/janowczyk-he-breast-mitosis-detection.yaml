@@ -1,0 +1,178 @@
+schema_version: '1.2'
+id: janowczyk-he-breast-mitosis-detection
+title: Breast cancer mitosis detection in H&E histology (Janowczyk use case 5)
+short_name: H&E breast mitosis center points (histology)
+description: 311 H&E-stained breast cancer images (2000x2000 px, scanned at 40x) from 12 patients with 550 expert-marked mitotic
+  centers as per-image x,y coordinate CSV files, released with a deep learning tutorial for digital pathology (mitosis detection
+  use case).
+landing_url: https://andrewjanowczyk.com/use-case-5-mitosis-detection/
+doi: null
+repository: LabWebsite
+accession: null
+authors:
+- Andrew Janowczyk
+- Anant Madabhushi
+publications:
+- title: 'Deep learning for digital pathology image analysis: A comprehensive tutorial with selected use cases'
+  doi: 10.4103/2153-3539.186902
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4977982/
+date_published: null
+imaging:
+  modality:
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm: null
+  channels: 3
+  organism:
+  - Homo sapiens
+  sample: H&E-stained breast cancer tissue from 12 patients
+  labels_stains:
+  - H&E
+data:
+  formats:
+  - tiff
+  - png
+  size_bytes: 3523657634
+  n_items: 311
+  access: open
+  download_url: https://andrewjanowczyk.com/wp-static/mitosis.tgz
+  download_method: http
+annotations:
+  present: true
+  types:
+  - points
+  coverage: dense
+  format: Per image a headerless CSV of x,y mitotic centers (e.g. 01_01.csv next to 01_01.tif); helper masks 01_01_pc.png
+    (centers), 01_01_cmask.png and 01_01_brmask.png are also in the archive
+  source: manual
+ml:
+  tasks:
+  - detection
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/choosehappy/public
+license:
+  spdx: unknown
+  url: null
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-27T06:25:18Z'
+  evidence_urls:
+  - https://andrewjanowczyk.com/use-case-5-mitosis-detection/
+  - https://andrewjanowczyk.com/deep-learning/
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4977982/fullTextXML
+  confidence: 0.55
+verification:
+  url_ok: true
+  license_found: false
+  annotations_verified: true
+  last_checked: '2026-12-27T07:51:50Z'
+notes: 'No license or terms on the page; the author asks to cite the JPI tutorial paper. Image count (311), patients (12)
+  and 550 centers come from the page; the page does not name the scanner or the origin of the slides, and the paper reports
+  5-fold CV with 550 mitotic events. Pixel size not stated (page says 40x). The page says the centers were marked on a "focal
+  microscope". enricher: size 3,523,657,634 B = the single .tgz (was 3.3e9 stated); file layout and CSVs verified in a streamed
+  sample.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: |-
+      mitosis.tgz (3.52 GB, gzip tar, flat)
+        <pp>_<nn>.tif          RGB H&E image, 2000x2000
+        <pp>_<nn>.csv          mitosis centers, x,y per line, no header
+        <pp>_<nn>_pc.png       1-bit center mask
+        <pp>_<nn>_cmask.png    8-bit mask {0,255}
+        <pp>_<nn>_brmask.png   1-bit mask
+    n_files: 1
+    listing_complete: true
+  sample: null
+  arrays:
+  - role: raw
+    path_pattern: '*_[0-9][0-9].tif'
+    format: tiff
+    axes: yxs
+    shape:
+    - 2000
+    - 2000
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    value_range:
+    - 5
+    - 255
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: '*_[0-9][0-9].csv'
+    format: csv
+    axes: null
+    shape:
+    - 3
+    - 2
+    shape_varies: true
+    dtype: int64
+    compression: none
+    encoding: points-table
+    classes:
+    - id: null
+      name: mitotic figure center
+    alignment: same-grid
+    alignment_notes: <stem>.csv pairs with <stem>.tif; columns are pixel coordinates in the image (order x,y per the page);
+      one row per mitosis, files with no mitosis may be empty.
+  - role: other
+    path_pattern: '*_pc.png'
+    format: png
+    axes: yx
+    shape:
+    - 2000
+    - 2000
+    shape_varies: false
+    dtype: bool
+    compression: png
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    alignment: same-grid
+    alignment_notes: 'helper mask of the CSV centers (page: circles at the centers), same grid as <stem>.tif'
+  - role: other
+    path_pattern: '*_cmask.png'
+    format: png
+    axes: yx
+    shape:
+    - 2000
+    - 2000
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 255
+    encoding: binary
+    alignment: same-grid
+    alignment_notes: helper mask described on the page as a blue-ratio mask; same grid as <stem>.tif
+  - role: other
+    path_pattern: '*_brmask.png'
+    format: png
+    axes: yx
+    shape:
+    - 2000
+    - 2000
+    shape_varies: false
+    dtype: bool
+    compression: png
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    alignment: same-grid
+    alignment_notes: helper mask not described on the page; same grid as <stem>.tif
+  notes: 'Inspected by streaming the first 40.0 MB of the 3.52 GB mitosis.tgz (gzip tar, no remote index): 20 members, files
+    of images 01_01 to 01_04. Decoded 01_01.tif (RGB 2000x2000 uint8, 12,094,384 B, so stored uncompressed, inferred from
+    size), its 3 PNG masks and the first 4 CSVs (3, 3, 3 and 1 rows). Value ranges are from image 01_01 only. Uncompressed
+    raw size by the page''s 311 images x about 12.09 MB is about 3.76 GB. No sample URLs: TensorSwitch cannot pull members
+    out of a .tgz, and the host andrewjanowczyk.com is not on its fetch allowlist. Voxel size not found; checked: TIFF resolution
+    tags not read (member of a .tgz), landing page (40x only), JPI paper full text. License not found; checked: landing page,
+    paper.'
