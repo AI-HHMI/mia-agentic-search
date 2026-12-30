@@ -3,8 +3,8 @@ id: zenodo-22751124-etict-porous-nano-ct-sr
 title: Electron-tomography-informed super-resolved X-ray nanotomography of hierarchical porous materials
 short_name: Porous material nano-CT/ET super-resolution pairs
 description: Raw data of a hierarchical porous material imaged by electron tomography (ET) and X-ray nano-CT (tilt series
-  and reconstructions), plus a 2D super-resolution training/validation/test set pairing low-resolution nano-CT slices
-  (64x64 px) with high-resolution ET slices (128x128 px) and binarized (segmented) versions of both, and EDXS data.
+  and reconstructions), plus a 2D super-resolution training/validation/test set pairing low-resolution nano-CT slices (64x64
+  px) with high-resolution ET slices (128x128 px) and binarized (segmented) versions of both, and EDXS data.
 landing_url: https://zenodo.org/records/22751124
 doi: 10.5281/zenodo.22751124
 repository: Zenodo
@@ -39,7 +39,7 @@ data:
   - tiff
   - mrc
   size_bytes: 14202948021
-  n_items: null
+  n_items: 17074
   access: open
   download_url: https://zenodo.org/records/22751124/files/03_Super-Resolution.zip
   download_method: http
@@ -49,8 +49,9 @@ annotations:
   - semantic-segmentation
   - restoration-pairs
   coverage: dense
-  format: binarized 8-bit TIFF slices (pore/material) for each LR nano-CT and HR ET slice, in training/validation/test splits
-  source: unknown
+  format: binarized 8-bit TIFF slices (0 = pore/background, 255 = material) for each LR nano-CT and HR ET patch, in nested
+    zips per training/validation/test split
+  source: automatic
 ml:
   tasks:
   - super-resolution
@@ -69,15 +70,170 @@ provenance:
   - https://zenodo.org/records/22751124/files/Zenodo_README_ETiCT.txt
   - https://zenodo.org/records/22751124/files/03_Super-Resolution.zip
   - https://arxiv.org/abs/2612.35677
-  confidence: 0.7
+  - https://arxiv.org/pdf/2612.35677
+  confidence: 0.8
 verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-30T19:42:00Z'
-notes: 'size_bytes is the sum of the four archives and README from the Zenodo record. The super-resolution set is the
-  download_url (1.19 GB); its nested zips (lr_2d_slices, hr_2d_slices and *_bin) were listed but their image counts could
-  not be read without downloading, so n_items is null. Voxel/pixel size, instrument and exact sample material are not
-  stated on the Zenodo record, README or arXiv abstract page; the paper full text was not retrievable via Europe PMC/Crossref
-  (arXiv abstract only), so these remain null. Binarization method is described in manuscript section 4.6.2, which was not
-  read, so annotations.source is unknown. Raw tilt series and reconstructions (.mrc ~11 GB ET volume, nano-CT TIFF stacks) are in 01/02 archives.'
+  last_checked: '2026-12-30T20:15:00Z'
+notes: 'Material science sample: phase-separated porous silica monolith, no organism. Modality: X-ray = Zernike phase-contrast
+  nano-CT (Xradia Ultra 810); TEM = 360-degree HAADF-STEM tomography (Titan Themis). enricher: voxel size left null because
+  subsets differ (paper Table 2 / Sec. 4.6.5): ET 2.40 nm, HR nano-CT 16.09 nm, LFOV nano-CT 63.89 nm; SR pairs LR 16.09 nm
+  px, HR 8.045 nm px (ET downsampled to half the nano-CT voxel size). enricher: n_items 17074 SR pairs (15476 train, 799 val,
+  799 test; paper Sec. 4.6.5, counted in zips). enricher: annotations.source automatic (paper Sec. 4.6.2: arivis random-forest
+  pixel classifier trained on a few manually labelled slices, then thresholded). size_bytes is the exact sum of the 5 Zenodo
+  files.'
+technical:
+  method: sample
+  inspected_at: '2026-12-30T20:15:00Z'
+  inspected_urls:
+  - https://zenodo.org/records/22751124/files/Zenodo_README_ETiCT.txt
+  - https://zenodo.org/records/22751124/files/01_Tilt_series.zip
+  - https://zenodo.org/records/22751124/files/02_3D_Reconstructions.zip
+  - https://zenodo.org/records/22751124/files/03_Super-Resolution.zip
+  - https://zenodo.org/records/22751124/files/04_EDXS.zip
+  bytes_downloaded: 70584558
+  size_source: file-listing
+  layout:
+    tree: "Zenodo_README_ETiCT.txt (9 KB)\n01_Tilt_series.zip (7.9 GB)\n  01_Tilt_series/ET/Mono_0.6_18k_6s_pos1/   .mrc (1.7\
+      \ GB, 201x2048x2048 uint16) + .rawtlt .txt .xml\n  01_Tilt_series/ET/Mono_0.6_18k_6s_posIV/  same\n  01_Tilt_series/HR_nano-CT/MonoFinalFinally_MonoFinalHResOverlap225s801.zip\
+      \   (2.7 GB, 801 TIFF projections)\n  01_Tilt_series/LFOV_nano-CT/MonoFinalFinally_MonoFinalLFOV60s801.zip        (2.8\
+      \ GB, 801 TIFF projections)\n02_3D_Reconstructions.zip (4.6 GB)\n  02_3D_Reconstructions/ET/ET_Recon.mrc   (11.3 GB;\
+      \ actually an ImageJ TIFF, 1936x1708x1708 uint16)\n  02_3D_Reconstructions/HR_nano-CT/...Reconstruction.zip    (1.4\
+      \ GB, 1013 TIFF slices)\n  02_3D_Reconstructions/LFOV_nano-CT/...Reconstruction.zip  (1.5 GB, 1018 TIFF slices)\n03_Super-Resolution.zip\
+      \ (1.19 GB)\n  03_Super-Resolution/{training,validation,test}/\n    lr_2d_slices.zip      (64x64 uint8 TIFF: 15476 /\
+      \ 799 / 799)\n    lr_2d_slices_bin.zip  (64x64 binary masks, same names)\n    hr_2d_slices.zip      (128x128 uint8 TIFF)\n\
+      \    hr_2d_slices_bin.zip  (128x128 binary masks)\n  03_Super-Resolution/super-resolution/SuperRes_Visualization.zip\
+      \ (910 MB, PNG outputs)\n  03_Super-Resolution/super-resolution/SuperRes_Metrics.zip (157 MB, PDF/PNG/CSV/JSON)\n04_EDXS.zip\
+      \ (550 MB)  04_EDXS/0955 SI 8.86 um.emd + integrated spectrum .txt\n"
+    n_files: 5
+    listing_complete: true
+  sample:
+    urls:
+    - https://zenodo.org/records/22751124/files/03_Super-Resolution.zip::03_Super-Resolution/test/lr_2d_slices.zip
+    - https://zenodo.org/records/22751124/files/03_Super-Resolution.zip::03_Super-Resolution/test/hr_2d_slices.zip
+    - https://zenodo.org/records/22751124/files/03_Super-Resolution.zip::03_Super-Resolution/test/lr_2d_slices_bin.zip
+    - https://zenodo.org/records/22751124/files/03_Super-Resolution.zip::03_Super-Resolution/test/hr_2d_slices_bin.zip
+    size_bytes: 8599406
+    description: 'The test split of the super-resolution set: 799 LR nano-CT patches, their HR ET targets and both binary
+      masks, as four nested zips (members of 03_Super-Resolution.zip).'
+  arrays:
+  - role: raw
+    path_pattern: 03_Super-Resolution/*/lr_2d_slices/*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 64
+    - 64
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    lossy: false
+    chunks: null
+    value_range:
+    - 23
+    - 137
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'LR input: HR nano-CT planar patch at 16.09 nm/px (paper Sec. 4.6.5). Pairs share the file name (<index>_score<registration
+      score>.tiff) across lr_2d_slices, lr_2d_slices_bin, hr_2d_slices and hr_2d_slices_bin of the same split; each nested
+      zip unpacks to a folder of that name.'
+  - role: target
+    path_pattern: 03_Super-Resolution/*/hr_2d_slices/*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 128
+    - 128
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 91
+    normalization: unknown
+    alignment: scaled
+    alignment_notes: 'HR target: co-registered ET patch, cubic-spline downsampled to 8.045 nm/px (2x the LR grid, same field
+      of view). Pairs share the file name (<index>_score<registration score>.tiff) across lr_2d_slices, lr_2d_slices_bin,
+      hr_2d_slices and hr_2d_slices_bin of the same split; each nested zip unpacks to a folder of that name.'
+  - role: label
+    path_pattern: 03_Super-Resolution/*/lr_2d_slices_bin/*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 64
+    - 64
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: pore / background
+    - id: 255
+      name: material (silica)
+    alignment: same-grid
+    alignment_notes: Binarized LR patch, same grid as lr_2d_slices. Pairs share the file name (<index>_score<registration
+      score>.tiff) across lr_2d_slices, lr_2d_slices_bin, hr_2d_slices and hr_2d_slices_bin of the same split; each nested
+      zip unpacks to a folder of that name.
+  - role: label
+    path_pattern: 03_Super-Resolution/*/hr_2d_slices_bin/*.tiff
+    format: tiff
+    axes: yx
+    shape:
+    - 128
+    - 128
+    shape_varies: false
+    dtype: uint8
+    compression: none
+    lossy: false
+    chunks: null
+    value_range:
+    - 0
+    - 255
+    normalization: none
+    encoding: binary
+    classes:
+    - id: 0
+      name: pore / background
+    - id: 255
+      name: material (silica)
+    alignment: scaled
+    alignment_notes: Binarized ET patch on the HR grid (2x the LR raw). Pairs share the file name (<index>_score<registration
+      score>.tiff) across lr_2d_slices, lr_2d_slices_bin, hr_2d_slices and hr_2d_slices_bin of the same split; each nested
+      zip unpacks to a folder of that name.
+  - role: raw
+    path_pattern: 02_3D_Reconstructions/ET/ET_Recon.mrc
+    format: tiff
+    axes: zyx
+    shape:
+    - 1936
+    - 1708
+    - 1708
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    lossy: false
+    chunks: null
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'ET SIRT reconstruction, 2.40 nm voxels (paper Table 2). Despite the .mrc name the file is an ImageJ
+      hyperstack TIFF (probe: tiff_layout imagej, 1936 slices); the README calls it MRC.'
+  notes: 'value_range of the SR arrays is from 20 files of the test split (and all val/test masks were binary {0,255}); the
+    raw 3D volumes were only probed. Counted files: training lr_2d_slices / lr_2d_slices_bin 15476 each, validation and test
+    799 each for all four kinds (hr training count not opened; the paper gives 15476). The SR images and masks are inside
+    nested zips (zip in 03_Super-Resolution.zip), so no single TIFF is addressable as <zip>::<member>; sample.urls point at
+    the inner zips. Nano-CT reconstructions (1013 / 1018 TIFF slices) and tilt series projections are also nested zips and
+    were not opened; tilt-series MRC header: 201x2048x2048 uint16, 2.3949 nm px (header), matching the paper (2.40 nm). download_url
+    is the SR archive (1.19 GB); the raw archives are separate direct Zenodo files (01, 02, 04). voxel size: per-subset values
+    from the paper (record field null because they differ). EDXS (.emd) is not image training data.'
