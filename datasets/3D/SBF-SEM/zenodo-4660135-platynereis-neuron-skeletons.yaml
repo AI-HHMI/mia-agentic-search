@@ -2,10 +2,10 @@ schema_version: '1.2'
 id: zenodo-4660135-platynereis-neuron-skeletons
 title: Platynereis whole-body SBEM - manually traced neuron skeletons (384 head neurons)
 short_name: Platynereis head neuron skeletons (SBEM)
-description: Manually traced skeletons (PyKNOSSOS .nmx files) of 384 pseudo-randomly selected neurons in the head of a
-  6 dpf Platynereis dumerilii larva, traced in a whole-body serial block-face EM volume (10 x 10 x 25 nm, 11,416 sections).
-  The EM images are deposited separately at EMPIAR-10365 (with the paper's EM-based segmentations); this Zenodo record
-  holds the neuron reconstructions.
+description: Manually traced skeletons (PyKNOSSOS .nmx files) of 384 pseudo-randomly selected neurons in the head of a 6 dpf
+  Platynereis dumerilii larva, traced in a whole-body serial block-face EM volume (10 x 10 x 25 nm, 11,416 sections). The
+  EM images are deposited separately at EMPIAR-10365 (with the paper's EM-based segmentations); this Zenodo record holds the
+  neuron reconstructions.
 landing_url: https://zenodo.org/records/4660135
 doi: 10.5281/zenodo.4660135
 repository: Zenodo
@@ -40,7 +40,7 @@ imaging:
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 1847047302413
   n_items: 384
   access: open
   download_url: https://zenodo.org/records/4660135
@@ -74,12 +74,67 @@ verification:
   url_ok: true
   license_found: true
   annotations_verified: true
-  last_checked: '2026-12-30T00:00:05Z'
+  last_checked: '2026-12-30T01:05:00Z'
 notes: 'The Zenodo record contains only the 384 .nmx skeleton files (listing via the Zenodo API: 384 files, 5,893,761 bytes,
-  no other file types). The raw EM images are not in this record: the paper Data availability section and the Zenodo
-  description point to EMPIAR-10365 (11,416 TIFF sections, 25,916 x 27,499 px, uint8, 1.7 TB, CC0 on EMPIAR per the
-  listing source; the EMPIAR API leaves pixel size empty). Voxel size 10 x 10 x 25 nm is from the paper Methods. Skeleton
-  files were not opened, so node counts and coordinate system were not checked. Neurons were traced manually in PyKNOSSOS
-  starting from soma seed points (paper Methods). EMPIAR-10365 also holds the paper''s EM-based segmentations. size_bytes
-  left null because the usable unit mixes the 1.7 TB volume with 5.9 MB of skeletons. Related records in the catalog
-  cover other Platynereis EM data (zenodo-3675220 training blocks, empiar-13714, empiar-11851) and are different data.'
+  no other file types). The raw EM images are not in this record: the paper Data availability section and the Zenodo description
+  point to EMPIAR-10365 (11,416 TIFF sections, 25,916 x 27,499 px, uint8, 1.7 TB, CC0 on EMPIAR per the listing source; the
+  EMPIAR API leaves pixel size empty). Voxel size 10 x 10 x 25 nm is from the paper Methods. Skeleton files were not opened,
+  so node counts and coordinate system were not checked. Neurons were traced manually in PyKNOSSOS starting from soma seed
+  points (paper Methods). EMPIAR-10365 also holds the paper''s EM-based segmentations. Related records in the catalog cover
+  other Platynereis EM data (zenodo-3675220 training blocks, empiar-13714, empiar-11851) and are different data. enricher:
+  size_bytes = Zenodo skeletons (5,893,761 B exact) + EMPIAR-10365 listing (rounded index sizes; was null).'
+technical:
+  method: header
+  size_source: estimated
+  layout:
+    tree: "zenodo 4660135/\n  ./                                384 files   5.9 MB  .nmx (zip of PyKNOSSOS .nml XML)\nftp.ebi.ac.uk/empiar/world_availability/10365/\n\
+      \  ./                                  1 file   10.2 KB  .xml\n  data/                              29 files  21.8 GB\
+      \  .h5 14, .xml 14, .py 1\n  data/sbem-6dpf-1-whole-raw/     11416 files   1.8 TB  .tif (z00000.tif ...)"
+    n_files: 11830
+    listing_complete: true
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/empiar/world_availability/10365/data/sbem-6dpf-1-whole-raw/z05000.tif
+    - https://zenodo.org/api/records/4660135/files/Platy1607_id0109.nmx/content
+    size_bytes: 171420081
+    description: one raw EM section from EMPIAR-10365 and the smallest neuron skeleton (.nmx); skeletons span many sections,
+      so one section holds only a few nodes of it
+  arrays:
+  - role: raw
+    path_pattern: data/sbem-6dpf-1-whole-raw/z*.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 27499
+    - 25916
+    shape_varies: false
+    dtype: uint8
+    compression: deflate
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: one single-page TIFF per z section (11,416 files z00000.tif ...); stacking them in name order gives the
+      zyx volume
+  - role: label
+    path_pattern: '*.nmx'
+    format: other
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: unknown
+    compression: other
+    value_range: null
+    normalization: unknown
+    encoding: graph
+    classes: null
+    alignment: unknown
+    alignment_notes: each .nmx is a zip of two PyKNOSSOS .nml XML files (skeleton, soma) with nodes (x, y, z floats) and edges;
+      header scale is 1.0 1.0 1.0. Node coordinates (e.g. x 213154.8, y 179445.0, z 71035.7) fall inside the volume if read
+      as nm at 10 x 10 x 25 nm, but no document states the coordinate unit, so alignment is left unknown.
+  notes: 'Header-level inspection. Zenodo listing (API, exact sizes): 384 .nmx files, 5,893,761 B. EMPIAR-10365 listing from
+    the HTTP index (FTP refused): 11,446 files, ~1.85 TB, sizes rounded; raw sections are deflate TIFFs of ~171 MB each. size_bytes
+    is the sum of both listings, so it is approximate. Probed z00000.tif: uint8, 27499 x 25916, single page, plain TIFF, no
+    calibration. Opened one skeleton (Platy1607_id0109.nmx, 12 nodes, 11 edges). value_range not measured (no sample download;
+    one section is 171 MB compressed). Label skeletons are XML graphs that TensorSwitch has no reader for; the EMPIAR data/
+    folder also holds the paper EM segmentations as .h5 (not inspected). No single direct archive exists: data.download_url
+    stays the Zenodo landing page; direct files are the Zenodo files[].links.self URLs and the EMPIAR https tree.'
