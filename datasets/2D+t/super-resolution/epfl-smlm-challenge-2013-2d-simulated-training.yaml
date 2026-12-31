@@ -3,11 +3,10 @@ id: epfl-smlm-challenge-2013-2d-simulated-training
 title: SMLM Challenge 2013 simulated 2D training datasets (Tubulins I/II, Bundled Tubes)
 short_name: Simulated 2D SMLM tubulin sequences (STORM)
 description: Four simulated single-molecule localization microscopy image sequences released as public training
-  data for the 2013 EPFL SMLM software challenge (Tubulins_I, Tubulins_II, Bundled_Tubes_High_Density,
-  Bundled_Tubes_Long_Sequence). Each set has the camera frame sequence (16-bit-range TIFF frames, 14-bit
-  quantisation) with ground-truth fluorophore positions per activation and per frame (CSV), the PSF used
-  and an oracle high-resolution projection image of the underlying tubes. Tubulins_I and II differ in read-out
-  noise and autofluorescence.
+  data for the 2013 EPFL SMLM software challenge (Tubulins_I, Tubulins_II, Bundled_Tubes_High_Density, Bundled_Tubes_Long_Sequence).
+  Each set has the camera frame sequence (16-bit-range TIFF frames, 14-bit quantisation) with ground-truth fluorophore
+  positions per activation and per frame (CSV), the PSF used and an oracle high-resolution projection image of the
+  underlying tubes. Tubulins_I and II differ in read-out noise and autofluorescence.
 landing_url: https://srm.epfl.ch/srm/dataset/challenge-2D-simulation/index.html
 doi: null
 repository: LabWebsite
@@ -32,12 +31,13 @@ imaging:
   voxel_size_nm: null
   channels: 1
   organism: []
-  sample: Simulated tubulin-like tubes (25 nm and 40 nm diameter) and bundled tubes (30 nm diameter); no biological sample
+  sample: Simulated tubulin-like tubes (25 nm and 40 nm diameter) and bundled tubes (30 nm diameter); no biological
+    sample
   labels_stains: []
 data:
   formats:
   - tiff
-  size_bytes: null
+  size_bytes: 571224996
   n_items: 4
   access: open
   download_url: null
@@ -47,8 +47,8 @@ annotations:
   types:
   - points
   coverage: dense
-  format: 'CSV per set: activation.csv (Ground-truth id, frame, xnano, ynano, znano, intensity per activation) and frames/NNNNN.csv
-    (the same columns per frame), plus oracle TIFF projections'
+  format: 'CSV points tables: activation.csv (Ground-truth, frame, xnano, ynano, znano, intensity per activation)
+    and frames/NNNNN.csv (same columns per frame); oracle TIFF projections'
   source: automatic
 ml:
   tasks:
@@ -70,17 +70,148 @@ provenance:
   - https://srm.epfl.ch/srm/Data/challenge-2D-simulation/Tubulins_I/Data/oracle.zip
   - https://srm.epfl.ch/srm/Data/challenge-2D-simulation/Tubulins_I/Data/sequence.zip
   - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038%2Fnmeth.3442%22&format=json&resultType=core&pageSize=3
+  - https://srm.epfl.ch/srm/dataset/challenge-2D-simulation/Tubulins_II/index.html
+  - https://srm.epfl.ch/srm/dataset/challenge-2D-simulation/Bundled_Tubes_High_Density/index.html
+  - https://srm.epfl.ch/srm/dataset/challenge-2D-simulation/Bundled_Tubes_Long_Sequence/index.html
   confidence: 0.6
 verification:
   url_ok: true
   license_found: false
   annotations_verified: true
-  last_checked: '2026-12-31T16:05:00Z'
+  last_checked: '2026-12-31T17:20:00Z'
 notes: 'Training sets only (public ground truth); contest sets and toy sets (Eye, Snow, Seashell) are excluded.
-  Page sizes per set (sequence/oracle/fluorophores/psf, MB): Tubulins_I 191/38/6/1, Tubulins_II 203/41/6/1,
-  Bundled_Tubes_High_Density 2/4/4/4, Bundled_Tubes_Long_Sequence 56/4/7/4 (about 570 MB; size_bytes null as
-  sizes are rounded). Only Tubulins_I zips were opened with peek_archive: 2,401 TIFF frames, activation.csv
-  plus 2,401 per-frame CSVs, oracle projections. Pixel size is 150 nm (256 px) for Tubulins_I/II and 100 nm
-  (64 px) for the Bundled Tubes sets, so voxel_size_nm is null. Simulated data, 723 nm, NA 1.4. No license
-  found on the dataset pages; paper full text is not open access (abstract only). Distinct from the 2016
-  3D challenge training sets.'
+  Page sizes per set (sequence/oracle/fluorophores/psf, MB): Tubulins_I 191/38/6/1, Tubulins_II 203/41/6/1, Bundled_Tubes_High_Density
+  2/4/4/4, Bundled_Tubes_Long_Sequence 56/4/7/4. Only Tubulins_I zips were opened with peek_archive: 2,401 TIFF
+  frames, activation.csv plus 2,401 per-frame CSVs, oracle projections. Pixel size is 150 nm (256 px) for Tubulins_I/II
+  and 100 nm (64 px) for the Bundled Tubes sets, so voxel_size_nm is null. Simulated data, 723 nm, NA 1.4. No license
+  found on the dataset pages; paper full text is not open access (abstract only). Distinct from the 2016 3D challenge
+  training sets. enricher: size 571,224,996 B from a full listing of the 16 zips (was null).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: 'Each of Tubulins_I/, Tubulins_II/, Bundled_Tubes_High_Density/, Bundled_Tubes_Long_Sequence/ (under srm/Data/challenge-2D-simulation/<set>/Data/)
+      has 4 zips:
+
+      Tubulins_I/Data/   sequence.zip 190.6 MB (00001-02401.tif, 256x256 uint16) | fluorophores.zip 5.5 MB (activation.csv,
+      position.csv, frames/00001-02401.csv) | oracle.zip 38.1 MB (projection-{avg,max}-{camera,high}-resolution.{tif,jpg})
+      | psf.zip 1.2 MB (psf-10.0nm.tif, illustration.png)
+
+      Tubulins_II/Data/  sequence.zip 202.7 MB (2401 tif) | fluorophores.zip 5.5 MB | oracle.zip 40.8 MB | psf.zip
+      1.2 MB
+
+      Bundled_Tubes_High_Density/Data/  sequence.zip 2.1 MB (sequence/00001-00361.tif, 64x64) | fluorophores.zip
+      3.8 MB (fluorophores/activation.csv, frames/*.csv, view png/html) | oracle.zip 4.2 MB (oracle/...) | psf.zip
+      4.3 MB (psf/...)
+
+      Bundled_Tubes_Long_Sequence/Data/ sequence.zip 55.8 MB (sequence/ 12000 tif) | fluorophores.zip 6.9 MB (12008
+      members) | oracle.zip 4.2 MB | psf.zip 4.3 MB
+
+      16 zips, 571.2 MB, 34,386 zip members'
+    n_files: 16
+    listing_complete: true
+  sample:
+    urls:
+    - https://srm.epfl.ch/srm/Data/challenge-2D-simulation/Tubulins_I/Data/sequence.zip::00001.tif
+    - https://srm.epfl.ch/srm/Data/challenge-2D-simulation/Tubulins_I/Data/fluorophores.zip::frames/00001.csv
+    size_bytes: 132078
+    description: Tubulins_I frame 1 (256x256 uint16, 150 nm px) and its ground-truth emitter table (20 emitters)
+  arrays:
+  - role: raw
+    path_pattern: sequence.zip/[0-9][0-9][0-9][0-9][0-9].tif
+    format: tiff
+    axes: yx
+    shape:
+    - 256
+    - 256
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 51
+    - 910
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: Tubulins_I/II camera frames, one TIFF per frame (2401 each), 150 nm px; ImageJ header, axes
+      yx; frame number = file stem = time axis.
+  - role: raw
+    path_pattern: sequence.zip/sequence/[0-9][0-9][0-9][0-9][0-9].tif
+    format: tiff
+    axes: yx
+    shape:
+    - 64
+    - 64
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range: null
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: Bundled Tubes frames (361 High Density, 12000 Long Sequence), 100 nm px; one TIFF per frame,
+      axes yx from ImageJ header.
+  - role: label
+    path_pattern: fluorophores.zip/frames/[0-9][0-9][0-9][0-9][0-9].csv
+    format: csv
+    axes: null
+    shape:
+    - 20
+    - 6
+    shape_varies: true
+    dtype: float64
+    compression: none
+    value_range: null
+    encoding: points-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Tubulins_I/II: frames/NNNNN.csv pairs with sequence.zip NNNNN.tif (same stem). Columns Ground-truth,
+      frame, xnano, ynano, znano, intensity; positions in nm on the 150 nm pixel grid (FOV 38,400 nm = 256 px).'
+  - role: label
+    path_pattern: fluorophores.zip/fluorophores/frames/[0-9][0-9][0-9][0-9][0-9].csv
+    format: csv
+    axes: null
+    shape: null
+    shape_varies: true
+    dtype: float64
+    compression: none
+    value_range: null
+    encoding: points-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Bundled Tubes: fluorophores/frames/NNNNN.csv pairs with sequence/NNNNN.tif; positions in nm
+      on the 100 nm pixel grid (FOV 6,400 nm = 64 px). Header not read for these sets.'
+  - role: label
+    path_pattern: fluorophores.zip/activation.csv
+    format: csv
+    axes: null
+    shape: null
+    shape_varies: false
+    dtype: float64
+    compression: none
+    value_range: null
+    encoding: points-table
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Tubulins_I/II: all activations (Ground-truth id, frame, xnano, ynano, znano, intensity) in
+      one table, 4,756,058 B; the page states 100000 fluorophores over 2400 frames.'
+  - role: target
+    path_pattern: oracle.zip/projection-*-high-resolution.tif
+    format: tiff
+    axes: yx
+    shape:
+    - 7680
+    - 7680
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range: null
+    normalization: unknown
+    alignment: scaled
+    alignment_notes: Tubulins_I/II oracle projections (avg and max) of the ground-truth structure at 30x the camera
+      grid (7680 = 30 x 256 px, i.e. 5 nm px); camera-resolution versions (256x256) are oracle.zip/projection-*-camera-resolution.tif.
+  notes: 'Inspected: full listing of all 16 zips (exact sizes); ImageJ TIFF headers of Tubulins_I frame 1, oracle
+    projections and Bundled_Tubes_High_Density frame 1; sample of Tubulins_I frame 1 (value range [51, 910] from
+    this one frame; normalization none inferred from the page settings: gain 1, baseline 100 DN, 14-bit, no clipping).
+    Per-frame CSV read with peek_archive (21 lines = header + 20 emitters). Voxel size not set: subsets differ (Tubulins
+    150 nm, Bundled Tubes 100 nm px, per each set page; frames are 2D). License not found: checked set pages, dataset.html,
+    challenge.html, paper (not open access). Direct zips on srm.epfl.ch support range requests but the host is not
+    on the TensorSwitch allowlist. data.download_url stays null: the dataset is 16 separate zips, no single archive.'
