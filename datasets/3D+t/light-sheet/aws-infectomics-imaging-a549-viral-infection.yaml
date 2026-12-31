@@ -1,0 +1,83 @@
+schema_version: '1.2'
+id: aws-infectomics-imaging-a549-viral-infection
+title: 'Infectomics Imaging: live-cell 3D time-lapse of A549 cells with organelle markers during viral infection'
+short_name: Infectomics A549 organelle live imaging (virus)
+description: Biohub live-cell imaging resource of A549 lung adenocarcinoma cells, one GFP-tagged organelle or cell-state marker
+  per well, imaged as 3D time-lapses with a label-free phase channel plus fluorescence (GFP, and an mCherry infection protease
+  sensor where present) under Dengue, Zika and herpes simplex virus 1 infection, antiviral and other drug perturbations and
+  controls. v1 has 58 full-resolution OME-Zarr plate stores with 7,695 fields of view (about 267 TB), a maximum-intensity-projection
+  store for each, a per-field metadata table, DynaCLR single-cell embeddings with the model checkpoint, and an Organelle Box
+  reference store of 23 GFP-tagged cell lines (773 fields of view).
+landing_url: https://registry.opendata.aws/infectomics-imaging/
+doi: null
+repository: other
+accession: null
+authors: []
+publications: []
+date_published: null
+imaging:
+  modality:
+  - light-sheet
+  - spinning-disk
+  - brightfield
+  dimensionality: 3D+t
+  voxel_size_nm:
+    x: 149.4
+    y: 149.4
+    z: 174
+  channels: 7
+  organism:
+  - Homo sapiens
+  sample: live A549 lung adenocarcinoma cells with one GFP-tagged organelle or cell-state marker per well, uninfected or infected
+    with Dengue, Zika or herpes simplex virus 1, with antiviral and other drug perturbations
+  labels_stains:
+  - GFP
+  - mCherry
+data:
+  formats:
+  - ome-zarr
+  size_bytes: null
+  n_items: 7695
+  access: open
+  download_url: s3://bh-infectomics/
+  download_method: s3
+annotations:
+  present: true
+  types:
+  - other
+  coverage: dense
+  format: no masks. Each field of view holds a 3D phase (label-free) volume paired with measured GFP and mCherry fluorescence
+    volumes and nucleus and membrane virtual-stain predictions (Cytoland), stored in OME-Zarr (OME-NGFF 0.5, Zarr v3) with
+    a per-field obs.parquet table of marker, condition, perturbation and microscope; DynaCLR single-cell embeddings as Parquet
+  source: automatic
+ml:
+  tasks:
+  - self-supervised
+  - other
+  splits_provided: false
+  benchmark: null
+  baseline_code_url: https://github.com/mehta-lab/VisCy
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2026-12-31T10:40:00Z'
+  evidence_urls:
+  - https://registry.opendata.aws/infectomics-imaging/
+  - https://bh-infectomics.s3.amazonaws.com/?list-type=2&delimiter=/&prefix=v1/&max-keys=200
+  - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/zarr.json
+  - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/A/1/000000/zarr.json
+  - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/A/1/000000/0/zarr.json
+  confidence: 0.6
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: false
+  last_checked: '2026-12-31T10:45:00Z'
+notes: 'Read the AWS registry page, the S3 listing (v1/ has 119 plate and _mip prefixes) and the OME-NGFF metadata of one
+  Mantis store. Voxel size 149.4x149.4x174 nm and 7 channels come from that store (float32, shape t33 c7 z83 y673 x946); the
+  Dragonfly spinning-disk acquisitions (29 of 58) were not read for voxel size. No segmentation labels: the training signal
+  is paired phase and fluorescence volumes plus DynaCLR embeddings, so confidence is capped. Docs site is JavaScript-rendered;
+  no paper found, DynaCLR (arXiv 2410.11281) not read so not listed. Size is registry-stated (about 267 TB plus 3.9 TB MIP).
+  Release date not stated.'
