@@ -1,13 +1,15 @@
 schema_version: '1.2'
 id: aws-infectomics-imaging-a549-viral-infection
-title: 'Infectomics Imaging: live-cell 3D time-lapse of A549 cells with organelle markers during viral infection'
+title: 'Infectomics Imaging: live-cell 3D time-lapse of A549 cells with organelle markers during viral
+  infection'
 short_name: Infectomics A549 organelle live imaging (virus)
-description: Biohub live-cell imaging resource of A549 lung adenocarcinoma cells, one GFP-tagged organelle or cell-state marker
-  per well, imaged as 3D time-lapses with a label-free phase channel plus fluorescence (GFP, and an mCherry infection protease
-  sensor where present) under Dengue, Zika and herpes simplex virus 1 infection, antiviral and other drug perturbations and
-  controls. v1 has 58 full-resolution OME-Zarr plate stores with 7,695 fields of view (about 267 TB), a maximum-intensity-projection
-  store for each, a per-field metadata table, DynaCLR single-cell embeddings with the model checkpoint, and an Organelle Box
-  reference store of 23 GFP-tagged cell lines (773 fields of view).
+description: Biohub live-cell imaging resource of A549 lung adenocarcinoma cells, one GFP-tagged organelle
+  or cell-state marker per well, imaged as 3D time-lapses with a label-free phase channel plus fluorescence
+  (GFP, and an mCherry infection protease sensor where present) under Dengue, Zika and herpes simplex
+  virus 1 infection, antiviral and other drug perturbations and controls. v1 has 58 full-resolution OME-Zarr
+  plate stores with 7,695 fields of view (about 267 TB), a maximum-intensity-projection store for each,
+  a per-field metadata table, DynaCLR single-cell embeddings with the model checkpoint, and an Organelle
+  Box reference store of 23 GFP-tagged cell lines (773 fields of view).
 landing_url: https://registry.opendata.aws/infectomics-imaging/
 doi: null
 repository: other
@@ -21,22 +23,20 @@ imaging:
   - spinning-disk
   - brightfield
   dimensionality: 3D+t
-  voxel_size_nm:
-    x: 149.4
-    y: 149.4
-    z: 174
-  channels: 7
+  voxel_size_nm: null
+  channels: null
   organism:
   - Homo sapiens
-  sample: live A549 lung adenocarcinoma cells with one GFP-tagged organelle or cell-state marker per well, uninfected or infected
-    with Dengue, Zika or herpes simplex virus 1, with antiviral and other drug perturbations
+  sample: live A549 lung adenocarcinoma cells with one GFP-tagged organelle or cell-state marker per well,
+    uninfected or infected with Dengue, Zika or herpes simplex virus 1, with antiviral and other drug
+    perturbations
   labels_stains:
   - GFP
   - mCherry
 data:
   formats:
   - ome-zarr
-  size_bytes: null
+  size_bytes: 270921500000000
   n_items: 7695
   access: open
   download_url: s3://bh-infectomics/
@@ -46,9 +46,10 @@ annotations:
   types:
   - other
   coverage: dense
-  format: no masks. Each field of view holds a 3D phase (label-free) volume paired with measured GFP and mCherry fluorescence
-    volumes and nucleus and membrane virtual-stain predictions (Cytoland), stored in OME-Zarr (OME-NGFF 0.5, Zarr v3) with
-    a per-field obs.parquet table of marker, condition, perturbation and microscope; DynaCLR single-cell embeddings as Parquet
+  format: no masks. Each field of view holds a 3D phase (label-free) volume paired with measured GFP and
+    mCherry fluorescence volumes and nucleus and membrane virtual-stain predictions (Cytoland), stored
+    in OME-Zarr (OME-NGFF 0.5, Zarr v3) with a per-field obs.parquet table of marker, condition, perturbation
+    and microscope; DynaCLR single-cell embeddings as Parquet
   source: automatic
 ml:
   tasks:
@@ -69,15 +70,72 @@ provenance:
   - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/zarr.json
   - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/A/1/000000/zarr.json
   - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/A/1/000000/0/zarr.json
+  - https://bh-infectomics.s3.amazonaws.com/v1/2026_02_24_A549_medium_organelles_DENV_ZIKV_time_course.ome.zarr/ATG101/DENV/0/zarr.json
+  - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/tables/obs/obs.parquet
   confidence: 0.6
 verification:
   url_ok: true
   license_found: true
-  annotations_verified: false
-  last_checked: '2026-12-31T10:45:00Z'
-notes: 'Read the AWS registry page, the S3 listing (v1/ has 119 plate and _mip prefixes) and the OME-NGFF metadata of one
-  Mantis store. Voxel size 149.4x149.4x174 nm and 7 channels come from that store (float32, shape t33 c7 z83 y673 x946); the
-  Dragonfly spinning-disk acquisitions (29 of 58) were not read for voxel size. No segmentation labels: the training signal
-  is paired phase and fluorescence volumes plus DynaCLR embeddings, so confidence is capped. Docs site is JavaScript-rendered;
-  no paper found, DynaCLR (arXiv 2410.11281) not read so not listed. Size is registry-stated (about 267 TB plus 3.9 TB MIP).
-  Release date not stated.'
+  annotations_verified: true
+  last_checked: '2026-12-31T11:05:00Z'
+notes: 'Read the AWS registry page, the S3 listing (v1/ has 58 full-resolution stores + 58 _mip stores,
+  embeddings/, model_checkpoints/) and OME-NGFF metadata. No segmentation labels: the training signal
+  is paired phase and fluorescence volumes (plus Cytoland virtual-stain prediction channels) and DynaCLR
+  embeddings. enricher: voxel size set to null (was 149.4x149.4x174 from one Mantis v1 store): the obs.parquet
+  tables of all 58 stores give 24 different pixel_size_um values (Mantis v1 149.4x149.4x174 nm, Mantis
+  v2 113.3x113.3x169.9, Dragonfly xy 102.8-108.6 / z 192.6-420, some 206x206x200 or 288); list in technical.notes.
+  enricher: channels null (was 7): 2 to 7 channels per store. Size from the registry page: about 267 TB
+  + 3.9 TB MIP + 21.5 GB embeddings. Release date not stated.'
+technical:
+  method: header
+  size_source: page-stated
+  layout:
+    tree: "s3://bh-infectomics/ (https://bh-infectomics.s3.amazonaws.com/)\n  v1/<date>_<name>.zarr |\
+      \ .ome.zarr/      58 HCS plates (OME-NGFF 0.5, Zarr v3, sharded)\n    zarr.json                \
+      \             plate: rows (marker or well), columns (condition)\n    <row>/<col>/<fov>/        \
+      \            one FOV: 5D array (t, c, z, y, x), multiscale 0..3|4\n    tables/obs/obs.parquet  \
+      \              per-FOV metadata (marker, perturbation, microscope, pixel_size_um)\n  v1/<date>_<name>_mip.zarr/\
+      \              58 max-intensity projection stores (3.9 TB)\n  v1/organelle_box_v2.ome.zarr/    \
+      \       23 GFP cell lines reference (773 FOVs)\n  v1/embeddings/E0_DynaCLR_embedding/     85 Parquet\
+      \ tables (~21.5 GB)\n  v1/model_checkpoints/                   DynaCLR checkpoint\n  website/embeddings/atlas_viz_timepoints.parquet\n"
+    n_files: null
+    listing_complete: false
+  sample:
+    urls:
+    - https://bh-infectomics.s3.amazonaws.com/v1/2024_10_09_A549_TOMM20_ZIKV_DENV.zarr/A/1/000000
+    size_bytes: 6931090176
+    description: 'One Mantis v1 field of view (OME-Zarr image group, level 0: 33x7x83x673x946 float32
+      = 6.93 GB uncompressed; a crop of it is the practical test unit). No label file: channels 3-4 are
+      the virtual-stain predictions.'
+  arrays:
+  - role: raw
+    path_pattern: v1/*.zarr/*/*/*
+    format: ome-zarr
+    axes: tczyx
+    shape:
+    - 33
+    - 7
+    - 83
+    - 673
+    - 946
+    shape_varies: true
+    dtype: float32
+    compression: blosc
+    value_range: null
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 'All channels of a FOV share one array: Phase3D (label-free), measured GFP / mCherry
+      fluorescence (raw and processed copies in Mantis stores), nuclei_prediction and membrane_prediction
+      (Cytoland virtual stains). Channel order differs per store (omero channel labels).'
+  notes: 'Headers only (no pixel data downloaded): OME-NGFF zarr.json of two FOVs and the 58 obs.parquet
+    tables (2.8 MB in total, logged). Mantis v1 FOV A/1/000000: shape t33 c7 z83 y673 x946, float32, blosc,
+    sharded, 4 levels, scale 0.1494/0.1494/0.174 um, dt 1496 s, channels Phase3D, raw GFP, raw mCherry,
+    nuclei_prediction, membrane_prediction, GFP, mCherry. Dragonfly FOV (2026_02_24 medium organelles
+    ATG101/DENV/0): t4 c4 z39 y1968 x1970, float32, blosc, 5 levels, 0.1069/0.1069/0.4153 um, dt 21600
+    s, channels Phase3D, GFP, nuclei_prediction, membrane_prediction. pixel_size_um (z, y, x) in obs.parquet
+    over all 7,695 FOVs: Mantis v1 (174, 149.4, 149.4) nm 378 FOVs / 17 stores; Mantis v2 (169.9, 113.3,
+    113.3) 885 / 12; Dragonfly (413.5-420, 106.5-108.1) 4,079 FOVs; Dragonfly (197.3, 102.8, 103.2) 773
+    (organelle_box_v2); (200, 206, 206) 575; (287.8, 206, 206) 64; (192.6-210.9, 103-108.6) 203. Voxel
+    size therefore not one value; set per store from its multiscales scale. obs.parquet license field:
+    CC BY 4.0. Size not confirmed by a listing (a 267 TB bucket was not listed); whole download is not
+    sensible; convert per FOV.'
