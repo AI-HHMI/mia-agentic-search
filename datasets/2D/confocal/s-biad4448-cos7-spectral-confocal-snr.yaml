@@ -31,7 +31,7 @@ imaging:
 data:
   formats:
   - czi
-  size_bytes: null
+  size_bytes: 1740994715
   n_items: 12
   access: open
   download_url: https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/448/S-BIAD4448/Files/lumic-data-submission/
@@ -59,10 +59,76 @@ provenance:
   - https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4448
   - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/448/S-BIAD4448/Files/
   - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/448/S-BIAD4448/Files/lumic-data-submission/low_SNR/
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/448/S-BIAD4448/Files/lumic-data-submission.json
   confidence: 0.5
 verification:
   url_ok: true
   license_found: true
   annotations_verified: false
-  last_checked: '2026-12-31T04:40:00Z'
-notes: 'No manual labels: the usable signal is (a) the same field imaged at three SNR levels (1/4/16 scan averages), which gives noisy/clean-style pairs, and (b) single-fluorophore reference acquisitions that serve as spectral references/ground truth for unmixing. Released for developing, testing and demonstrating spectral unmixing (Lumic package), not explicitly for ML training, hence low confidence. Only 12 images (each ~138 MB CZI; total about 1.7 GB, estimated from the low_SNR listing, not exact) and a single field of view. No paper is listed in the BioStudies record. Pixel size 70.66 nm and 32 spectral channels (410-695 nm) come from the image acquisition parameters; z not applicable.'
+  last_checked: '2026-12-31T05:05:00Z'
+notes: 'No manual labels: usable signal is (a) the same field imaged at 1/4/16 scan averages (noisy/clean pairs) and (b) single-fluorophore reference acquisitions as spectral references for unmixing (Lumic package); not explicitly released for ML training, hence low confidence. 12 CZI images of one field of view. No paper listed in the BioStudies record. enricher: size 1,740,994,715 B from the BioStudies file list (was null). enricher: voxel size 70.66 nm x/y confirmed by CZI metadata Scaling (7.066e-08 m); 2D, z not applicable. enricher: medium_SNR reference files are named *_avg_1.czi but their CZI metadata says Averaging=4.'
+technical:
+  method: sample
+  size_source: page-stated
+  layout:
+    tree: "S-BIAD4448/Files/\n  lumic-data-submission.json   (file list)\n  lumic-data-submission.tsv    (file list)\n  lumic-data-submission/\n    low_SNR/     4 x CZI (DAPI_avg_1, OregonGreen488_avg_1, TMR_avg_1, mixed_avg_1)      ~580 MB\n    medium_SNR/  4 x CZI (DAPI_avg_1, OregonGreen488_avg_1, TMR_avg_1, mixed_avg_4)      ~580 MB\n    high_SNR/    4 x CZI (DAPI_avg_16, OregonGreen488_avg_16, TMR_avg_16, mixed_avg_16)  ~580 MB"
+    n_files: 14
+    listing_complete: true
+  sample:
+    urls:
+    - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/448/S-BIAD4448/Files/lumic-data-submission/low_SNR/mixed_avg_1.czi
+    - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/448/S-BIAD4448/Files/lumic-data-submission/high_SNR/mixed_avg_16.czi
+    size_bytes: 290288128
+    description: 'One noisy/clean pair: the mixed three-laser acquisition at 1 scan average (low SNR) and at 16 averages (high SNR).'
+  arrays:
+  - role: raw
+    path_pattern: lumic-data-submission/low_SNR/*.czi
+    format: czi
+    axes: cyx
+    shape:
+    - 32
+    - 1504
+    - 1504
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 0
+    - 65535
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: 1 scan average. Pairs by fluorophore stem across folders (low_SNR/X_avg_1 <-> medium_SNR/X_avg_* <-> high_SNR/X_avg_16, X in DAPI, OregonGreen488, TMR, mixed). Same field of view per the study description; identical shape and pixel size; registration between acquisitions not verified.
+  - role: raw
+    path_pattern: lumic-data-submission/medium_SNR/*.czi
+    format: czi
+    axes: cyx
+    shape:
+    - 32
+    - 1504
+    - 1504
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range: null
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: 4 scan averages per CZI metadata (reference files named *_avg_1 but header says Averaging=4). Pairs by fluorophore stem across folders (low_SNR/X_avg_1 <-> medium_SNR/X_avg_* <-> high_SNR/X_avg_16, X in DAPI, OregonGreen488, TMR, mixed). Same field of view per the study description; identical shape and pixel size; registration between acquisitions not verified.
+  - role: target
+    path_pattern: lumic-data-submission/high_SNR/*.czi
+    format: czi
+    axes: cyx
+    shape:
+    - 32
+    - 1504
+    - 1504
+    shape_varies: false
+    dtype: uint16
+    compression: none
+    value_range:
+    - 633
+    - 55340
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: 16 scan averages; higher-SNR counterpart of the low_SNR file with the same stem. Pairs by fluorophore stem across folders (low_SNR/X_avg_1 <-> medium_SNR/X_avg_* <-> high_SNR/X_avg_16, X in DAPI, OregonGreen488, TMR, mixed). Same field of view per the study description; identical shape and pixel size; registration between acquisitions not verified.
+  notes: 'Listing: BioStudies file list (12 CZI with exact sizes) + HTTP index; 2 small file-list files (json 1,095 B, tsv 596 B). CZI v1.0 headers read by range request (own script, ZISRAW segments): SizeX/Y 1504, SizeC 32 (SpectralImaging, lambda mode), Gray16, 32 subblocks one per channel, compression 0 (uncompressed), Scaling X/Y 7.066e-08 m. Same shape/dtype in all 4 files checked (low/medium/high mixed, low/medium DAPI). value_range from 3 of 32 channels (C4, C12, C20) of one file per array (low_SNR/mixed_avg_1, high_SNR/mixed_avg_16); not the whole dataset. Low SNR reaches 65535 in a few pixels (saturated). Normalization unknown: no docs on processing. No label arrays: single-fluorophore acquisitions (DAPI, OregonGreen488, TMR) are spectral references for unmixing, not annotations. Direct files: every CZI is a direct https file on ftp.ebi.ac.uk (range requests OK); no single archive is offered, so data.download_url stays the folder. tools/sample.py could not read CZI (downloaded 145
+    MB of low_SNR/mixed_avg_1.czi and failed).'
