@@ -2,14 +2,17 @@ schema_version: '1.2'
 id: figshare-16438314-hepg2-spheroids-3d-nuclei
 title: 12 spheroids (3D HepG2 nuclei with manual ground truth)
 short_name: HepG2 spheroid 3D nuclei segmentation (confocal)
-description: Twelve confocal 3D volumes of densely packed HepG2 liver carcinoma spheroids (nuclear stain) with manual 3D nuclei instance ground truth made in 3D Slicer, plus derived expanded ground truth and watershed seeds. Released with the paper on marker-controlled watershed with deep edge emphasis.
+description: Twelve confocal 3D volumes of densely packed HepG2 liver carcinoma spheroids (nuclear stain)
+  with manual 3D nuclei instance ground truth made in 3D Slicer, plus derived expanded ground truth and
+  watershed seeds. Released with the paper on marker-controlled watershed with deep edge emphasis.
 landing_url: https://doi.org/10.6084/m9.figshare.16438314.v1
 doi: 10.6084/m9.figshare.16438314.v1
 repository: Figshare
 accession: null
 authors: []
 publications:
-- title: Marker-controlled watershed with deep edge emphasis and optimized H-minima transform for automatic segmentation of densely cultivated 3D cell nuclei
+- title: Marker-controlled watershed with deep edge emphasis and optimized H-minima transform for automatic
+    segmentation of densely cultivated 3D cell nuclei
   doi: 10.1186/s12859-022-04827-3
   url: https://doi.org/10.1186/s12859-022-04827-3
 date_published: '2022-07-19'
@@ -26,7 +29,7 @@ imaging:
 data:
   formats:
   - other
-  size_bytes: 1259900000
+  size_bytes: 1259870309
   n_items: 12
   access: open
   download_url: https://ndownloader.figshare.com/files/30449889
@@ -36,7 +39,8 @@ annotations:
   types:
   - instance-segmentation
   coverage: dense
-  format: NRRD volumes (GT/*_GT.nrrd manual instance labels; *_GT_expanded_3_DT.nrrd labels expanded by contour interpolation; seeds/*_hugeMIiso_3_DT.nrrd expanded markers)
+  format: NRRD volumes (GT/*_GT.nrrd manual instance labels; *_GT_expanded_3_DT.nrrd labels expanded by
+    contour interpolation; seeds/*_hugeMIiso_3_DT.nrrd expanded markers)
   source: manual
 ml:
   tasks:
@@ -54,10 +58,145 @@ provenance:
   - https://api.figshare.com/v2/articles/16438314
   - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9306214/fullTextXML
   - https://ndownloader.figshare.com/files/30449889
-  confidence: 0.6
+  - https://api.figshare.com/v2/articles/16595063
+  - https://ndownloader.figshare.com/files/36341850
+  confidence: 0.65
 verification:
   url_ok: true
   license_found: false
   annotations_verified: true
-  last_checked: '2026-12-31T09:25:05Z'
-notes: 'From Kaseva et al. 2022. No license on the Figshare record or in the paper for the data (CC BY there is the article licence), so unknown. Voxel size not stated in paper main text (x-y 0.07-0.1, unit lost in extraction; 1024x1024 px); Additional file 1 not read, so null. Zip listed with peek_archive (63 files, 60 NRRD): GT/ manual labels and expanded labels, seeds/, spheroids/ (z-expanded, smoothed volumes); only the first 40 paths were shown, so whether original images are included is unverified. NRRD has no format enum, hence other.'
+  last_checked: '2026-12-31T11:00:00Z'
+notes: 'From Kaseva et al. 2022. No license on the Figshare record (license null in API) or for the data
+  in the paper (CC BY is the article licence; the MIT LICENSE in the 3DNucleiSegmenter code zip covers
+  the software), so unknown. enricher: zip fully listed (63 files): spheroids/ holds the raw nuclear-stain
+  volumes (256x256 per README, downsampled from 1024x1024) plus z-interpolated versions; GT/ manual instance
+  labels; seeds/ binary markers. enricher: voxel size stays null: NRRD space directions differ per spheroid
+  (xy 0.276-0.528, z 1.007, unit not stated in header); paper states original xy 0.07-0.1 um at 1024 px
+  and z step 1.01 um. NRRD has no format enum, hence other.'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "12spheroids.zip (1,259,870,309 B; 63 members, 1.26 GB uncompressed)\n  spheroids/<n>_smoothed_spheroid.nrrd\
+      \              12  raw, 256x256xZ (Z 44-63), float64\n  spheroids/<n>_smoothed_spheroid_expanded_3.nrrd\
+      \   12  raw, z interpolated x3\n  spheroids/README\n  GT/<n>_GT.nrrd                           \
+      \         12  manual instance labels\n  GT/<n>_GT_expanded_3_DT.nrrd                      12  labels\
+      \ on the expanded grid\n  GT/README\n  seeds/<n>_hugeMIiso_3_DT.nrrd                     12  binary\
+      \ markers (expanded grid)\n  seeds/README\n(n = 1..12)\n"
+    n_files: 1
+    listing_complete: true
+  sample:
+    urls:
+    - https://ndownloader.figshare.com/files/30449889::spheroids/1_smoothed_spheroid.nrrd
+    - https://ndownloader.figshare.com/files/30449889::GT/1_GT.nrrd
+    size_bytes: 23836582
+    description: Spheroid 1 raw volume and its manual GT (uncompressed member sizes; NRRD is internally
+      gzip).
+  arrays:
+  - role: raw
+    path_pattern: spheroids/*_smoothed_spheroid.nrrd
+    format: other
+    axes: zyx
+    shape:
+    - 49
+    - 256
+    - 256
+    shape_varies: true
+    dtype: float64
+    compression: gzip
+    value_range:
+    - 0.0
+    - 255.0
+    normalization: unknown
+    alignment: not-applicable
+    alignment_notes: null
+  - role: label
+    path_pattern: GT/*_GT.nrrd
+    format: other
+    axes: zyx
+    shape:
+    - 49
+    - 256
+    - 256
+    shape_varies: true
+    dtype: int16
+    compression: gzip
+    value_range:
+    - 0
+    - 76
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: GT/<n>_GT.nrrd pairs with spheroids/<n>_smoothed_spheroid.nrrd; identical NRRD sizes,
+      space directions and origin (checked for n=1).
+    encoding: instance-ids
+    classes:
+    - id: null
+      name: nucleus (one ID per nucleus)
+  - role: other
+    path_pattern: spheroids/*_smoothed_spheroid_expanded_3.nrrd
+    format: other
+    axes: zyx
+    shape:
+    - 147
+    - 256
+    - 256
+    shape_varies: true
+    dtype: float64
+    compression: gzip
+    value_range: null
+    normalization: unknown
+    alignment: scaled
+    alignment_notes: Raw volume with slices interpolated x3 along z (README); z spacing 1/3 of the raw,
+      origin shifted by -1 slice.
+  - role: label
+    path_pattern: GT/*_GT_expanded_3_DT.nrrd
+    format: other
+    axes: zyx
+    shape:
+    - 147
+    - 256
+    - 256
+    shape_varies: true
+    dtype: int16
+    compression: gzip
+    value_range:
+    - 0
+    - 76
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: On the grid of spheroids/<n>_smoothed_spheroid_expanded_3.nrrd (same sizes, spacing,
+      origin); same 76 IDs as GT/<n>_GT.nrrd.
+    encoding: instance-ids
+    classes:
+    - id: null
+      name: nucleus (one ID per nucleus)
+  - role: label
+    path_pattern: seeds/*_hugeMIiso_3_DT.nrrd
+    format: other
+    axes: zyx
+    shape:
+    - 147
+    - 256
+    - 256
+    shape_varies: true
+    dtype: int16
+    compression: gzip
+    value_range:
+    - 0
+    - 1
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: Eroded GT markers (paper Methods) on the expanded grid.
+    encoding: binary
+    classes:
+    - id: 1
+      name: nucleus marker (eroded GT)
+  notes: 'Zip listed with range requests (listing.py does not expand it: the download URL has no .zip
+    name; peek_archive.py did). NRRD headers read for all 12 raw volumes and the n=1 label/seed files
+    with a scratch script; spheroid 1 raw, GT, expanded GT and seeds decoded fully (23.7 MB + 0.5 MB).
+    NRRD (gzip encoding, little-endian, sizes x y z -> axes zyx). value_range from one sample (spheroid
+    1): raw float64 0..255 non-integer ("smoothed" per file name), GT 77 values 0..76. Per-file spacing
+    (unit not in header; z matches the paper 1.01 um step): 1 0.352, 2 0.528, 3 0.344, 4 0.340, 5 0.312,
+    6 0.404, 7 0.372, 8 0.292, 9 0.276, 10 0.312, 11 0.276, 12 0.400 (xy), z 1.007. voxel size not set:
+    per-file values differ and no unit; checked header, Figshare API, zip READMEs, paper Methods, code
+    zip README. NRRD is not a format TensorSwitch lists; conversion likely needs an NRRD reader.'
