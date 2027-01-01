@@ -1,0 +1,222 @@
+schema_version: '1.2'
+id: hf-csmp-hub-orion-crc-19ch-crops
+title: ORION-CRC 19-channel immunofluorescence and H&E crops with nucleus and whole-cell masks
+short_name: Colorectal cancer 19-plex IF and H&E cell masks
+description: 3,337 paired 512 x 512 crops of human colorectal cancer tissue from 41 samples (40 cases), each with a 19-channel
+  multiplex immunofluorescence image, the H&E image of the same region, and nucleus and whole-cell instance masks (derived
+  from the VitaminP release of the ORION-CRC data). Train/validation/test splits keep each case in one split. Stored as Parquet
+  on Hugging Face with embedded PNG/TIFF bytes.
+landing_url: https://huggingface.co/datasets/csmp-hub/orion-crc
+doi: null
+repository: HuggingFace
+accession: null
+authors: []
+publications:
+- title: High-plex immunofluorescence imaging and traditional histology of the same tissue section for discovering image-based
+    biomarkers
+  doi: 10.1038/s43018-023-00576-1
+  url: https://doi.org/10.1038/s43018-023-00576-1
+- title: 'VitaminP: cross-modal learning enables whole-cell segmentation from routine histology'
+  doi: null
+  url: https://arxiv.org/abs/2604.23799
+date_published: null
+imaging:
+  modality:
+  - fluorescence-other
+  - histology-WSI
+  dimensionality: 2D
+  voxel_size_nm:
+    x: 325
+    y: 325
+    z: null
+  channels: 19
+  organism:
+  - Homo sapiens
+  sample: Human colorectal cancer tissue sections (41 samples, 40 cases), multiplex immunofluorescence and H&E of the same
+    region
+  labels_stains:
+  - Hoechst
+  - CD31
+  - CD45
+  - CD68
+  - CD4
+  - FOXP3
+  - CD8a
+  - CD45RO
+  - CD20
+  - PD-L1
+  - CD3e
+  - CD163
+  - E-cadherin
+  - PD-1
+  - Ki67
+  - Pan-CK
+  - SMA
+  - H&E
+data:
+  formats:
+  - other
+  size_bytes: 20929046060
+  n_items: 3337
+  access: open
+  download_url: https://huggingface.co/datasets/csmp-hub/orion-crc/tree/main
+  download_method: http
+annotations:
+  present: true
+  types:
+  - instance-segmentation
+  coverage: dense
+  format: Parquet columns with uint32 TIFF bytes for nucleus (inst) and whole-cell (inst_cell) instance masks, uint8 PNG nucleus
+    foreground (type), and inferred nucleus-cell pairs
+  source: automatic
+ml:
+  tasks:
+  - segmentation
+  splits_provided: true
+  benchmark: null
+  baseline_code_url: null
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+provenance:
+  discovered_by: harvest-websearch
+  discovered_at: '2027-01-01T04:20:03Z'
+  evidence_urls:
+  - https://huggingface.co/datasets/csmp-hub/orion-crc
+  - https://huggingface.co/datasets/csmp-hub/orion-crc/resolve/main/README.md
+  - https://huggingface.co/api/datasets/csmp-hub/orion-crc/tree/main?recursive=true
+  - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038%2Fs43018-023-00576-1%22&format=json&resultType=core&pageSize=3
+  - https://huggingface.co/datasets/csmp-hub/orion-crc/resolve/main/validation.json
+  confidence: 0.8
+verification:
+  url_ok: true
+  license_found: true
+  annotations_verified: true
+  last_checked: '2027-01-01T06:05:00Z'
+notes: 'Files: train/val/test .parquet (18.5/1.7/0.73 GB) plus audit JSON/CSV, ~20.9 GB (HF tree API). Format other: Parquet
+  is not listed; inside are CYX uint16 TIFF (19x512x512), H&E PNG, uint32 TIFF masks. Masks are model outlines with pathologist-selected
+  regions (card), so labels may be imperfect; crops in a split can overlap. Pixel size 0.325 um from the card. Overlaps catalog
+  record zenodo-21224234-vitaminp-histology-cell-masks (ORION-CRC subset, same regions and masks inside a 14-dataset compilation);
+  this is the separate HF release with all 19 channels and H&E. Sibling csmp-hub/vitaminp-orion-crc has only 2 channels. ORION
+  paper full text not open access (abstract read); VitaminP arXiv text not retrievable. enricher: download_url set to HF repo
+  tree (3 direct Parquet files, no single archive; was null).'
+technical:
+  method: sample
+  size_source: file-listing
+  layout:
+    tree: "./  18 files, 20,929,046,060 bytes\n  train.parquet  18,492,389,496  (2,946 crops)\n  val.parquet     1,698,059,679\
+      \  (272 crops)\n  test.parquet      727,213,146  (119 crops)\n  README.md, LICENSE, NOTICE.md, original-orion-datarelease.md\n\
+      \  manifest.json, validation.json, split-audit.json, source-audit.json\n  image-license.json, source-license.json, crc-source-splits.csv,\
+      \ original-orion-markers.csv\n  examples.png, masks.png, .gitattributes"
+    n_files: 18
+    listing_complete: true
+  sample:
+    urls:
+    - https://huggingface.co/datasets/csmp-hub/orion-crc/resolve/main/test.parquet
+    size_bytes: 727213146
+    description: 'test split: 119 rows, each with H&E, 19-channel IF and both masks (the smallest file; the data are only
+      offered as Parquet).'
+  arrays:
+  - role: raw
+    path_pattern: '*.parquet'
+    format: tiff
+    axes: cyx
+    shape:
+    - 19
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint16
+    compression: deflate
+    value_range:
+    - 0
+    - 15948
+    normalization: none
+    alignment: not-applicable
+    alignment_notes: 'Column image_if: 19-channel IF as TIFF bytes, axes CYX per README and image_if_axes; channel order Hoechst,
+      AF1, CD31, CD45, CD68, Argo550 (blank), CD4, FOXP3, CD8a, CD45RO, CD20, PD-L1, CD3e, CD163, E-cadherin, PD-1, Ki67,
+      Pan-CK, SMA. Parquet column; one row per 512x512 crop; same row = same crop (README).'
+  - role: raw
+    path_pattern: '*.parquet'
+    format: png
+    axes: yxs
+    shape:
+    - 512
+    - 512
+    - 3
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    value_range:
+    - 73
+    - 255
+    normalization: unknown
+    alignment: same-grid
+    alignment_notes: 'Column image: H&E RGB PNG bytes of the same region as image_if (README: same tissue section, VitaminP
+      registration). Parquet column; one row per 512x512 crop; same row = same crop (README).'
+  - role: label
+    path_pattern: '*.parquet'
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint32
+    compression: deflate
+    value_range:
+    - 0
+    - 503642
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Column inst: nucleus instance mask, 0 = background, original VitaminP IDs (not consecutive; can repeat
+      across overlapping crops). Parquet column; one row per 512x512 crop; same row = same crop (README).'
+  - role: label
+    path_pattern: '*.parquet'
+    format: tiff
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint32
+    compression: deflate
+    value_range:
+    - 0
+    - 508280
+    encoding: instance-ids
+    classes: null
+    alignment: same-grid
+    alignment_notes: 'Column inst_cell: whole-cell instance mask, 0 = background; IDs independent of inst; column pairs links
+      nucleus_id to cell_id. Parquet column; one row per 512x512 crop; same row = same crop (README).'
+  - role: label
+    path_pattern: '*.parquet'
+    format: png
+    axes: yx
+    shape:
+    - 512
+    - 512
+    shape_varies: false
+    dtype: uint8
+    compression: png
+    value_range:
+    - 0
+    - 1
+    encoding: binary
+    classes:
+    - id: 0
+      name: background
+    - id: 1
+      name: nucleus
+    alignment: same-grid
+    alignment_notes: 'Column type: nucleus foreground, 0 background / 1 nucleus (README). Parquet column; one row per 512x512
+      crop; same row = same crop (README).'
+  notes: 'Listing: tools/listing.py on the HF repo (complete, 18 files, 20,929,046,060 bytes). All images and masks are embedded
+    as PNG/TIFF bytes in Parquet rows (train/val/test.parquet); there are no standalone image files, so TensorSwitch cannot
+    read them directly. Sampled one row (test split, orion_crc_CRC03_00000) via the HF datasets-server rows API (8,150,231
+    bytes JSON): IF 19x512x512 uint16 deflate, 0-15948, mean 393 (Hoechst max 15948); H&E 512x512x3 uint8 73-255; inst 205
+    IDs up to 503642, inst_cell 207 IDs up to 508280; type {0,1}. Value ranges are from that one sample. IF normalization
+    none per README (saved without resizing, clipping or normalising). Voxel size 0.325 um/px from README and row mpp_x/mpp_y
+    (2D, z not applicable). Direct downloads: train/val/test.parquet usable (probe --download-check, range requests); no single
+    archive, so data.download_url is the repo tree.'
